@@ -28,7 +28,7 @@ export class GlobalVariables {
     public defaultItem: ItemParams = {id: -999, name: "default", spr: ["itemtile", "itemtile"], curLevel:0, maxLevel:10, desc:"DEFAULT", upgradeDesc: "DEFAULT"};
 
     public itemList: ItemParams[] = [
-        {id: 0, name: "Cancel Death", spr: ["item_gr", "canceldeath"], curLevel:0, maxLevel:10, desc:"Press ''x'' immediately after being hit to negate fatal damage (250 ms window). If activated, become invulnerable for 3s. 60s cd. Activating too early grants 0.25s of invulnerability and places this ability on full cooldown.", upgradeDesc: "+25 ms window. -1.5s cd."},
+        {id: 0, name: "Cancel Death", spr: ["item_gr", "canceldeath"], curLevel:0, maxLevel:10, desc:"Press ''x'' immediately after being hit to negate fatal damage (250 ms window). If activated, become invulnerable for 5s. 60s cd. Activating too early grants 0.25s of invulnerability and places this ability on full cooldown.", upgradeDesc: "+25 ms window. -1.5s cd."},
         {id: 1, name: "Mandrake", spr: ["item_gr", "mandrake"], curLevel:0, maxLevel:10, desc:"Defeating an enemy heals you for 1% of its max hp rounded down, up to a cap of 10 per enemy. 1s cd.", upgradeDesc: "-0.05s cd. +2 healing cap."},
         {id: 2, name: "Spinach", spr: ["item_gr", "spinach"], curLevel:-1, maxLevel:-1, desc:"Increases your HP by 5% of the base value. Can be stacked indefinitely and does not occupy an item slot.", upgradeDesc: ""},
         {id: 3, name: "Ultrasonic Shield", spr: ["item_gr", "ultrasonicbarrier"], curLevel:0, maxLevel:10, desc:"Gain a slowly recharging shield equal to 25% of your max HP. The shield regenerates at a rate equal to 1% max HP per second.", upgradeDesc: "+1% max HP shielding. +0.1% max HP shield regen rate."},
@@ -40,7 +40,7 @@ export class GlobalVariables {
         {id: 9, name: "Light Dragon's Blessing", spr: ["item_gr", "lightdragon"], curLevel:0, maxLevel:10, desc:"Take +100% extra damage, but damage can't exceed 25% of your hp per hit.", upgradeDesc: "Extra damage taken reduced by 5%. HP damage cap decreased by 1%."},
         {id: 10, name: "Binding Shots", spr: ["item_gr", "bindingshots"], curLevel:0, maxLevel:10, desc:"Injured enemies deal 15% less damage.", upgradeDesc: "+1.5% additional damage reduction."},
         {id: 11, name: "Gun-Fu", spr: ["item_gr", "gunfu"], curLevel:0, maxLevel:10, desc:"Gain a shield after reloading. The more ammo reloaded, the larger the shield, starting at 2 shield points per ammo. 30s cd.", upgradeDesc: "+0.2 shield per ammo. -1.5s cd."},
-        {id: 12, name: "Focus Sash", spr: ["item_gr", "focussash"], curLevel:0, maxLevel:10, desc:"The next lethal hit is negated if you are above 25% hp. Become invulnerable for 3s on activation. 180s cd.", upgradeDesc: "-2.5% hp required to be active. -3s cd."},
+        {id: 12, name: "Focus Sash", spr: ["item_gr", "focussash"], curLevel:0, maxLevel:10, desc:"The next lethal hit is negated if you are above 25% hp. Heal for 25% max HP on activation. 180s cd.", upgradeDesc: "-2.5% hp required to be active. -3s cd."},
         {id: 13, name: "Eat Cement", spr: ["item_gr", "eatcement"], curLevel:0, maxLevel:10, desc:"Every 10 spell casts stores a stack, 15s cd. On hit, consume a stack to brace the attack and receive -50% damage.", upgradeDesc: "+3% damage mitigation. -0.5s cd."},
         {id: 14, name: "Vaccine", spr: ["item_gr", "vaccine"], curLevel:0, maxLevel:10, desc:"Grants invulnerability frames upon taking a hit, 0.2s duration.", upgradeDesc: "+30 ms duration."},
         {id: 15, name: "Disproportionation", spr: ["item_gr", "disproportionation"], curLevel:0, maxLevel:10, desc:"20% of damage taken to HP is converted to red health. Red health regenerates slowly but is lost if further damage is taken.", upgradeDesc: "+3% damage converted to red health."},
@@ -48,7 +48,7 @@ export class GlobalVariables {
         {id: 16, name: "Explosive Magazine", spr: ["item_rd", "fireball"], curLevel:0, maxLevel:10, desc:"Release a random spread of 6 fireballs when reloading, dealing 750 damage each.", upgradeDesc: "+100 damage per fireball."},
         {id: 17, name: "Rune Circle", spr: ["item_rd", "runecircle"], curLevel:0, maxLevel:10, desc:"Deals damage equal to 100% of your current health every 5 seconds in a moderate radius around you.", upgradeDesc: "+40% current health as damage. -0.2s cd."},
         {id: 18, name: "Hi-Power Rounds", spr: ["item_rd", "hipowerrounds"], curLevel:-1, maxLevel:-1, desc:"Increases gun damage by 5%. Can be stacked indefinitely and does not consume an item slot.", upgradeDesc: ""},
-        {id: 19, name: "Huge Rod", spr: ["item_rd", "hugerod"], curLevel:-1, maxLevel:-1, desc:"Increases spell damage by 10%. Can be stacked indefinitely and does not consume an item slot.", upgradeDesc: ""},
+        {id: 19, name: "Huge Rod", spr: ["item_rd", "hugerod"], curLevel:-1, maxLevel:-1, desc:"Increases spell damage by 7.5%. Can be stacked indefinitely and does not consume an item slot.", upgradeDesc: ""},
         {id: 20, name: "Void Dragon's Blessing", spr: ["item_rd", "voiddragon"], curLevel:0, maxLevel:10, desc:"The first instance of weapon damage on an enemy deals an additional 15% of its max health as true damage. 50% effectiveness on bosses.", upgradeDesc: "+1% max HP true damage."},
         {id: 21, name: "Prism of Stars", curLevel:0, spr: ["item_rd", "starprism"], maxLevel:10, desc:"Fire stars in cardinal, then intercardinal directions every 5 gun shots, up once every 0.5s. Each star does 350 damage and pierces through enemies.", upgradeDesc: "+50 damage per star. -0.01s cd."},
         {id: 22, name: "Cast Gun", spr: ["item_rd", "castgun"], curLevel:0, maxLevel:10, desc:"Spell projectiles additionally do gun damage equivalent to 100% of your current weapon's damage.", upgradeDesc: "+5% bonus damage."},
@@ -62,7 +62,7 @@ export class GlobalVariables {
         {id: 30, name: "Arcane Missile", spr: ["item_rd", "arcanemissile"], curLevel:0, maxLevel:10, desc:"Automatically attack the closest enemy in range with magic missiles. Each missile deals 700 damage. 3s cd.", upgradeDesc: "+80 damage. -0.25s cd."},
         {id: 31, name: "Danmaku Charm", curLevel:0, spr: ["item_rd", "danmakucharm"], maxLevel:10, desc:"Empowers your next gunshot to explode in a ring of 16 random bullets. The enemy directly struck can only be hit by 50% of the bullets. Each bullet does 280 damage. 8s cd.", upgradeDesc: "+1 bullets fired. -0.65s cd."},
 
-        {id: 32, name: "Medkit", curLevel:-1, spr: ["item_gr", "medkit"], maxLevel:-1, desc:"Fully restore your HP.", upgradeDesc: ""},
+        {id: 32, name: "Medkit", curLevel:-1, spr: ["item_gr", "medkit"], maxLevel:-1, desc:"Restore 50% of your max HP.", upgradeDesc: ""},
 
 
     ];
@@ -163,7 +163,7 @@ export class GlobalVariables {
             {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp.", activated: false}
         ]}],
         [8, {type:8,name:"NTR-141",class:"pistol", dmg: 60, spd: 20000, rof: 16, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 21, load: 1, width: 1, rad: 1,
-         acc: 2, arpen: [0,0], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.05, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 2.5, arpen: [0,0], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.05, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Quality and Quantity", desc: "+22 flat on-hit damage", activated: false}]}],
 
         [9, {type:9,name:"Two-Fanged Wolf",class:"lmg", dmg: 150, spd: 20000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 2, pen: 2, pcd: -999, clip: 70, load: 1.75, width: 1, rad: 1,
@@ -197,6 +197,10 @@ export class GlobalVariables {
             {name: "Radical no.212", desc: "Bullets have a 25% chance to split into 3 upon hit.", activated: true}, 
             {name: "Blueshift", desc: "Direct hit damage multiplier doubled. Gain 100% direct hit chance.", activated: false}]}
         ],
+        [15, {type:15,name:"NTR-141 ser.H",class:"smg", dmg: 60, spd: 20000, rof: 11.5, spcd: [500, 1000, 50, 10000], shots: 1, pen: 1.5, pcd: -999, clip: 24, load: 1, width: 1, rad: 1,
+         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 36, weight: 0.06, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,0], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 2 flat clip size per 1 rate of fire."}, 
+         passives: [{name: "Jealousy Burst", desc: "Alt-fire to gain 100% critical chance and 2 pierce for 5s.", activated: true}, {name: "NTR Dogma", desc: "Firerate upgrades are twice as effective.", activated: false}, {name: "Indecency", desc: "Gain +0.02 pierce per enemy killed, up to +2 total. Resets on weapon switch.", activated: false}]}],
+
         /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
         acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 41, weight: 0.15, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 

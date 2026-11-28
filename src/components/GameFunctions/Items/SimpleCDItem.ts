@@ -14,13 +14,13 @@ export class SimpleCDItem extends Item{
         switch(this.key){
             case "Cancel Death": {
                 this.cooldown = 10;
-                this.scene.dbTimer = [750,750];
+                this.scene.dbTimer = [250,250];
                 this.maxCD = 60000;
                 break;
             } case "Focus Sash": {
                 this.cooldown = 10;
                 this.maxCD = 180000;
-                this.value = 0.25;
+                this.value = 0.15;
                 this.owner.sashed = true;
                 break;
             } case "Mandrake": {
@@ -50,7 +50,7 @@ export class SimpleCDItem extends Item{
                 break;
             } case "Focus Sash": {
                 this.upgradeCD(3000);
-                this.value -= 0.025;
+                this.value -= 0.015;
                 break;
             } case "Mandrake": {
                 this.owner.leech[1] += 2;

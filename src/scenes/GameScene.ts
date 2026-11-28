@@ -112,6 +112,9 @@ export class GameScene extends BaseScene {
 	private musicVolume: number = 0.6;
 	public curWave: number = 1;
 	public tempBoxes: number[] = [];;
+	private superPause: boolean = false;
+	private pScreen: Phaser.GameObjects.Image;
+	private storedVolume: number;
 
 	private nextButton: NextSceneButton;
 
@@ -125,6 +128,11 @@ export class GameScene extends BaseScene {
 	{
 		console.log('init, data');
 		this.masterData = data.gameData;
+		if(this.input.keyboard){
+			this.input.keyboard
+				.addKey(Phaser.Input.Keyboard.KeyCodes.P)
+				.on("down", this.forcePause, this);
+		}
 	}
 
 	create(): void {
@@ -162,6 +170,12 @@ export class GameScene extends BaseScene {
 		this.fScreen = new FlashScreen(this,0,0);
 		this.add.existing(this.fScreen);
 		this.fScreen.setDepth(100);
+
+		this.pScreen = this.add.image(0,0,"pscreen");
+		this.add.existing(this.pScreen);
+		this.pScreen.setScale(4);
+		this.pScreen.setDepth(999);
+		this.pScreen.setVisible(false);
 
 		this.cameras.main.setBounds(-5000,-5000,10000,10000);
 		this.cameras.main.setZoom(this.zoom[0],this.zoom[1]);
@@ -299,6 +313,8 @@ export class GameScene extends BaseScene {
 		this.musicVolume = 0.8;
 		this.curWave = 1;
 		this.tempBoxes = [];
+		this.superPause = false;
+		this.storedVolume = 0;
 	}
 
 	initiateTestObjects(){
@@ -354,7 +370,7 @@ export class GameScene extends BaseScene {
 			this.paused = false;
 			this.eTimer[0] = this.eTimer[1];
 			this.dbTimer[0] = this.dbTimer[1];
-			this.player.curIFrames += 3000;
+			this.player.curIFrames += 5000;
 			this.addHitEffect(new ScalingEffect(this,this.player.x,this.player.y,"superforce",500,0,0,[0,6],[1,0], "follow"));
 			this.player.health = 1;
 			this.sound.play("megacancel", {volume:0.5});
@@ -381,6 +397,9 @@ export class GameScene extends BaseScene {
 		const pointer = this.input.activePointer;
 		const worldX = this.cameras.main.getWorldPoint(pointer.x, pointer.y).x;
  		const worldY = this.cameras.main.getWorldPoint(pointer.x, pointer.y).y;
+		if(this.superPause){
+			return;
+		}
 		this.fScreen.update(time, delta);
 		if(this.musicList[0] != null){
 			if(this.musicList[0] instanceof Music){
@@ -399,6 +418,7 @@ export class GameScene extends BaseScene {
 		if(this.dead){
 			if(this.dbTimer[0] > 0){
 				this.dbTimer[0] -= delta;
+				this.ui.update(time,delta);
 				if(this.dbTimer[0] <= 0){
 					if(this.player.lives > 1){
 						this.revive();
@@ -421,6 +441,7 @@ export class GameScene extends BaseScene {
 			}
 		} else {
 			if(this.shopping){
+				this.ui.update(time,delta);
 				if(this.myShop.dropping){
 					this.myShop.updateDrop(time, delta);
 				} else {
@@ -438,7 +459,6 @@ export class GameScene extends BaseScene {
 					this.openItemShop();
 				}
 			}
-			this.ui.update(time,delta);
 			//this.tyText.setPosition(worldX,worldY+80);
 			//this.tyText.setText("Pointer: " + worldX + ", " + worldY);
 			this.player.update(time, delta);
@@ -450,6 +470,7 @@ export class GameScene extends BaseScene {
 			this.updateEffects(time,delta);
 			this.unstackEnemies();
 			this.gUI.update(time,delta);
+			this.ui.update(time,delta);
 			this.sounds = [];
 		}
 	}
@@ -1126,6 +1147,32 @@ export class GameScene extends BaseScene {
 
 		this.queuedMusic = this.getNextMusic();
 		console.log("next music" + this.queuedMusic);
+
+	}
+
+	forcePause(){
+		if(this.shopping){
+			return;
+		}
+		if(this.superPause){
+			this.superPause = false;
+			this.pScreen.setVisible(false);
+			if(this.musicList[0] != null){
+				this.musicList[0].setVolume(this.storedVolume);
+				this.storedVolume = 0;
+			}
+		} else {
+			this.superPause = true;
+			this.pScreen.setVisible(true);
+			this.pScreen.setPosition(this.player.x,this.player.y);
+			if(this.musicList[0] != null){
+				//this.sound.play("pause", {volume: 0.75});
+				this.storedVolume = this.musicList[0].volume;
+				this.musicList[0].setVolume(this.storedVolume*0.25);
+			}
+
+		}
+
 
 	}
 

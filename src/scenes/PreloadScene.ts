@@ -58,19 +58,52 @@ export class PreloadScene extends BaseScene {
 		});
 
 		// Load assets
+		let success: boolean = true;
 		for (let image of images) {
-			this.load.image(image.key, image.path);
+			try {
+				this.load.image(image.key, image.path);	
+			} catch {
+				success = false;
+				console.log("Could not load image: " + image.key);
+			}
+		}
+		if(success){
+			console.log("Loaded images successfully.");
+		} else {
+			console.log("WARNING: One or more image files could not be loaded.");
 		}
 
+		success = true;
 		for (let image of spritesheets) {
-			this.load.spritesheet(image.key, image.path, {
-				frameWidth: image.width,
-				frameHeight: image.height,
-			});
+			try{
+				this.load.spritesheet(image.key, image.path, {
+					frameWidth: image.width,
+					frameHeight: image.height,
+				});
+			} catch {
+				success = false;
+				console.log("Could not load spritesheet: " + image.key);
+			}
+		}
+		if(success){
+			console.log("Loaded spritesheets successfully.");
+		} else {
+			console.log("WARNING: One or more spritesheet files could not be loaded.");
 		}
 
+		success = true;
 		for (let audio of audios) {
-			this.load.audio(audio.key, audio.path);
+			try{
+				this.load.audio(audio.key, audio.path);
+			} catch {
+				success = false;
+				console.log("Could not load audio: " + audio.key);
+			}
+		}
+		if(success){
+			console.log("Loaded audio successfully.");
+		} else {
+			console.log("WARNING: One or more audio files could not be loaded.");
 		}
 	}
 

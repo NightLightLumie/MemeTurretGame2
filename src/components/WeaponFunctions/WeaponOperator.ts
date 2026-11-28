@@ -315,6 +315,29 @@ export class WeaponOperator{
                 let bb = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd/2, a+ofs,0,1, w, [{cmd: "burst", amt: 1}, {cmd: "pburst", amt: 1}], [a,xamt]);
                 this.p.scene.addBullet(bb);
                 break; 
+           } case 15: { //NTR-141 ser.H
+                let cb: Buff;
+                cb = {
+                    name: "Jealousy Burst_cr",
+                    type: "crit",
+                    duration: [5000,5000],
+                    cooldown: [-1, -1],
+                    amount: 1,
+                    deleteMe: false
+                }
+                w.applyBuff(cb);
+                let cb2: Buff;
+                cb2 = {
+                    name: "Jealousy Burst_pc",
+                    type: "pierce",
+                    duration: [5000,5000],
+                    cooldown: [-1, -1],
+                    amount: 2,
+                    deleteMe: false
+                }
+                w.applyBuff(cb2);
+                this.p.scene.sound.play("activate_1", {volume: 0.25});
+                break;
            } default: {
                break;
            }
@@ -337,6 +360,7 @@ export class WeaponOperator{
            } case 5: { //windmill
            } case 11: { //windmill SE
            } case 4: { //bjuron
+           } case 15: { //NTR-141 ser.H
            } case 13: { //NTR-67 PS
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});

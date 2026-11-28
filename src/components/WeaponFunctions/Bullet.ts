@@ -91,8 +91,8 @@ export class Bullet extends Phaser.GameObjects.Container{
 
         this.weaponID = wp;
         this.owner = own;
-        this.pierce = pen;
-        this.dmg = dmg;
+        this.pierce = pen+this.owner.myBuffs.pierce;
+        this.dmg = dmg*this.owner.myBuffs.dmg;
 
         this.thits = [];
         this.tags = [];
@@ -486,7 +486,6 @@ export class Bullet extends Phaser.GameObjects.Container{
     informKill(){
         this.trackers.forEach((t) => {
             if(t != null){
-                console.log("notifying kill");
                 t.notify("kill", 1);
             } 
         });

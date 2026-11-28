@@ -173,7 +173,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
                     count++;
                     switch(tmp.passives[px].name){
                         case "Romp": {
-                            pst+= ("true damage equal to "+(10*(1+(ag[18]*0.2))).toFixed(2) + "x the pre-augment base damage.");
+                            pst+= ("true damage equal to "+(10*(1+(ag[18]*0.25))).toFixed(2) + "x the pre-augment base damage.");
                             break;
                         } default: {
                             break;

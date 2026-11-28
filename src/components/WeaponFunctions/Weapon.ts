@@ -3,6 +3,7 @@ import { WeaponParams } from "./WeaponOperator";
 import { Augment } from "../DataTypes";
 import { Notifiable } from "./Receiver";
 import { BaseScene } from "@/scenes/BaseScene";
+import { includes } from "zod";
 //10 upgrade slots
 //up to 3, +1 for augmentation
 //level goes to 10, + 13 for augmentation
@@ -90,7 +91,8 @@ implements Notifiable {
     public specialStat: number = 0;
 
     public crit: number[] = [0,0];
-    public killtracker: number[] = [0,0];
+    public hitTracker: number[] = [0,0];
+    public killTracker: number[] = [0,0];
     public conv: number = 0;
     public pvalue: number[] = [0,0,0,0,0,0];
     public width: number = 0;
@@ -119,9 +121,8 @@ implements Notifiable {
     public reqAmmoForSpecial: boolean = false;
 
     private multiplier: number = 0.25;
-
-
-
+    private activePassives: string[] = [];
+    private buffResetConditions: string[] = [];
 
     constructor(scene: BaseScene, wp: WeaponParams, augments: Augment[] = []){
         super();
@@ -133,14 +134,14 @@ implements Notifiable {
             dmg: 1,
             dh: 0,
             crit: 0,
-            pierce: 1,
+            pierce: 0,
         }
         this.baseBuffState = {
             rof: 1,
             dmg: 1,
             dh: 0,
             crit: 0,
-            pierce: 1,
+            pierce: 0,
         }
         
         this.buffList = [];
@@ -184,6 +185,7 @@ implements Notifiable {
             this.wp.passives.forEach((p) => {
                 //console.log("initiating passive: " + p.name + ", " + p.activated);
                 if(p.activated) {
+                    this.activePassives.push(p.name);
                     this.initiatePassive(p.name);
                 }
             })
@@ -230,6 +232,11 @@ implements Notifiable {
             } case 12: {
                 this.onHit += (3*this.specialStat*(this.pierce-this.wp.pen))*(1+(0.1*this.augVars[7]));
                 break;
+            } case 15: {
+                this.maxAmmo = Math.trunc(Math.round(this.wp.clip*((1+(0.1*this.augVars[3])))));
+                this.maxAmmo += Math.trunc(Math.round(2*this.rof));
+                this.curAmmo = this.maxAmmo;
+                break;
             } default: {
                 break;
             }
@@ -268,10 +275,11 @@ implements Notifiable {
             } case "Full Tilt": {
                 this.maxAmmo = Math.trunc(Math.round(this.maxAmmo *= 1.25));
                 this.curAmmo = this.maxAmmo;
-                this.killtracker = [0,10];
+                this.hitTracker = [0,10];
                 this.conv = 0.04;
-                this.maxCD = 1000/(this.rof*(1+0.1+(this.conv*this.killtracker[0])));
+                this.maxCD = 1000/(this.rof*(1+0.1+(this.conv*this.hitTracker[0])));
                 this.updaters.push(name);
+                this.buffResetConditions = ["reload", "switch"];
                 break;
             } case "Snaggletooth": {
                 this.pvalue[0] += 0.5
@@ -297,6 +305,12 @@ implements Notifiable {
                 break;
             } case "Penetrating Blast": {
                 this.reqAmmoForSpecial = true;
+                break;
+            } case "Against the Flow": {
+                this.buffResetConditions = ["switch"];
+                break;
+            } case "Indecency": {
+                this.buffResetConditions = ["switch"];
                 break;
             } default: {
                 break;
@@ -337,6 +351,13 @@ implements Notifiable {
             } case "Blueshift": {
                 this.multiplier *= 2;
                 this.dh += 1;
+                break;
+            } case "NTR Dogma": {
+                this.rof = (this.wp.rof*(1+(0.2*this.augVars[2])));
+                this.maxCD = 1000/this.rof;
+                if(this.specialStat > 0){
+                    this.parseSpecialStat();
+                }
                 break;
             } default: {
                 break;
@@ -479,7 +500,7 @@ implements Notifiable {
         if(this.loading){
             if(this.loadTime > 0){
                 this.loadTime -= d;
-                this.killtracker[0] = 0;
+                this.hitTracker[0] = 0;
                 if(this.loadTime <= 0){
                     this.endReload();
                 }
@@ -497,11 +518,9 @@ implements Notifiable {
             switch(u){
                 case "Full Tilt": {
                     this.cooldown = this.cooldown/(this.maxCD*(1/this.myBuffs.rof));
-                    this.maxCD = (1/this.myBuffs.rof)*1000/(this.rof*(1+0.1+(this.conv*this.killtracker[0])));
+                    this.maxCD = (1/this.myBuffs.rof)*1000/(this.rof*(1+0.1+(this.conv*this.hitTracker[0])));
                     this.cooldown *= (this.maxCD*(1/this.myBuffs.rof));
                     break;
-                } case "Hibachi": {
-
                 } default: {
                     break;
                 }
@@ -608,23 +627,23 @@ implements Notifiable {
         switch(b.type){
             case "rof": {
                 this.myBuffs.rof -= b.amount;
-                if(this.myBuffs.rof < ref.rof){ this.myBuffs.rof = ref.rof }
+                if(this.myBuffs.rof <= ref.rof){ this.myBuffs.rof = ref.rof }
                 break;
             } case "dmg": {
                 this.myBuffs.dmg -= b.amount;
-                if(this.myBuffs.dmg < ref.dmg){ this.myBuffs.dmg = ref.dmg }
+                if(this.myBuffs.dmg <= ref.dmg){ this.myBuffs.dmg = ref.dmg }
                 break;
             } case "dh": {
                 this.myBuffs.dh -= b.amount;
-                if(this.myBuffs.dh < ref.dh){ this.myBuffs.dh = ref.dh }
+                if(this.myBuffs.dh <= ref.dh){ this.myBuffs.dh = ref.dh }
                 break;
             } case "crit": {
                 this.myBuffs.crit -= b.amount;
-                if(this.myBuffs.crit < ref.crit){ this.myBuffs.crit = ref.crit }
+                if(this.myBuffs.crit <= ref.crit){ this.myBuffs.crit = ref.crit }
                 break;
             } case "pierce": {
                 this.myBuffs.pierce -= b.amount;
-                if(this.myBuffs.pierce < ref.pierce){ this.myBuffs.pierce = ref.pierce }
+                if(this.myBuffs.pierce <= ref.pierce){ this.myBuffs.pierce = ref.pierce }
                 break;
             } default: {
                 break;
@@ -690,8 +709,10 @@ implements Notifiable {
             if(this.scene instanceof GameScene){
                 this.scene.player.emit("startReload");
             }
+            if(this.buffResetConditions.includes("reload")){
+                this.purgeBuffs();
+            }
 
-            this.killtracker[0] = 0;
         }
     }
 
@@ -707,11 +728,14 @@ implements Notifiable {
     }
 
     instantLoad(){
-        this.killtracker[0] = 0;
+        this.hitTracker[0] = 0;
         this.scene.sound.play("end_reload", {volume:0.75});
         this.loadTime = 0;
         this.loading = false;
         this.curAmmo = this.maxAmmo;
+        if(this.buffResetConditions.includes("reload")){
+            this.purgeBuffs();
+        }
         this.lastAmmoReloaded = 0;
     }
 
@@ -730,15 +754,40 @@ implements Notifiable {
 
     reset(){
         this.bursts = [];
-        this.killtracker[0] = 0;
+        if(this.buffResetConditions.includes("switch")){
+            this.purgeBuffs();
+        }
         if(this.loadTime > 0) {
             this.loadTime = this.maxLoad;
         }
     }
 
 	notify(type: string, amt: number){
-
+        if(type == "kill"){
+            this.updateKillPassives(amt);
+        }
 	}
+
+    updateKillPassives(n: number){
+        if(this.activePassives.includes("Indecency")){
+            let start = this.killTracker[0];
+            this.killTracker[0] += n;
+            if(this.killTracker[0] > this.killTracker[1]){
+                this.killTracker[0] = this.killTracker[1];
+            }
+            let diff = this.killTracker[0] - start;
+            if(diff > 0){
+                this.myBuffs.pierce += (0.02)*diff;
+            }
+        }
+    }
+
+    purgeBuffs(){
+        this.myBuffs = structuredClone(this.baseBuffState);
+        this.buffList = [];
+        this.killTracker[0] = 0;
+        this.hitTracker[0] = 0;
+    }
 
     fire(){
 

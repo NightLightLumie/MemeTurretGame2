@@ -1,6 +1,7 @@
 import { DamageInstance, GameScene } from "@/scenes/GameScene";
 import { WeaponDisplay } from "./WeaponDisplay";
-import { Bullet } from "./WeaponFunctions/Bullet";
+import { GunFu } from "./GameFunctions/Items/GunFu";
+import { UltrasonicBarrier } from "./GameFunctions/Items/UltrasonicBarrier";
 import { Weapon } from "./WeaponFunctions/Weapon";
 import { Item } from "./GameFunctions/Items/Item";
 import { ScalingEffect } from "./Graphics/ScalingEffect";
@@ -121,6 +122,10 @@ implements Notifiable {
 	public eRegenPoint: number = 0;
 	public leech: number[] = [0,0,0];
 	public inhibitor: number = 0;
+	public itemBuffStacks: {type: string, amt: number}[] = [
+		{type: "Spinach", amt: 0}, {type: "Hi-Power Rounds", amt: 0},
+		{type: "Huge Rod", amt: 0}
+	];
 
 	//loadout 
 	public loadout: [Weapon,Weapon,Weapon];
@@ -268,6 +273,7 @@ implements Notifiable {
 		*/
 		this.itDisp.redrawItems();
 		this.calcNextLevel();
+
 	}
 
 	setDefaultLoadout(){
@@ -298,11 +304,11 @@ implements Notifiable {
 	relayHit(id: number){
 		this.loadout.forEach((lw) => {
 			if(lw.wp.type == id){
-				if(lw.killtracker[1] > 0){
+				if(lw.hitTracker[1] > 0){
 					//console.log("relaying hit");
-					lw.killtracker[0]++;
-					if(lw.killtracker[0] > lw.killtracker[1]){
-						lw.killtracker[0] = lw.killtracker[1];
+					lw.hitTracker[0]++;
+					if(lw.hitTracker[0] > lw.hitTracker[1]){
+						lw.hitTracker[0] = lw.hitTracker[1];
 					}
 				}
 			}
@@ -310,8 +316,9 @@ implements Notifiable {
 	}
 
 	upgradeHP(n: number){
-		this.bonusHP += n;
-		this.health += n;
+		let amt = Math.trunc(n*this.baseHP);
+		this.bonusHP += amt;
+		this.health += amt;
 		this.maxHP = this.baseHP + this.bonusHP;
 	}
 
@@ -433,25 +440,31 @@ implements Notifiable {
 	}
 
 	takeDamage(n: number){
+		let sturdy: boolean = false;
 		if((this.sashed) && (n >= this.health)){
 			let itm = this.findItem("Focus Sash");
 			if((this.health/this.maxHP) > itm.value){
 				if(itm.setCooldown()){
-					n = this.health-1;
-					this.curIFrames += 3000;
+					sturdy = true;
 					this.bankedCasts++;
 				}
 			}
 		}
+
+		this.health -= n;
+		if((this.health <= 0) && sturdy){
+			this.health = 1;
+			this.health += (0.25*this.maxHP);
+		}
+
 		this.redHP = 0;
 		if(this.deferDamage > 0){
-			if(n<this.health){
-				this.redHP += n*this.deferDamage;
-			} else {
-				this.redHP += this.health*this.deferDamage;
+			this.redHP += n*this.deferDamage;
+			if(this.redHP > (this.maxHP - this.health)){
+				this.redHP = this.maxHP - this.health;
 			}
 		}
-		this.health -= n;
+
 		if(this.health <= 0){ 
 			this.health = 0;
 			this.die();
@@ -500,6 +513,20 @@ implements Notifiable {
 		})
 		return rt;
 	}
+
+	gatherShields(): number{
+        let tAmount = 0;
+        if(this.tShields.length > 0){
+            this.tShields.forEach((st) => {
+                if(st.amount > 0){
+                    tAmount += st.amount;
+                }
+            });
+        } else {
+            tAmount = 0;
+        }
+		return tAmount;
+    }
 
 
 	addScore(n: number){
@@ -702,10 +729,14 @@ implements Notifiable {
 			this.rhpBar.setScale((this.health+this.redHP)/this.maxHP,1);
 		}
 
-		if(((this.health/this.maxHP) <= 0.65) && ((this.health/this.maxHP) > 0.3)) {
-			this.hpBar.fillColor = 0xFFFF00;
-		} else if (((this.health/this.maxHP) <= 0.3)) {
-			this.hpBar.fillColor = 0xFF8900;
+		let percent = this.health/this.maxHP;
+
+		if(percent < 0.25){
+			this.hpBar.fillColor = 0x962D00;
+		} else if (percent < 0.5){
+			this.hpBar.fillColor = 0xFF8C00;
+		} else if (percent < 0.75){
+			this.hpBar.fillColor = 0xFFF200;
 		} else {
 			this.hpBar.fillColor = 0x00FF00;
 		}
@@ -748,7 +779,6 @@ implements Notifiable {
 
 	forceReload(){
 		this.loadout[this.activeWeapon].startReload();
-		this.emit("startReload");
 	}
 
 	addSticky(t: Target){
@@ -903,6 +933,32 @@ implements Notifiable {
 	}
 	unFireSpecial(){
 		this.spFiring = false;
+	}
+
+	fetchItemBuffStacks(key: string): number{
+		let n = -1;
+		this.itemBuffStacks.forEach((it) => {
+			if(it.type == key){
+				n = it.amt;
+			}
+		})
+		if(n == -1){
+			console.log("Searched for invalid permabuff item! - " + key);
+		}
+		return n;
+	}
+
+	logItemBuffStacks(key: string, n: number){
+		let found = false;
+		this.itemBuffStacks.forEach((it) => {
+			if(it.type == key){
+				it.amt += n;
+				found = true;
+			}
+		})
+		if(!found){
+			console.log("Tried to log invalid permabuff item! - " + key);
+		}
 	}
 
 

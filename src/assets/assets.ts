@@ -16,6 +16,7 @@ const images: Image[] = [
 	image('backgrounds/topbar', 'topbar'),
 	image('backgrounds/redlines', 'redlines'),
 	image('backgrounds/rip', 'rip'),
+	image('backgrounds/pscreen', 'pscreen'),
 
 	//Cutscenes
 	image('cutscenes/expo1', 'expo_1'),
@@ -49,6 +50,7 @@ const images: Image[] = [
 	image('cutscenes/skipscreen', 'skipscreen'),
 	// Characters
 	image('characters/player', 'player'),
+	image('characters/turret_icon', 'turret_icon'),
 
 	// Items
 	image('items/coin', 'coin'),
@@ -103,6 +105,7 @@ const images: Image[] = [
 	image('items/runecircle', 'runecircle'),
 	image('items/hipowerrounds', 'hipowerrounds'),
 	image('items/danmakucharm', 'danmakucharm'),
+	image('items/medkit', 'medkit'),
 	// UI
 	image('ui/hud', 'hud'),
 	image('ui/progressarrow', 'progressarrow'),
@@ -157,6 +160,7 @@ const images: Image[] = [
 	image('weapons/gun_12', 'gun_12'),
 	image('weapons/gun_13', 'gun_13'),
 	image('weapons/gun_14', 'gun_14'),
+	image('weapons/gun_15', 'gun_15'),
 	image('weapons/gun_placeholder', 'gun_placeholder'),
 
 	image('weapons/aug_0', 'aug_0'),
@@ -328,7 +332,8 @@ const audios: Audio[] = [
 	sound('weapons/gun_12_multi', 'gun_12_multi', 0.5),
 	sound('weapons/gun_13', 'gun_13', 0.5),
 	sound('weapons/gun_14', 'gun_14', 0.5),
-	
+	//sound('weapons/gun_15', 'gun_15', 0.5),
+
 	sound('weapons/multishrap', 'multishrap', 0.5),
 	sound('weapons/miniblast', 'miniblast', 0.5),
 	sound('weapons/equip', 'equip', 0.5),
@@ -343,6 +348,7 @@ const audios: Audio[] = [
 	sound('tree/succ_low', 'succ_low', 0.5),
 	sound('tree/suck', 'suck', 0.5),
 	sound('tree/smash', 'smash', 0.5),
+	sound('tree/bigfail', 'bigfail', 0.5),
 	sound('tree/bossannounce', 'bossannounce', 0.5),
 	sound('tree/launch', 'launch', 0.5),
 	sound('player/miss', 'miss', 0.5),

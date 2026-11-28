@@ -109,12 +109,15 @@ export class ItemButton extends Button {
                 switch(this.key){
                     case "Spinach": {
                         this.scene.player.upgradeHP(0.05);
+                        this.scene.player.logItemBuffStacks(this.key, 1);
                         break;
                     } case "Hi-Power Rounds": {
                         this.scene.player.bonusGunDamage += 0.05;
+                        this.scene.player.logItemBuffStacks(this.key, 1);
                         break;
                     } case "Huge Rod": {
-                        this.scene.player.bonusSpellDamage += 0.1;
+                        this.scene.player.bonusSpellDamage += 0.075;
+                        this.scene.player.logItemBuffStacks(this.key, 1);
                         break;
                     } case "Medkit": {
                         this.scene.player.health += (0.5*this.scene.player.maxHP);
@@ -196,8 +199,29 @@ export class ItemButton extends Button {
         }
     }
 
+    adjustPermabuffStackDesc(key: string){
+        switch(key){
+            case "Spinach": {
+                this.txt += " (Current bonus: " + (5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
+                break;
+            } case "Hi-Power Rounds": {
+                this.txt += " (Current bonus: " + (5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
+                break;
+            } case "Huge Rod": {
+                this.txt += " (Current bonus: " + (7.5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
+                break;
+            } case "Medkit": {
+                break;
+            } default: {
+                console.log ("Idiot programmer searched for wrong permabuff item: "+ this.key);
+                break;
+            }
+        }
+    }
+
     loadItem(key: string, owned: boolean){
         let rs = this.scene.masterData.getItemParams(key);
+        let rb = this.scene.masterData.getInfiniteItems();
         if(rs.name == "default"){
             console.log("Loaded invalid item: ''" + key + "'' to shop.");
             return;
@@ -212,6 +236,9 @@ export class ItemButton extends Button {
             } else {
                 this.mode = "buy";
                 this.txt = rs.desc;
+                if(rb.includes(key)){
+                    this.adjustPermabuffStackDesc(key);
+                }
             }
             this.bkg.setTexture(rs.spr[0]);
             this.over.setTexture(rs.spr[1]);

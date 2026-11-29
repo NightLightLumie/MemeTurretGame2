@@ -46,8 +46,8 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
     public wrap: number[] = [800,600];
     public augData: Phaser.GameObjects.Text;
     public title: Phaser.GameObjects.Text;
-    public tl: number[] = [180,540,50,1250,200,50];
-    public dt: number[] = [180,640,30,1250,310,30];
+    public tl: number[] = [180,460,50,1250,200,50];
+    public dt: number[] = [180,560,30,1250,310,30];
 
 
     constructor(scene: UpgradeScene, own:AugmentUI, x: number, y: number){
@@ -191,10 +191,12 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
 
     engageUpgradeMode(ix: number){
         this.curMode = "upgrade";
+        this.scene.moveMoneyText(1360,840);
+        this.scene.refreshMoneyText();
         this.closebtn.setMode("close");
         this.augindex = ix;
         this.closebtn.unveil();
-        this.checkAugCap();
+        let notatcap: boolean = this.checkAugCap();
         this.title.setPosition(this.tl[0], this.tl[1]);
         this.title.setFontSize(this.tl[2]);
         this.augData.setPosition(this.dt[0], this.dt[1]);
@@ -202,10 +204,23 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.title.setWordWrapWidth(this.wrap[0]);
         this.augData.setWordWrapWidth(this.wrap[0]);
         this.updateText();
+        let cc = this.getAugCost();
+        if(notatcap){
+            if(cc > this.scene.masterData.money){
+                this.augData.setText(this.owner.tempGun.augs[this.augindex].desc + "\n" + "Cost: " + cc + "€  (Insufficient funds)");
+            } else {
+                this.augData.setText(this.owner.tempGun.augs[this.augindex].desc + "\n" + "Cost: " + cc + "€");
+            }
+        } else {
+            this.augData.setText(this.owner.tempGun.augs[this.augindex].desc);
+        }
+
     }
     
     engageAddMode(ix: number){
         this.curMode = "add";
+        this.scene.moveMoneyText(780,820);
+        this.scene.refreshMoneyText();
         this.closebtn.setMode("add");
         this.augindex = ix;
         this.upbtn.veil();
@@ -222,6 +237,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
 
     engageMacguffinMode(){
         this.curMode = "macguffin";
+        this.scene.hideMoneyText();
         this.closebtn.setMode("macguffin");
         this.closebtn.setPosition(386,900);
         this.upbtn.veil();
@@ -256,8 +272,10 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
     }
 
     buy(n: number){
+        console.log("spent: " + n )
         this.scene.masterData.money -= n;
         this.scene.sound.play("buyitem", {volume: 0.4});
+        this.scene.refreshMoneyText();
     }
 
     checkOverAugs(){
@@ -474,12 +492,21 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
 
     updateText(){
         this.title.setText(this.owner.tempGun.augs[this.augindex].name);
-        this.augData.setText(this.owner.tempGun.augs[this.augindex].desc);
     }
 
     updateAugText(ag: Augment){
         this.title.setText(ag.name);
         this.augData.setText(ag.desc);
+    }
+
+    updateAugButtonText(ag: Augment, cost: number){
+        this.title.setText(ag.name);
+        if(cost > this.scene.masterData.money){
+            this.augData.setText(ag.desc + "\n" + "Cost: " + cost + "€  (Insufficient funds)");
+        } else {
+            this.augData.setText(ag.desc + "\n" + "Cost: " + cost + "€");
+        }
+
     }
 
     clearText(){
@@ -530,6 +557,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.owner.finalizeAugments();
         this.owner.closeAugScreen("upgrade", this.augindex);
         this.clearText();
+        this.scene.resetMoneyText();
         this.augindex = -1;
     }
 
@@ -558,6 +586,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
             ov.destroy();
         })
         this.overAugBtns = [];
+        this.scene.resetMoneyText();
         this.owner.closeAugScreen("macguffin", this.augindex);
     }
 
@@ -570,6 +599,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.owner.closeAugScreen("add", this.augindex);
         this.owner.cleanUpAddScreen();
         this.clearText();
+        this.scene.resetMoneyText();
     }
 
     swapAddMode(){
@@ -583,20 +613,53 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.owner.openAugScreen("upgrade", this.augindex);
     }
 
-    checkAugCap(){
+    checkAugCap(): boolean{
         if((this.owner.tempGun.augs[this.augindex].level >= this.owner.tempGun.augs[this.augindex].maxlv) || 
         (this.owner.tempGun.augs[this.augindex].level >= this.owner.tempGun.augs[this.augindex].lvcap)){
             this.upbtn.rest();
+            return false;
         } else {
             this.upbtn.unveil();
+            return true;
         }
     }
 
+    checkAugCost(): boolean{
+        let n = this.scene.masterData.getAugmentCost(this.owner.tempGun.augs[this.augindex].name);
+        let cost = Math.round((this.owner.tempGun.augs[this.augindex].level*n[0])+(n[1]*Math.pow(1.25, this.owner.tempGun.augs[this.augindex].level)));
+        if(this.scene.masterData.money > cost){
+            return true;
+        } else {
+            return false;
+        }
+        
+    }
+
+    getAugCost(): number {
+        let n = this.scene.masterData.getAugmentCost(this.owner.tempGun.augs[this.augindex].name);
+        let cost = Math.round((this.owner.tempGun.augs[this.augindex].level*n[0])+(n[1]*Math.pow(1.25, this.owner.tempGun.augs[this.augindex].level)));
+        return cost;
+    }
+
     upgrade(){
+        if(this.scene.masterData.money < this.getAugCost()){
+            this.scene.sound.play("cancelfail", {volume:0.25});
+            return;
+        }
         if((this.owner.tempGun.augs[this.augindex].level < this.owner.tempGun.augs[this.augindex].maxlv) && 
         (this.owner.tempGun.augs[this.augindex].level < this.owner.tempGun.augs[this.augindex].lvcap)) {
+            this.buy(this.getAugCost());
             this.owner.tempGun.augs[this.augindex].level += 1;
-            this.checkAugCap();
+            if(this.checkAugCap()){
+                let cc = this.getAugCost();
+                if(cc > this.scene.masterData.money){
+                        this.augData.setText(this.owner.tempGun.augs[this.augindex].desc + "\n" + "Cost: " + cc + "€  (Insufficient funds)");
+                } else {
+                        this.augData.setText(this.owner.tempGun.augs[this.augindex].desc + "\n" + "Cost: " + cc + "€");
+                }
+            } else {
+                this.augData.setText(this.owner.tempGun.augs[this.augindex].desc);
+            }
             this.owner.relightSingleBarByAug(this.augindex);
         } else {
             console.log("Attempted to upgrade past cap.");

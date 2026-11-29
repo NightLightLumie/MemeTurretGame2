@@ -21,8 +21,8 @@ export class GlobalVariables {
     public maxAugOverLevel: number = 13;
     public maxAugLevel: number = 10;
     public boxCount: number = 0;
-    public money: number = 5000;
-    public widgets: number = 10;
+    public money: number = 10000;
+    public widgets: number = 500;
     public skipcutscenes: boolean;
 
     public defaultItem: ItemParams = {id: -999, name: "default", spr: ["itemtile", "itemtile"], curLevel:0, maxLevel:10, desc:"DEFAULT", upgradeDesc: "DEFAULT"};
@@ -239,7 +239,7 @@ export class GlobalVariables {
     ]);
 
     public passiveRollChance: Map<string, number> = new Map([
-        ["Hi-Point", 0.001],
+        ["Hi-Point", 0.1],
         ["Full Tilt", 0.1],
         ["Timeless", 0.05],
         ["Long Bolts", 0.1],

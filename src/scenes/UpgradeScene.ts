@@ -114,7 +114,7 @@ export class UpgradeScene extends BaseScene {
 			text: "Money: " + "\n" + (this.masterData.money) + "€",
 		});
 		this.moneyTxt.setOrigin(0,0.5);
-		this.moneyTxt.setDepth(11);
+		this.moneyTxt.setDepth(149);
 		this.add.existing(this.moneyTxt);
 
 		this.flashlines = this.add.image(0, 0, "redlines");
@@ -628,7 +628,21 @@ export class UpgradeScene extends BaseScene {
 	}
 	
 	resetMoneyText(){
-		this.moneyTxt.setPosition(24, 96)
+		this.moneyTxt.setVisible(true);
+		this.moneyTxt.setPosition(24, 96);
+		this.moneyTxt.setText("Money: " + "\n" + (this.masterData.money) + "€");
+	}
+
+	hideMoneyText(){
+		this.moneyTxt.setVisible(false);
+	}
+
+	moveMoneyText(x: number, y: number){
+		this.moneyTxt.setPosition(x, y);
+	}
+
+	refreshMoneyText(){
+		this.moneyTxt.setText("Money: " + "\n" + (this.masterData.money) + "€");
 	}
 
 	addEffect(e: Effect){

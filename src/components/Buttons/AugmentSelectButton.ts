@@ -49,7 +49,7 @@ export class AugmentSelectButton extends Button{
         this.sp.setFrame(1);
         this.bkg.setAlpha(1);
         this.scene.sound.play("itemhover", {volume:0.75});
-        this.owner.updateAugText(this.aug);
+        this.owner.updateAugButtonText(this.aug, this.cost);
     }
 
     onOut(){
@@ -60,6 +60,7 @@ export class AugmentSelectButton extends Button{
 
     trigger(){
         if(this.owner.verifyCost(this.cost)){
+            this.owner.buy(this.cost);
             this.owner.replaceEmptyAugment(this.aug);
             this.owner.swapAddMode();
         } else {

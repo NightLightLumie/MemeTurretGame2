@@ -491,7 +491,6 @@ export class Bullet extends Phaser.GameObjects.Container{
     }
 
     informKill(){
-        console.log("informing kill");
         this.trackers.forEach((t) => {
             if(t != null){
                 t.notify("kill", 1);

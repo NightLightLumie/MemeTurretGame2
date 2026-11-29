@@ -264,7 +264,6 @@ implements Notifiable {
 		this.curGunAngle = 0;
 
 		this.danmaku = false;
-		this.items.push(new LavaBucket(this.scene,this,"Lava Bucket", 0));
 		/*
 		this.items.push(new GunFu(this.scene,this,"Gun-Fu", 0));
 		this.items.push(new StatItem(this.scene,this,"Cast Gun", 1));

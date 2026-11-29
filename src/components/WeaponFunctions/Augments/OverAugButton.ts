@@ -200,7 +200,15 @@ export class OverAugButton extends Button{
         this.lockout = false;
     }
 
-    process(){
+    process(n: number){
+        if(n < 5){
+        } else if (n < 15) {
+            this.scene.sound.play("success_small", {volume: 2});
+        } else if (n < 50) {
+            this.scene.sound.play("success_medium", {volume: 0.5});
+        } else {
+            this.scene.sound.play("success_great", {volume: 0.75});
+        }
         if(this.maxLen < 0){
             let bx = this.basePos[0]+AugmentBar.begin-32+6+(AugmentBar.offset*(1))-(AugmentBar.offset/2);
             this.ref.scene.addEffect(new ExpandEffect(this.scene,bx,this.basePos[1],"augboxwhite",500,0,0,[1,1],[1,20],[0.35,0]));
@@ -247,13 +255,14 @@ export class OverAugButton extends Button{
                 this.primed = false;
                 this.ref.executeRoll(this.storedamt,this.success);
                 this.ref.subtractWidgets(this.storedamt);
+                let signal = this.storedamt;
                 this.storedamt = 0;
                 if(this.success){
                     this.success = false;
-                    this.process();
+                    this.process(signal);
                 } else {
                     this.success = false;
-                    this.ref.failRoll();
+                    this.ref.failRoll(signal);
                 }
             } else {
                 this.x = this.basePos[0] + -6 + (Math.random()*12);

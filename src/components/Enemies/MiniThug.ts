@@ -29,6 +29,9 @@ export class MiniThug extends Thug{
         this.ghosting = true;
         this.invuln = true;
         this.aCD = [0,350];
+        if(this.difficulty >= 40){
+            this.armor = [50,50];
+        }
     }
 
     rescaleVelocity(n: number){

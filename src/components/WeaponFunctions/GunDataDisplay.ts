@@ -125,16 +125,16 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         this.ndisp.setText(e.name);
         let dtg = ""
         if(e.shots == 1){
-            dtg = ("Damage: " + wp.damage.toFixed(2));
+            dtg = ("Damage: " + this.smartRound(wp.damage));
         } else {
-            dtg = ("Damage: " + wp.damage.toFixed(2) + " x " + wp.shots + "");
+            dtg = ("Damage: " + this.smartRound(wp.damage) + " x " + wp.shots + "");
         }
         if((wp.onHit > 0)){
             dtg += "  ";
-            dtg += ("On-Hit: " + wp.onHit.toFixed(2));
+            dtg += ("On-Hit: " + this.smartRound(wp.onHit));
         }
         this.dmg.setText(dtg);
-        this.rof.setText("Cycle Rate: " + wp.rof.toFixed(2) + " / sec");
+        this.rof.setText("Cycle Rate: " + this.smartRound(wp.rof) + " / sec");
 
         let ctt = ("Capacity: " + wp.maxAmmo);
         let spd = 0;
@@ -147,23 +147,23 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             ctt += spd.toFixed(1)+" %";  
         }
         this.cap.setText(ctt);
-        this.reload.setText("Reload Time: " + (wp.maxLoad/1000).toFixed(2) + " sec");
+        this.reload.setText("Reload Time: " + this.smartRound(wp.maxLoad/1000) + " sec");
         if(e.rad > 1){
             let io = ""
             if(e.pen > 1) {
-                io += "Pierce: " + (wp.pierce).toFixed(2);
+                io += "Pierce: " + this.smartRound(wp.pierce);
                 io += "  ";
             }
-            io += "Blast Radius: " + (wp.blast).toFixed(2);
+            io += "Blast Radius: " + this.smartRound(wp.blast);
             this.pierce.setText(io);
         } else {
-            this.pierce.setText("Pierce: " + (wp.pierce).toFixed(2));
+            this.pierce.setText("Pierce: " + this.smartRound(wp.pierce));
         }
         let deg = "";
         if(e.type == 10) {}
-        this.acc.setText("Accuracy Cone: " + (wp.acc).toFixed(2) + " deg");
-        this.crit.setText("Crit Chance/Damage: " + (100*wp.crit[0]).toFixed(2) + "% / " + (100*wp.crit[1]).toFixed(2) + "%");
-        this.arpen.setText("Armor Penetration: " + (wp.arpen[0]) + " / " + (100*wp.arpen[1]).toFixed(2) + "%");
+        this.acc.setText("Accuracy Cone: " + this.smartRound(wp.acc) + " deg");
+        this.crit.setText("Crit Chance/Damage: " + this.smartRound(100*wp.crit[0]) + "% / " + this.smartRound(100*wp.crit[1]) + "%");
+        this.arpen.setText("Armor Penetration: " + (wp.arpen[0]) + " / " + this.smartRound(100*wp.arpen[1]) + "%");
         if(tmp.passives.length > 0){
             let pst = "";
             let count = 0;
@@ -173,7 +173,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
                     count++;
                     switch(tmp.passives[px].name){
                         case "Romp": {
-                            pst+= ("true damage equal to "+(10*(1+(ag[18]*0.25))).toFixed(2) + "x the pre-augment base damage.");
+                            pst+= ("true damage equal to "+this.smartRound(10*(1+(ag[18]*0.25))) + "x the pre-augment base damage.");
                             break;
                         } default: {
                             break;
@@ -200,5 +200,18 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             this.psdesc.setText("");
         }
         return tmp;
+    }
+
+    smartRound(n: number): string{
+        let rr = n*100;
+        rr = Math.round(rr);
+        if((rr % 100) == 0){
+            return ""+Math.trunc(rr/100);
+        } else if ((rr % 10) == 0) {
+            rr = Math.trunc(rr*0.1)/10;
+            return ""+(rr);
+        } else {
+            return (rr/100).toFixed(2);
+        }
     }
 }

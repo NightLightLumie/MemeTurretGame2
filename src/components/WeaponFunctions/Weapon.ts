@@ -114,6 +114,7 @@ implements Notifiable {
     public spCap: number = 1000;
     public spCD: number[] = [0,10000];
     public spAccel: number = 1;
+    public slay: number = 1;
 
     public myBuffs: BuffState;
     public baseBuffState: BuffState;
@@ -219,8 +220,12 @@ implements Notifiable {
         this.blast = this.wp.rad*(1+(0.05*this.augVars[8]));
         this.speed = (1-this.wp.weight)+(0.05*this.augVars[16]);
         this.dh += 0.1*this.augVars[13];
+        this.slay += 0.1*this.augVars[17];
         this.specialStat = this.augVars[18];
-        this.parseSpecialStat();
+        if(this.specialStat > 0){
+            this.parseSpecialStat();
+        }
+
     }
 
     parseSpecialStat(){
@@ -234,7 +239,7 @@ implements Notifiable {
                 break;
             } case 15: {
                 this.maxAmmo = Math.trunc(Math.round(this.wp.clip*((1+(0.1*this.augVars[3])))));
-                this.maxAmmo += Math.trunc(Math.round(2*this.rof));
+                this.maxAmmo += Math.trunc(Math.round((0.15*this.specialStat)*this.rof));
                 this.curAmmo = this.maxAmmo;
                 break;
             } default: {
@@ -264,7 +269,7 @@ implements Notifiable {
     initiatePassive(name: string){
         switch(name){
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
-            case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": {
+            case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {
                 this.parseBasePassives(name);
                 break;
             } case "Timeless": {
@@ -310,6 +315,7 @@ implements Notifiable {
                 this.buffResetConditions = ["switch"];
                 break;
             } case "Indecency": {
+                this.killTracker = [0,100];
                 this.buffResetConditions = ["switch"];
                 break;
             } default: {
@@ -356,6 +362,7 @@ implements Notifiable {
                 this.rof = (this.wp.rof*(1+(0.2*this.augVars[2])));
                 this.maxCD = 1000/this.rof;
                 if(this.specialStat > 0){
+                    console.log("special: " + this.specialStat);
                     this.parseSpecialStat();
                 }
                 break;

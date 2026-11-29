@@ -107,7 +107,7 @@ export class LavaPool extends Missile{
     }
 
     processHit(t: Target){
-        t.takeBatchedDamage("lava",(1+this.scene.player.bonusSpellDamage)*this.damage*this.tickLength/1000,"spell",["spellhitorange"]);
+        t.takeBatchedDamage("lava",(1+this.scene.player.bonusSpellDamage)*this.damage*this.tickLength/1000,"lava",["spellhitorange"]);
     }
 
 }

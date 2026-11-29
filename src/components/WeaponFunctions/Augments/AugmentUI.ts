@@ -192,6 +192,7 @@ export class AugmentUI extends Phaser.GameObjects.Container{
                 this.scene.unlockButtons();
                 this.gunJargon.xredraw(this.tempGun);
                 this.scene.unhideSellButton();
+                this.scene.widgetButton.unveil();
                 break;
             } case "add": {
                 this.refreshBars();

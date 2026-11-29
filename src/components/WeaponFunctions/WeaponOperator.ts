@@ -360,12 +360,18 @@ export class WeaponOperator{
            } case 5: { //windmill
            } case 11: { //windmill SE
            } case 4: { //bjuron
-           } case 15: { //NTR-141 ser.H
            } case 13: { //NTR-67 PS
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
                this.p.scene.addBullet(new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w));
                break;
+           } case 15: { // NTR-141 ser.H
+                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
+                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
+                let bx = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w);
+                bx.addTracker(w);
+                this.p.scene.addBullet(bx);
+                break;
            } case 14: { //Azuraeus
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
@@ -448,7 +454,6 @@ export class WeaponOperator{
     }
 
     processSpecial(t: Target, wp: number, w: Weapon, b: Bullet, dmg: number, params: number[] = [], bLoc: number[] = [0,0]){
-
         let wr = this.getParams(wp);
         switch(wp){
             case 7: {
@@ -463,7 +468,7 @@ export class WeaponOperator{
                         mm.drawsize+=0.15*w.pvalue[0];
                     }
                 } else {
-                    t.addStack(wp, {type: wp, damage: (wr.dmg*10)*(1+(0.25*w.specialStat)), curhits: w.pvalue[0], maxhits: 7, image: this.p.scene.add.image(0,0,"stackcircle"),drawsize: 0.8+(0.15*(w.pvalue[0]-1)), bop: true,
+                    t.addStack(wp, {type: wp, damage: (wr.dmg*10)*(1+(0.25*w.specialStat))*t.getSlayFactor(w.slay), curhits: w.pvalue[0], maxhits: 7, image: this.p.scene.add.image(0,0,"stackcircle"),drawsize: 0.8+(0.15*(w.pvalue[0]-1)), bop: true,
                     alpha: 1, sound: "stackexplode", explode:"hit_spark"});
                     //console.log("ADD STACK: ");
                     //console.log(t.stackLog);
@@ -513,7 +518,7 @@ export class WeaponOperator{
                         type: "gun",
                         tags: ["gun", "projectile", "aoe"]
                     }
-                    this.p.scene.simpleExplode([dmg], bLoc[0], bLoc[1], w.blast);
+                    this.p.scene.gunExplosion([dmg], bLoc[0], bLoc[1], w.blast,w.arpen,w.slay);
                     this.p.scene.sound.play("miniblast", {volume: 0.75});
                     this.p.scene.addHitEffect(new BasicEffect(this.p.scene,"blue_grav",bLoc[0], bLoc[1],18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]));
                     if(w.specialStat > 0){
@@ -523,14 +528,14 @@ export class WeaponOperator{
                             tags: ["gun", "projectile", "aoe"]
                         }
                         let ofs = 100*(1/(1+(0.1*w.augVars[10])));
-                        let x1 = new DelayedBlast(this.p.scene,[dmg2],w.blast,"miniblast",125+(Math.random()*75),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
+                        let x1 = new DelayedBlast(this.p.scene,[dmg2],w,w.blast,"miniblast",125+(Math.random()*75),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
                         this.p.scene.addHitEffect(x1);
                         let dmg3: DamageInstance = {
                             amt: w.damage*w.rollDirectHit()*(0.4+(w.specialStat*0.1))*b.globalDamageScale,
                             type: "gun",
                             tags: ["gun", "projectile", "aoe"]
                         }
-                        let x2 = new DelayedBlast(this.p.scene,[structuredClone(dmg3)],w.blast,"miniblast",250+(Math.random()*150),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
+                        let x2 = new DelayedBlast(this.p.scene,[structuredClone(dmg3)],w,w.blast,"miniblast",250+(Math.random()*150),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
                         this.p.scene.addHitEffect(x2);
                     }
                 }

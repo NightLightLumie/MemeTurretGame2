@@ -87,6 +87,10 @@ export class Carrier extends Target{
         this.unstackFactor = 5*(Math.abs(this.v));
         this.isBoss = true;
         this.damageScale = 0.5;
+        this.armor = [10,10];
+        if(this.difficulty >= 45){
+            this.armor = [25,40];
+        }
         //this.pID = this.scene.getProjID();
     }
 

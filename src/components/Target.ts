@@ -52,9 +52,9 @@ export class Target extends Phaser.GameObjects.Container{
     public buff: number = 1;
     public killTracked: boolean = false;
     public isBoss: boolean = false;
-
-    public batchedDamage: DamageBatch[];
-    public totalBatchedDamage: number;
+    public isElite: boolean = false;
+    public batchedDamage: DamageBatch[] = [];
+    public totalBatchedDamage: number = 0;
     //public pID: number = 0;
 
 
@@ -65,8 +65,7 @@ export class Target extends Phaser.GameObjects.Container{
         this.bLog = new Map(); //log for pierce shots
         this.stackLog = new Map(); //logs of stacks for procs
         this.batchedDamage = [];
-
-
+        this.totalBatchedDamage = 0;
     }
 
     setStackDisplay(){
@@ -94,7 +93,17 @@ export class Target extends Phaser.GameObjects.Container{
             if(this.batchedDamage[h].interval[0] < this.batchedDamage[h].interval[1]){
                 this.batchedDamage[h].interval[0] += d;
                 if(this.batchedDamage[h].interval[0] >= this.batchedDamage[h].interval[1]){
-                    if(this.takeTypedDamage({amt: this.batchedDamage[h].amt, type: this.batchedDamage[h].type, tags: ["spell", "aoe", "batch"]}, [20,20])){
+                    let tgs: string[] = [];
+                    let dg = this.batchedDamage[h].amt;
+                    switch(this.batchedDamage[h].type){
+                        case "lava": {
+                            tgs = ["spell", "aoe", "batch"];
+                            break;
+                        } default: {
+                            break;
+                        }
+                    }
+                    if(this.takeTypedDamage({amt: dg, type: this.batchedDamage[h].type, tags: tgs}, [20,20], [0,0], 1)){
                         if(this.batchedDamage[h].type == "spell"){
                             let sp = "spellhitorange";
                             if(this.batchedDamage[h].params.length > 0){
@@ -170,7 +179,7 @@ export class Target extends Phaser.GameObjects.Container{
             if(value.curhits >= value.maxhits) {
                 tmpr = value.curhits-value.maxhits;
                 value.image.setAlpha(1);
-                this.takeTypedDamage({amt: value.damage*(1+this.scene.player.bonusGunDamage), type: "stack", tags: ["gun", "stack"]},[20,20]);
+                this.takeTypedDamage({amt: value.damage*(1+this.scene.player.bonusGunDamage), type: "stack", tags: ["gun", "stack", "truedamage"]},[20,20]);
                 //console.log("boom");
                 this.scene.sound.play(value.sound,{volume: 1});
                 this.scene.addHitEffect(new BasicEffect(this.scene,"hit_spark",this.x,this.y,3,100,false,0,Math.random()*360));
@@ -187,6 +196,14 @@ export class Target extends Phaser.GameObjects.Container{
                 value.image.setTint(Phaser.Display.Color.GetColor(255*(value.curhits/value.maxhits),255*(value.curhits/value.maxhits),255));
             }
         });
+    }
+
+    getSlayFactor(s: number){
+        if(this.isBoss || this.isElite){
+            return s;
+        } else {
+            return 1;
+        }
     }
 
     refactor(){
@@ -276,18 +293,22 @@ export class Target extends Phaser.GameObjects.Container{
 
     }
 
-    takeTypedDamage(dmg: DamageInstance, offset: number[] = [0,0]): boolean{
+    takeTypedDamage(dmg: DamageInstance, offset: number[] = [0,0], penetration: number[] = [0,0], slay: number = 1): boolean{
         if(this.invuln || (this.hp <= 0) || this.deleteFlag){
             return false;
         }
-        this.hp -= dmg.amt;
+        let fdmg = dmg.amt;
+        if((!dmg.tags.includes("truedamage")) && (!dmg.tags.includes("smite"))){
+            fdmg = this.adjustDamageAmt(fdmg, penetration, slay);
+        }
+        this.hp -= fdmg;
         this.checkPlayerActions(dmg);
 
         let nx = "";
         if((dmg.type == "crit") || (dmg.type == "critrepeat") || (dmg.type=="spellcrit") || (dmg.type == "smite")){
             nx = "!";
         }
-        this.scene.addHitEffect(new DamageText(this.scene,(this.x-offset[0])+(2*Math.random()*offset[0]),(this.y-offset[1])+(2*Math.random()*offset[1]),""+this.smartRound(dmg.amt)+nx, dmg.type));
+        this.scene.addHitEffect(new DamageText(this.scene,(this.x-offset[0])+(2*Math.random()*offset[0]),(this.y-offset[1])+(2*Math.random()*offset[1]),""+this.smartRound(fdmg)+nx, dmg.type));
         this.hitStun = 20;
         if(this.hp <= 0) {
             this.die();
@@ -302,7 +323,7 @@ export class Target extends Phaser.GameObjects.Container{
 
             }
         }
-        if(this.totalBatchedDamage > (this.hp-((this.scene.player.execute*this.maxHP*this.damageScale)+this.appliedExecute))){
+        if(this.adjustDamageAmt(this.totalBatchedDamage,[0,0],1) > (this.hp-((this.scene.player.execute*this.maxHP*this.damageScale)+this.appliedExecute))){
             this.forceBatchedDamage();
         }
         return true;
@@ -328,6 +349,47 @@ export class Target extends Phaser.GameObjects.Container{
         }
         this.totalBatchedDamage += namt;
         
+    }
+
+    adjustDamageAmt(n: number, pen: number[], slay: number = 1): number{
+        if(n <= 0){
+            return 0;
+        }
+        if(this.isBoss || this.isElite){
+            n *= slay;
+        }
+        if((this.armor[0] == 0) && (this.armor[1] == 0)){
+            return n;
+        }
+        let flat = this.armor[0];
+        let per = this.armor[1];
+        flat -= pen[0];
+        if(flat < 0){
+            flat = 0;
+        }
+        if(per > 0){
+            per -= pen[0];
+            if(per <= 0){
+                per = 0;
+            }
+        }
+        flat *= (1-pen[1]);
+        let adj = 1;
+
+        if(per > 0){
+            per *= (1-pen[1]);
+            adj = (100/(100+per));
+        } else if (per < 0){
+            per *= (1+pen[1]);
+            adj = 1/(100/(100+Math.abs(per)));
+        } else {
+            adj = 1;
+        }
+        let final = (n-flat)*adj;
+        if(final < 0.1){
+            final = 0.1;
+        }
+        return final;
     }
 
 
@@ -385,36 +447,28 @@ export class Target extends Phaser.GameObjects.Container{
         this.bLog.set(bulletID,{cooldown: pcd, weaponID: wid});
     }
 
-    takePierceDamage(d: DamageInstance, p: number, wID: number): boolean{
+    takePierceDamage(d: DamageInstance, p: number, wID: number, arpen: number[] = [0,0], slay: number = 1): boolean{
+        if((this.hp <= 0) || (this.deleteFlag == true)){
+            return false;
+        }
         if(this.bLog.has(p)){
             let tr = this.bLog.get(p);
             if(tr != null) {
                 if((tr.cooldown > 0) || (tr.cooldown <= -999)){
                     return false;
                 } else {
-                    this.takeTypedDamage(d,[20,20]);
+                    let mm = this.scene.handler.getParams(wID);
+                    this.takeTypedDamage(d,[20,20], arpen, slay);
+                    tr.cooldown = mm.pcd;
+                    this.bLog.set(p, tr);
                 }
-            } else {
-                this.takeTypedDamage(d,[20,20]);
             }
         } else {
-            this.takeTypedDamage(d,[20,20]);
+            let mx = this.scene.handler.getParams(wID);
+            this.takeTypedDamage(d,[20,20], arpen, slay);
+            this.bLog.set(p,{cooldown: mx.pcd, weaponID: wID});
         }
-        let mm = this.scene.handler.getParams(wID);
-        if(this.hp <= 0) {
-            return true;
-        } else {
-            if(this.bLog.has(p)){
-                let ii = this.bLog.get(p);
-                if(ii != null){
-                    ii.cooldown = mm.pcd;
-                    this.bLog.set(p, ii);
-                }
-            } else {
-                this.bLog.set(p,{cooldown: mm.pcd, weaponID: wID});
-            }
-            return true;
-        }
+        return true;
     }
 
     hasStack(n: number): boolean{

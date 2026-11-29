@@ -77,6 +77,8 @@ export class Bullet extends Phaser.GameObjects.Container{
     private burst: boolean = false;
     private bonusDmg: number = 0;
     private bonusOnhit: number = 0;
+    private arpen: number[] = [0,0];
+    private slay: number = 1;
     public tags: string[];
 
     public repeat: number = 0;
@@ -93,9 +95,11 @@ export class Bullet extends Phaser.GameObjects.Container{
         this.owner = own;
         this.pierce = pen+this.owner.myBuffs.pierce;
         this.dmg = dmg*this.owner.myBuffs.dmg;
+        this.arpen = this.owner.arpen;
+        this.slay = this.owner.slay;
 
         this.thits = [];
-        this.tags = [];
+        this.tags = ["gun", "projectile"];
         this.trackers = [];
         this.cmds = cmds;
         this.a = a;
@@ -383,25 +387,26 @@ export class Bullet extends Phaser.GameObjects.Container{
                 }
             }
             let b = "gun";
-            let tgs = ["gun", "projectile"];
+            let tgs = structuredClone(this.tags);
             if(this.crit > 1)
             {
                 b = "crit";
                 tgs.push("crit");
             }
-            if(this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: tgs}, [20,20]) == true){
+            if(this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: tgs}, [20,20], this.arpen, this.slay) == true){
                 this.processBasicHit(ix);
                 if(this.owner.repeats.length > 0){
                     this.owner.repeats.forEach((r)=>{
                         if(Math.random() < r){
-                            let rtgs = ["gun", "projectile", "repeat"];
+                            let rtgs = structuredClone(tgs);
+                            rtgs.push("repeat");
                             let bn = "repeat";
                             if(this.crit > 1)
                             {
                                 bn = "critrepeat";
                                 rtgs.push("crit");
                             }
-                            this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rtgs}, [20,20]);
+                            this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rtgs}, [20,20], this.arpen, this.slay);
                             this.processBasicHit(ix,true);
                         }
                     })
@@ -421,25 +426,26 @@ export class Bullet extends Phaser.GameObjects.Container{
 
     processPierceHitData(n: number): boolean{
         let b = "gun";
-        let ptgs = ["gun", "projectile", "pierce"];
+        let ptgs = structuredClone(this.tags);
+        ptgs.push("pierce");
         if(this.crit > 1)
         {
             b = "crit";
             ptgs.push("crit");
         }
-        if(this.thits[n].tg.takePierceDamage({amt: this.dmg, type: b, tags: ptgs},this.pID,this.weaponID) == true){
+        if(this.thits[n].tg.takePierceDamage({amt: this.dmg, type: b, tags: ptgs},this.pID,this.weaponID, this.arpen, this.slay) == true){
             this.processBasicHit(n);
             if(this.owner.repeats.length > 0){
                 this.owner.repeats.forEach((r)=>{
                     if(Math.random() < r){
-                        let rptgs = ["gun", "projectile", "pierce", "repeat"];
+                        let rptgs = structuredClone(ptgs);
+                        rptgs.push("repeat");
                         let bn = "repeat";
                         if(this.crit > 1)
                         {
                             bn = "critrepeat";
-                            rptgs.push("crit");
                         }
-                        this.thits[n].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rptgs}, [20,20]);
+                        this.thits[n].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rptgs}, [20,20], this.arpen, this.slay);
                         this.processBasicHit(n, true);
                     }
                 })
@@ -468,7 +474,8 @@ export class Bullet extends Phaser.GameObjects.Container{
         this.scene.addHitEffect(new BasicEffect(this.scene,"splash",this.thits[n].vt.x,this.thits[n].vt.y,4,100,false,0,this.a,[1.75+Math.random()*2.5,xr*(1.25+Math.random()*1.25)]));
 
         let b = "gun";
-        let otgs = ["gun", "projectile", "onhit"];
+        let otgs = structuredClone(this.tags);
+        otgs.push("onhit");
         if((this.owner.onHit+this.bonusOnhit) > 0){
             if(repeat){
                 b = "onhitrepeat";
@@ -479,11 +486,12 @@ export class Bullet extends Phaser.GameObjects.Container{
         }
         //need to scale onhit damage here as it's not included up top
         if(((this.owner.onHit+this.bonusOnhit) > 0) && (!this.burst)){
-            this.thits[n].tg.takeTypedDamage({amt: (this.owner.onHit+this.bonusOnhit)*this.globalDamageScale, type: b, tags: otgs}, [30,30]);
+            this.thits[n].tg.takeTypedDamage({amt: (this.owner.onHit+this.bonusOnhit)*this.globalDamageScale, type: b, tags: otgs}, [30,30], this.arpen, this.slay);
         }
     }
 
     informKill(){
+        console.log("informing kill");
         this.trackers.forEach((t) => {
             if(t != null){
                 t.notify("kill", 1);

@@ -207,6 +207,12 @@ export class UpgradeScene extends BaseScene {
 		this.moneyTxt.setText("Money: " + "\n" + (this.masterData.money) + "€");
 	}
 
+	unveilSellButton(){
+		if(this.buttonList[this.getCurrentButton()].gID >= -999999999){
+			this.sellButton.unveil();
+		}
+	}
+
 	initButtons(){
 		this.sellButton = new SellButton(this,1280,758);
 		this.sellButton.setDepth(30);
@@ -335,6 +341,7 @@ export class UpgradeScene extends BaseScene {
 			r.lock();
 		});
 		this.hideSellButton();
+		this.widgetButton.veil();
 	}
 
 	unlockButtons(){

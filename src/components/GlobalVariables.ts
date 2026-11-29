@@ -148,16 +148,16 @@ export class GlobalVariables {
          acc: 0, arpen: [0,0], crit: [0.001,3], ele: 1, onhit: 0, weight: 0.35, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Long Bolts", desc: "+40% crit chance",activated:false}]}],
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
-         acc: 2.5, arpen: [0,0], crit: [0.001,2.5], ele: 1, onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: 1, onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Clearance", desc: "Hits from this weapon have a 40% chance to deal damage twice.", activated: false}]}],
         [5, {type:5,name:"WS-Cropper",class:"lmg", dmg: 215, spd: 28000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 75, load: 3, rad: 1,
-         width: 1, acc: 7, arpen: [0,0], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.25, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         width: 1, acc: 7, arpen: [3,0], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.25, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Shear", desc: "+2 flat rate of fire, +1 flat pierce.",activated:false}]}],
         [6, {type:6,name:"LOSSNEN",class:"rocket", dmg: 1655, spd: 5000, rof: 1, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 2, load: 2.5, width: 1, rad: 320,
-         acc: 0.05, arpen: [0,0], crit: [0,1], ele: 1, onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: 1, onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Wholesale", desc: "+60% total damage",activated:false}]}],
         [7, {type:7,name:"Ottertail",class:"smg", dmg: 235, spd: 22000, rof: 11, spcd: [500, 1000, 25, 10000], shots: 1, pen: 1, pcd: -999, clip: 42, load: 1.75, width: 1, rad: 1,
-         acc: 9, arpen: [0,0], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.15, rarity: 4, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
+         acc: 9, arpen: [5,0.20], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.15, rarity: 4, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
         passives: [{name: "Romp", desc: "Hits from this weapon apply a stack of Romp. At 7 stacks, trigger to deal ", activated: true},
             {name: "Screwdriver", desc: "Alt-fire to shoot a rapid burst of 7 accurate shots.", activated: true},
             {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp.", activated: false}
@@ -167,7 +167,7 @@ export class GlobalVariables {
          passives: [{name: "Quality and Quantity", desc: "+22 flat on-hit damage", activated: false}]}],
 
         [9, {type:9,name:"Two-Fanged Wolf",class:"lmg", dmg: 150, spd: 20000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 2, pen: 2, pcd: -999, clip: 70, load: 1.75, width: 1, rad: 1,
-         acc: 1.5, arpen: [0,0], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 1.5, arpen: [5,0.15], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Snaggletooth", desc: "50% chance to fire a third, inaccurate shot with 35% increased critical strike chance.", activated: true},
             {name: "Pack Tactics", desc: "All shots will critically strike if any shot rolls a critical strike.", activated: true},
             {name: "Domination", desc: "Third shot fire chance and critical strike chance increased by 35% each.", activated: false},
@@ -182,7 +182,7 @@ export class GlobalVariables {
          passives: [{name: "Beyond Tilt", desc: "Alt-fire to gain 40% fire rate for 6s.", activated: true}, {name: "Nimble", desc: "Base reload time decreased by 40%.", activated: false}]}
         ],
         [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.75, width: 1, rad: 1,
-        acc: 22.5, arpen: [0,0], crit: [0.001,1.5], ele: 1, onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
+        acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: 1, onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
         passives: [{name: "Penetrating Blast", desc: "Alt-fire to consume all current ammo and fire a slug shot that explodes into an equivalent amount of shrapnel. Shrapnel has 1 bonus pierce and instantly refills the magazine after 5 kills.", activated: true}, 
             {name: "Hibachi", desc: "+4 flat clip size.", activated: false}]}
         ],
@@ -192,14 +192,14 @@ export class GlobalVariables {
             {name: "Against the Flow", desc: "Hitting an enemy restores 25% of the magazine ammo (rounded down) per second for 2 seconds.", activated: false}]}
         ],
         [14, {type:14,name:"Azuraeus", class:"assault", dmg: 345, spd: 10000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 70, load: 2.25, width: 1, rad: 220,
-        acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 0, weight: 0.35, rarity: 12, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Draconic Force", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Bullets create cluster explosions dealing 40% of the original damage. +10% additional damage per upgrade."}, 
+        acc: 2.25, arpen: [10,0.15], crit: [0.001,2], ele: 1, onhit: 0, weight: 0.35, rarity: 12, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Draconic Force", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Bullets create cluster explosions dealing 40% of the original damage. +10% additional damage per upgrade."}, 
         passives: [{name: "Blastblight", desc: "Hits with this weapon explode to deal the same damage again.", activated: true},
-            {name: "Radical no.212", desc: "Bullets have a 25% chance to split into 3 upon hit.", activated: true}, 
+            {name: "Radical no.212", desc: "Bullets have a 25% chance to split into 3 upon hit.", activated: false}, 
             {name: "Blueshift", desc: "Direct hit damage multiplier doubled. Gain 100% direct hit chance.", activated: false}]}
         ],
-        [15, {type:15,name:"NTR-141 ser.H",class:"smg", dmg: 60, spd: 20000, rof: 11.5, spcd: [500, 1000, 50, 10000], shots: 1, pen: 1.5, pcd: -999, clip: 24, load: 1, width: 1, rad: 1,
-         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 36, weight: 0.06, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,0], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 2 flat clip size per 1 rate of fire."}, 
-         passives: [{name: "Jealousy Burst", desc: "Alt-fire to gain 100% critical chance and 2 pierce for 5s.", activated: true}, {name: "NTR Dogma", desc: "Firerate upgrades are twice as effective.", activated: false}, {name: "Indecency", desc: "Gain +0.02 pierce per enemy killed, up to +2 total. Resets on weapon switch.", activated: false}]}],
+        [15, {type:15,name:"NTR-141 ser.H",class:"smg", dmg: 60, spd: 20000, rof: 11.5, spcd: [500, 1000, 50, 10000], shots: 1, pen: 1, pcd: -999, clip: 24, load: 1, width: 1, rad: 1,
+         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 36, weight: 0.06, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,1], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain clip size equal to 15% of your firerate (in shots/second). +15% conversion per upgrade."}, 
+         passives: [{name: "Jealousy Burst", desc: "Alt-fire to gain 100% critical chance and 2 flat pierce for 5s.", activated: true}, {name: "NTR Dogma", desc: "Firerate upgrades are twice as effective.", activated: false}, {name: "Indecency", desc: "Gain +0.02 flat pierce per enemy killed, up to +2 total. Resets on weapon switch.", activated: false}]}],
 
         /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
@@ -214,6 +214,26 @@ export class GlobalVariables {
         passives: [{name: "Dragonling", desc: "Hits extend the weapon's burn effect. Taking burn damage for over 3 seconds detonates the remaining burn.", activated: true}, {name: "Fire and Dice", desc: "Alt-fire to smite all enemies in a cone before you.", activated: true}, {name: "Convert Fire Resistance", desc: "Gain 1% damage per 1% enemy fire resistance. Damage ignores 50% of fire resistance.", activated: false}]}],
         */
         
+    ]);
+
+    public passiveRollChance: Map<string, number> = new Map([
+        ["Hi-Point", 0.001],
+        ["Full Tilt", 0.1],
+        ["Timeless", 0.05],
+        ["Long Bolts", 0.1],
+        ["Clearance", 0.05],
+        ["Shear", 0.1],
+        ["Otter Space", 0.02],
+        ["Quality and Quantity", 0.1],
+        ["Domination", 0.025],
+        ["Havoc", 0.03],
+        ["Nimble", 0.05],
+        ["Hibachi", 0.03],
+        ["Against the Flow", 0.03],
+        ["Radical no.212", 0.015],
+        ["Blueshift", 0.0125],
+        ["NTR Dogma", 0.05],
+        ["Indecency", 0.03],
     ]);
 
     public side: WeaponEntry;
@@ -315,6 +335,17 @@ export class GlobalVariables {
         } else {
             return this.copyAug(18);
         }
+    }
+
+    getPassiveChance(k: string){
+        let n = 0.1;
+        if(this.passiveRollChance.has(k)){
+            let p = this.passiveRollChance.get(k);
+            if(p != null){
+                n = p;
+            }
+        }
+        return n;
     }
 
     getGun(ix: number): WeaponParams{

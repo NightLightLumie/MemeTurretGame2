@@ -301,6 +301,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         } else if (c < 50) {
             this.scene.sound.play("smash", {volume: 0.5});
             this.scene.sound.play("oof", {volume: 0.5});
+            this.scene.sound.play("panhit", {volume: 0.5});
             let c = 1;
             if(Math.random()<0.5){
                 c *= -1;
@@ -310,6 +311,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         } else {
             this.scene.sound.play("turret_dead", {volume: 0.5});
             this.scene.sound.play("meme_explosion", {volume: 0.5});
+            this.scene.sound.play("vineboom", {volume: 1});
             this.scene.addEffect(new BasicEffect(this.scene,"meme_exp",this.widgetDisp.x,this.widgetDisp.y,18,40,false,0,Math.random()*360,[6,6]));
             //this.animpause = [1000,1000];
         }
@@ -317,8 +319,8 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
     }
 
 
-    getPsvChance(): number{
-        return 0.1;
+    getPsvChance(key: string): number{
+        return (this.scene.masterData.getPassiveChance(key));
     }
 
     getAugChance(p: number): number{
@@ -601,13 +603,16 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.scene.addEffect(new DamageText(this.scene,this.widgetDisp.x,this.widgetDisp.y+264,"-"+n,"widgetloss"));
     }
 
-    failRoll(){
+    failRoll(n: number){
+        if(n >= 50){
+            this.scene.sound.play("megafail", {volume: 0.75});
+            this.scene.sound.play("totalfail", {volume: 1});
+        } else {
+            this.scene.sound.play("vineboom", {volume: 0.25});
+            this.scene.sound.play("bigfail", {volume: 0.75});
+        }
         this.resetAugWidgetButtons();
 
     }
 
-    failPassiveRoll(){
-    this.resetAugWidgetButtons();
-    
-    }
 }

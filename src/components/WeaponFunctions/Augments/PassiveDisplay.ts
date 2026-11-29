@@ -77,7 +77,7 @@ export class PassiveDisplay extends Button{
     }
 
     showChance(){
-        let pp = this.ref.getPsvChance();
+        let pp = this.ref.getPsvChance(this.pdata.name);
         this.ctext.setText("Chance: "+ (pp*100 + "%"));
         if(pp < 0.75) {
             this.ctext.setColor("yellow");
@@ -94,7 +94,15 @@ export class PassiveDisplay extends Button{
         this.ctext.setVisible(false);
     }
 
-    process(){
+    process(n: number){
+        if(n < 5){
+        } else if (n < 15) {
+            this.scene.sound.play("success_small", {volume: 2});
+        } else if (n < 50) {
+            this.scene.sound.play("success_medium", {volume: 0.5});
+        } else {
+            this.scene.sound.play("success_great", {volume: 0.75});
+        }
         this.pdata.activated = true;
         this.ref.unlockPassive(this.pdata);
         this.myTxt.setText("-" + this.pdata.name + "-");
@@ -112,7 +120,7 @@ export class PassiveDisplay extends Button{
         } else {
             this.lock();
             this.primed = true;
-            let px = this.ref.owner.roll(this.scene.masterData.widgets,this.ref.getPsvChance());
+            let px = this.ref.owner.roll(this.scene.masterData.widgets,this.ref.getPsvChance(this.pdata.name));
             this.storedamt = px[0];
             this.success = px[1];
             this.sp.setTint(0xFF57CD);
@@ -210,13 +218,14 @@ export class PassiveDisplay extends Button{
                 this.primed = false;
                 this.ref.executeRoll(this.storedamt,this.success);
                 this.ref.subtractWidgets(this.storedamt);
+                let signal = this.storedamt;
                 this.storedamt = 0;
                 if(this.success){
                     this.success = false;
-                    this.process();
+                    this.process(signal);
                 } else {
                     this.success = false;
-                    this.ref.failRoll();
+                    this.ref.failRoll(signal);
                 }
             } else {
                 this.x = this.basePos[0] + -6 + (Math.random()*12);

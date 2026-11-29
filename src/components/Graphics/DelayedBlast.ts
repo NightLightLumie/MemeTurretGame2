@@ -1,3 +1,4 @@
+import { Weapon } from "../WeaponFunctions/Weapon";
 import { BasicEffect } from "./BasicEffect";
 import { DamageInstance, GameScene } from "@/scenes/GameScene";
 
@@ -8,10 +9,14 @@ export class DelayedBlast extends BasicEffect {
     private sound: string;
     private dTimer: number = 1000;
     private rad: number = 100;
-	constructor(scene: GameScene, dmg: DamageInstance[], rad: number, sound: string, delay: number, value: string, x: number, y: number, tFrames: number, fLen: number = 100, loop: boolean = false, sFrame: number = 0, angle: number = 0, scale: number[] = [1,1]) {
+    private arpen: number[] = [0,0];
+    private slay: number = 1;
+	constructor(scene: GameScene, dmg: DamageInstance[], w: Weapon, rad: number, sound: string, delay: number, value: string, x: number, y: number, tFrames: number, fLen: number = 100, loop: boolean = false, sFrame: number = 0, angle: number = 0, scale: number[] = [1,1]) {
         super(scene,value,x,y,tFrames,fLen,loop,sFrame,angle,scale);
         this.scene = scene;
         this.dmgs = [];
+        this.arpen = w.arpen;
+        this.slay = w.slay;
         this.dmgs = dmg;
         this.sound = sound;
         this.dTimer = delay;

@@ -59,6 +59,14 @@ export class Thug extends Target{
         this.setDifficulty(diff);
         this.value = Math.trunc(20*(1+(this.difficulty/10)));
         this.unstackFactor = 5*(Math.abs(this.v));
+        if(this.difficulty > 20){
+            this.armor = [5,5];
+        }
+        if(this.difficulty > 45){
+            this.armor = [20,30];
+        }
+
+        this.isElite = true;
         //this.pID = this.scene.getProjID();
     }
 

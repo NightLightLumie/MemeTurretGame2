@@ -47,7 +47,7 @@ export class UI extends Phaser.GameObjects.Container {
 
 		this.waveTxt = this.scene.addText({
 			x: -1040,
-			y: -1860,
+			y: -1760,
 			size: 50,
 			color: "#ffb836",
 			text: "Wave: " + this.scene.curWave,
@@ -58,7 +58,7 @@ export class UI extends Phaser.GameObjects.Container {
 
 		this.lootTxt = this.scene.addText({
 			x: -620,
-			y: -1860,
+			y: -1760,
 			size: 50,
 			color: "#ffee00",
 			text: "Lootboxes: " + this.scene.tempBoxes.length,

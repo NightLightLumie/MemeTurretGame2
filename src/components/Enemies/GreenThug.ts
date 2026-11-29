@@ -13,6 +13,10 @@ export class GreenThug extends Thug{
         this.setDifficulty(diff);
         this.value = Math.trunc(150*(1+(this.difficulty/10)));
         this.unstackFactor = 5*(Math.abs(this.v));
+        this.armor = [10,10];
+        if(this.difficulty >= 30){
+            this.armor = [15,15];
+        }
     }
 
     attack(t: number, d: number){

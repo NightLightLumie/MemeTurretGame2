@@ -886,6 +886,19 @@ export class GameScene extends BaseScene {
 			}
 		}
 	}
+
+	gunExplosion(dmg: DamageInstance[], x: number, y: number, radius: number, arpen: number[], slay: number){
+		this.tList.forEach((t)=>{
+			if((t != null) && (t.deleteFlag != true) && (t.invuln != true)){
+				if(t.distanceTo(x,y) < (t.radius+radius)){
+					dmg.forEach((d) => {
+						t.takeTypedDamage(d,[20,20],arpen,slay);
+					})
+
+				}
+			}
+		})
+	}
 	
 	simpleExplode(dmg: DamageInstance[], x:number, y:number, radius: number){
 		this.tList.forEach((t)=>{
@@ -1165,8 +1178,8 @@ export class GameScene extends BaseScene {
 			this.superPause = true;
 			this.pScreen.setVisible(true);
 			this.pScreen.setPosition(this.player.x,this.player.y);
+			this.sound.play("pause", {volume: 0.75});
 			if(this.musicList[0] != null){
-				//this.sound.play("pause", {volume: 0.75});
 				this.storedVolume = this.musicList[0].volume;
 				this.musicList[0].setVolume(this.storedVolume*0.25);
 			}

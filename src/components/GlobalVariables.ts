@@ -34,7 +34,7 @@ export class GlobalVariables {
         {id: 2, name: "Spinach", spr: ["item_gr", "spinach"], curLevel:-1, maxLevel:-1, desc:"Increases your HP by 5% of the base value. Can be stacked indefinitely and does not occupy an item slot.", upgradeDesc: ""},
         {id: 3, name: "Ultrasonic Shield", spr: ["item_gr", "ultrasonicbarrier"], curLevel:0, maxLevel:10, desc:"Gain a slowly recharging shield equal to 25% of your max HP. The shield regenerates at a rate equal to 1% max HP per second. Regen is disabled for 3s on taking damage.", upgradeDesc: "+3.5% max HP shielding. +0.3% max HP shield regen rate."},
         {id: 4, name: "Reactive Barrier", spr: ["item_gr", "reactivebarrier"], curLevel:0, maxLevel:10, desc:"Negates one hit every 60s, retaliating for 5x the damage negated in a moderate radius around you.", upgradeDesc: "+1x damage multiplier. -3s cd. "},
-        {id: 5, name: "Yin-Yang Orb", spr: ["item_gr", "yinyangorb"], curLevel:0, maxLevel:10, desc:"Shrink your hitbox against projectiles by 20%.", upgradeDesc: "Shrink hitbox by an additional 3%."},
+        {id: 5, name: "Yin-Yang Orb", spr: ["item_gr", "yinyangorb"], curLevel:0, maxLevel:10, desc:"Shrink your hitbox against projectiles by 25%.", upgradeDesc: "Shrink hitbox by an additional 5%."},
         {id: 6, name: "Zoomies", spr: ["item_gr", "zoomies"], curLevel:0, maxLevel:10, desc:"Gain 20% movement speed.", upgradeDesc: "+5% additional movement speed."},
         {id: 7, name: "Fortify", spr: ["item_gr", "fortify"], curLevel:0, maxLevel:10, desc:"Reduce incoming damage by 10%.", upgradeDesc: "+1.5% additional damage resistance."},
         {id: 8, name: "Phoenix's Tail", spr: ["item_gr", "phoenixtail"], curLevel:0, maxLevel:0, desc:"Grants 3 extra lives. The last life grants 1% regen per second if under 25% HP.", upgradeDesc: "+2.5% emergency regeneration HP threshold."},
@@ -204,7 +204,7 @@ export class GlobalVariables {
          acc: 5.5, arpen: [0,0], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.025, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Beyond Tilt", desc: "Alt-fire to gain 40% fire rate for 6s.", activated: true}, {name: "Nimble", desc: "Base reload time decreased by 40%.", activated: false}]}
         ],
-        [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.75, width: 1, rad: 1,
+        [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.25, width: 1, rad: 1,
         acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: 1, onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
         passives: [{name: "Penetrating Blast", desc: "Alt-fire to consume all current ammo and fire a slug shot that explodes into an equivalent amount of shrapnel. Shrapnel has 1 bonus pierce and instantly refills the magazine after 5 kills.", activated: true}, 
             {name: "Hibachi", desc: "+4 flat clip size.", activated: false}]}
@@ -657,8 +657,8 @@ export class GlobalVariables {
         for(let n = 0; n < this.gunList.size; n++){
             this.generateSuperMaxGun(n);
         }
-        this.widgets = 999999999;
-        this.money = 999999999;
+        this.widgets = 9999999999;
+        this.money = 9999999999;
         this.quickplay = true;
     }
 

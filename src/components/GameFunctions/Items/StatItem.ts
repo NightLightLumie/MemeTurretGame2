@@ -14,7 +14,7 @@ export class StatItem extends Item{
     addEffect(){
         switch(this.key){
             case "Yin-Yang Orb": {
-                this.owner.shrink += 0.2;
+                this.owner.shrink += 0.25;
                 this.owner.refreshHitbox();
                 break;
             } case "Zoomies": {
@@ -68,7 +68,7 @@ export class StatItem extends Item{
         }
         switch(this.key){
             case "Yin-Yang Orb": {
-                this.owner.shrink += 0.03;
+                this.owner.shrink += 0.05;
                 this.owner.refreshHitbox();
                 break;
             } case "Zoomies": {

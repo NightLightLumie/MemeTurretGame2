@@ -50,6 +50,9 @@ export class AugmentControlButton extends Button{
                 }
                 break;
             } case "add": {
+                this.scene.sound.play("scroll");
+                this.setScale(0.75,0.75);
+                this.owner.closeAddMode();
                 break;
             } case "close": {
                 this.scene.sound.play("scroll");

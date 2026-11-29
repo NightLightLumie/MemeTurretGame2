@@ -37,7 +37,7 @@ export class Armory {
             this.defaultGuns.set(xby[ix], xbr[ix]);
         }
         this.gunList = new Map([
-            [-999999999, {gID: -999999999, wID: 3, augs: [], passives: this.reference.getGunPassives(3)}],
+            [-999999999, {gID: -999999999, wID: 15, augs: [], passives: this.reference.getGunPassives(15)}],
         ]);
                     /*
             [-999999999, {gID: -999999999, wID: 14, augs: [], passives: this.reference.getGunPassives(14)}],

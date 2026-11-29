@@ -1,9 +1,8 @@
 import { DamageInstance, GameScene } from "@/scenes/GameScene";
-import { DmgStack, HitLog } from "./WeaponFunctions/WeaponOperator";
+import { DmgStack, HitEffectInfo, HitLog } from "./WeaponFunctions/WeaponDataTypes";
 import { BasicEffect } from "./Graphics/BasicEffect";
 import { DamageText } from "./Graphics/DamageText";
 import { ScalingEffect } from "./Graphics/ScalingEffect";
-import { StickyTracer } from "./Graphics/StickyTracer";
 import { DotTracker } from "./WeaponFunctions/DotTracker";
 
 export interface DamageBatch {
@@ -11,8 +10,10 @@ export interface DamageBatch {
     amt: number;
     interval: number[];
     type: string;
+    tags: string[];
     deleteFlag: boolean;
     params: string[];
+    sprite: HitEffectInfo;
 }
 
 export interface ArmorType {
@@ -89,55 +90,52 @@ export class Target extends Phaser.GameObjects.Container{
     }
     
     processBatchedDamage(t: number, d: number){
+        if(this.batchedDamage.length <= 0){
+            return;
+        }
         for(let h = (this.batchedDamage.length-1); h >= 0; h--){
             if(this.batchedDamage[h].interval[0] < this.batchedDamage[h].interval[1]){
                 this.batchedDamage[h].interval[0] += d;
                 if(this.batchedDamage[h].interval[0] >= this.batchedDamage[h].interval[1]){
-                    let tgs: string[] = [];
-                    let dg = this.batchedDamage[h].amt;
-                    switch(this.batchedDamage[h].type){
-                        case "lava": {
-                            tgs = ["spell", "aoe", "batch"];
-                            break;
-                        } default: {
-                            break;
-                        }
-                    }
-                    if(this.takeTypedDamage({amt: dg, type: this.batchedDamage[h].type, tags: tgs}, [20,20], [0,0], 1)){
-                        if(this.batchedDamage[h].type == "spell"){
-                            let sp = "spellhitorange";
-                            if(this.batchedDamage[h].params.length > 0){
-                                sp = this.batchedDamage[h].params[0];
+                    if(this.totalBatchedDamage > (this.hp-(((this.scene.player.execute*this.damageScale+this.appliedExecute)*this.maxHP)))){
+                        this.forceBatchedDamage();
+                    } else {
+                        if(this.takeTypedDamage({amt: this.batchedDamage[h].amt, type: this.batchedDamage[h].type, tags: this.batchedDamage[h].tags}, [20,20], [0,0], 1)){
+                            let sp = this.batchedDamage[h].sprite
+                            if(sp.spr != "default"){
+                                this.scene.addHitEffect(new BasicEffect(this.scene,sp.spr,this.x,this.y,sp.maxFrames,sp.flen,false,0,Math.random()*360,[1,1]));
                             }
-                            this.scene.addHitEffect(new BasicEffect(this.scene,"spellhitorange",this.x,this.y,3,100,false,0,Math.random()*360,[1,1]));
+                            if(sp.sound != "default"){
+                                this.scene.sound.play(sp.sound, {volume: 0.25});
+                            }
+                            this.totalBatchedDamage -= this.batchedDamage[h].amt;
+                            if(this.totalBatchedDamage <= 0) {
+                                this.totalBatchedDamage = 0;
+                            }
+                            this.batchedDamage[h].amt = 0;
+                            this.batchedDamage[h].deleteFlag = true;
                         }
-                        this.totalBatchedDamage -= this.batchedDamage[h].amt;
-                        if(this.totalBatchedDamage <= 0) {
-                            this.totalBatchedDamage = 0;
+                        this.batchedDamage[h].interval[0] -= this.batchedDamage[h].interval[1];
+                        if(this.batchedDamage[h].deleteFlag) {
+                            this.batchedDamage.splice(h,1);
                         }
-                        this.batchedDamage[h].amt = 0;
-                        this.batchedDamage[h].deleteFlag = true;
                     }
-                    this.batchedDamage[h].interval[0] -= this.batchedDamage[h].interval[1];
+
                 }
             }
-			if(this.batchedDamage[h].deleteFlag) {
-				this.batchedDamage.splice(h,1);
-			}
 		}
     }
 
     forceBatchedDamage(){
         this.batchedDamage.forEach((b) => {
-            this.takeTypedDamage({amt: b.amt, type: b.type, tags: ["spell", "aoe", "batch"]}, [20,20]);
-            if(b.type == "spell"){
-                let sp = "spellhitorange";
-                if(b.params.length > 0){
-                    sp = b.params[0];
-                }
-                this.scene.addHitEffect(new BasicEffect(this.scene,"spellhitorange",this.x,this.y,3,100,false,0,Math.random()*360,[1,1]));
+            this.takeTypedDamage({amt: b.amt, type: b.type, tags: b.tags}, [20,20]);
+            let sp = b.sprite;
+            if(sp.spr != "default"){
+                this.scene.addHitEffect(new BasicEffect(this.scene,sp.spr,this.x,this.y,sp.maxFrames,sp.flen,false,0,Math.random()*360,[1,1]));
             }
-
+            if(sp.sound != "default"){
+                this.scene.sound.play(sp.sound, {volume: 0.25});
+            }
         });
         this.batchedDamage = [];
         this.totalBatchedDamage = 0;
@@ -313,7 +311,7 @@ export class Target extends Phaser.GameObjects.Container{
         if(this.hp <= 0) {
             this.die();
         } else {
-            if(this.hp < ((this.scene.player.execute*this.maxHP*this.damageScale)+this.appliedExecute)){
+            if(this.hp < (((this.scene.player.execute*this.damageScale+this.appliedExecute)*this.maxHP))){
                 this.die();
                 this.scene.addHitEffect(new DamageText(this.scene,(this.x-40)+(2*Math.random()*40),(this.y-40)+(2*Math.random()*40),""+(this.smartRound(this.hp))+"!", "execute"));
                 this.scene.sound.play("execute", {volume:0.5});
@@ -323,26 +321,32 @@ export class Target extends Phaser.GameObjects.Container{
 
             }
         }
-        if(this.adjustDamageAmt(this.totalBatchedDamage,[0,0],1) > (this.hp-((this.scene.player.execute*this.maxHP*this.damageScale)+this.appliedExecute))){
-            this.forceBatchedDamage();
+        if(!(dmg.tags.includes("batch"))){
+            if(this.totalBatchedDamage > (this.hp-(((this.scene.player.execute*this.damageScale+this.appliedExecute)*this.maxHP)))){
+                this.forceBatchedDamage();
+            }
         }
+
         return true;
     }
 
-    takeBatchedDamage(nkey: string, namt: number, dtype: string, params: string[] = []){
+    takeBatchedDamage(nkey: string, namt: number, dtype: string, mytags: string[], sp: HitEffectInfo, params: string[] = [], arpen: number[] = [0,0], slay: number = 1){
         let included = false;
+        mytags.push("batch");
         this.batchedDamage.forEach((dt) => {
             if(dt.key == nkey){
-                dt.amt += namt;
+                dt.amt += this.adjustDamageAmt(namt,arpen,slay, false);
                 included = true;
             }
         });
         if(!included){
             this.batchedDamage.push({
                 key: nkey,
-                amt: namt,
+                amt: this.adjustDamageAmt(namt,arpen,slay, false),
                 interval: [0,250],
                 type: dtype,
+                tags: mytags,
+                sprite: sp,
                 deleteFlag: false,
                 params: [],
             });
@@ -351,7 +355,7 @@ export class Target extends Phaser.GameObjects.Container{
         
     }
 
-    adjustDamageAmt(n: number, pen: number[], slay: number = 1): number{
+    adjustDamageAmt(n: number, pen: number[], slay: number = 1, cap: boolean = true): number{
         if(n <= 0){
             return 0;
         }
@@ -386,9 +390,14 @@ export class Target extends Phaser.GameObjects.Container{
             adj = 1;
         }
         let final = (n-flat)*adj;
-        if(final < 0.1){
-            final = 0.1;
+        if(cap){
+            if(final < 0.1){
+                final = 0.1;
+            }
+        } else if(final <= 0){
+            final = 0;
         }
+
         return final;
     }
 

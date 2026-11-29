@@ -203,13 +203,21 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.augData.setWordWrapWidth(this.wrap[0]);
         this.updateText();
     }
-
-    getRefLength(p: number): number{
-        if(p < this.owner.augBars.length){
-            return this.owner.augBars[p].ref.maxlv;
-        } else {
-            return -1;
-        }
+    
+    engageAddMode(ix: number){
+        this.curMode = "add";
+        this.closebtn.setMode("add");
+        this.augindex = ix;
+        this.upbtn.veil();
+        this.closebtn.unveil();
+        this.closebtn.setPosition(1620,900);
+        this.title.setPosition(this.tl[3], this.tl[4]);
+        this.title.setFontSize(this.tl[5]);
+        this.augData.setPosition(this.dt[3], this.dt[4]);
+        this.augData.setFontSize(this.dt[5]);
+        this.title.setWordWrapWidth(this.wrap[1]);
+        this.augData.setWordWrapWidth(this.wrap[1]);
+        this.initializeNewAugButtons();
     }
 
     engageMacguffinMode(){
@@ -229,6 +237,27 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         this.checkOverAugs();
         this.checkPassives();
 
+    }
+
+    getRefLength(p: number): number{
+        if(p < this.owner.augBars.length){
+            return this.owner.augBars[p].ref.maxlv;
+        } else {
+            return -1;
+        }
+    }
+
+    verifyCost(n: number): boolean{
+        if(this.scene.masterData.money > n){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    buy(n: number){
+        this.scene.masterData.money -= n;
+        this.scene.sound.play("buyitem", {volume: 0.4});
     }
 
     checkOverAugs(){
@@ -316,6 +345,21 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
             //this.animpause = [1000,1000];
         }
         
+    }
+
+    closeByMode(){
+        switch(this.curMode){
+            case "add": {
+                this.closeAddMode()
+                break;
+            } case "upgrade": {
+                this.closeUpgradeMode();
+                break;
+            } case "macguffin": {
+                this.closeMacguffinMode();
+                break;
+            }
+        }
     }
 
 
@@ -427,20 +471,6 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
 
     }
 
-    engageAddMode(ix: number){
-        this.curMode = "add";
-        this.closebtn.setMode("add");
-        this.augindex = ix;
-        this.upbtn.veil();
-        this.closebtn.veil();
-        this.title.setPosition(this.tl[3], this.tl[4]);
-        this.title.setFontSize(this.tl[5]);
-        this.augData.setPosition(this.dt[3], this.dt[4]);
-        this.augData.setFontSize(this.dt[5]);
-        this.title.setWordWrapWidth(this.wrap[1]);
-        this.augData.setWordWrapWidth(this.wrap[1]);
-        this.initializeNewAugButtons();
-    }
 
     updateText(){
         this.title.setText(this.owner.tempGun.augs[this.augindex].name);
@@ -469,7 +499,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
             if((i == 18) && (bl)){
                 agg = this.scene.masterData.getCustomAugment(this.owner.tempGun.wID);
             }
-            this.augbtnlist.push(new AugmentSelectButton(this.scene, this, xx, yy, agg, bl));
+            this.augbtnlist.push(new AugmentSelectButton(this.scene, this, xx, yy, agg, bl, this.scene.masterData.getAugmentCost(agg.name)[0]));
             this.augButtons.add(this.augbtnlist[i-1]);
             xx += 210;
             if(xx >= 1250) {
@@ -536,6 +566,18 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
             bt.destroy();
         })
         this.augbtnlist = [];
+        this.resetCloseBtnPos();
+        this.owner.closeAugScreen("add", this.augindex);
+        this.owner.cleanUpAddScreen();
+        this.clearText();
+    }
+
+    swapAddMode(){
+        this.augbtnlist.forEach((bt)=> {
+            bt.destroy();
+        })
+        this.augbtnlist = [];
+        this.resetCloseBtnPos();
         this.owner.closeAugScreen("add", this.augindex);
         this.clearText();
         this.owner.openAugScreen("upgrade", this.augindex);

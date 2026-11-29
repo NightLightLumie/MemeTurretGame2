@@ -4,36 +4,14 @@ import { Augment } from "../DataTypes";
 import { Notifiable } from "./Receiver";
 import { BaseScene } from "@/scenes/BaseScene";
 import { includes } from "zod";
+import { BurstTracker } from "./WeaponDataTypes";
+import { Buff } from "./WeaponDataTypes";
+import { BuffState } from "./WeaponDataTypes";
 //10 upgrade slots
 //up to 3, +1 for augmentation
 //level goes to 10, + 13 for augmentation
 
-export interface BurstTracker{
-    amt: number;
-    curCD: number;
-    maxCD: number;
-    special: boolean;
-    ignoreAmmo: boolean;
-    overflow: number;
-    stored: number;
-}
 
-export interface BuffState{
-    rof: number;
-    dmg: number;
-    dh: number;
-    crit: number;
-    pierce: number;
-}
-
-export interface Buff {
-    name: string;
-    type: string;
-    duration: number[];
-    cooldown: number[];
-    amount: number;
-    deleteMe: boolean;
-}
 
 export class Weapon extends Phaser.Events.EventEmitter 
 implements Notifiable {

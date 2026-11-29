@@ -16,6 +16,7 @@ import { Echolocator } from "./GameFunctions/Items/Echolocator";
 import { ItemDisplay } from "./Graphics/ItemDisplay";
 import { DamageText } from "./Graphics/DamageText";
 import { Notifiable } from "./WeaponFunctions/Receiver";
+import { LavaBucket } from "./GameFunctions/Items/LavaBucket";
 
 const ACCELERATION = 350;
 const MAX_SPEED = 500;
@@ -263,6 +264,7 @@ implements Notifiable {
 		this.curGunAngle = 0;
 
 		this.danmaku = false;
+		this.items.push(new LavaBucket(this.scene,this,"Lava Bucket", 0));
 		/*
 		this.items.push(new GunFu(this.scene,this,"Gun-Fu", 0));
 		this.items.push(new StatItem(this.scene,this,"Cast Gun", 1));

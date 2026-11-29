@@ -131,25 +131,19 @@ export class UpgradeScene extends BaseScene {
 		this.dragGun.setDepth(12);
 		this.select(this.buttonList[0]);
 
-		this.sdImage = this.add.image(621,128,"gun_" + this.buttonList[0].wp.type);
-		this.add.existing(this.sdImage);
-		this.sdImage.setDepth(11);
-		this.pImage = this.add.image(1142,128,"gun_" + this.buttonList[1].wp.type);
-		this.add.existing(this.pImage);
-		this.pImage.setDepth(11);
-		this.secImage = this.add.image(1661,128,"gun_" + this.buttonList[2].wp.type);
-		this.add.existing(this.secImage);
-		this.secImage.setDepth(11);
-
 		this.equippedButtons = [];
 
-		this.buttonList[0].equip();
-		this.buttonList[1].equip();
-		this.buttonList[2].equip();
+		this.initiateEquipped();
 
-		this.equippedButtons.push(this.buttonList[0]);
-		this.equippedButtons.push(this.buttonList[1]);
-		this.equippedButtons.push(this.buttonList[2]);
+		this.sdImage = this.add.image(621,128,"gun_" + this.equippedButtons[0].wp.type);
+		this.add.existing(this.sdImage);
+		this.sdImage.setDepth(11);
+		this.pImage = this.add.image(1142,128,"gun_" + this.equippedButtons[1].wp.type);
+		this.add.existing(this.pImage);
+		this.pImage.setDepth(11);
+		this.secImage = this.add.image(1661,128,"gun_" + this.equippedButtons[2].wp.type);
+		this.add.existing(this.secImage);
+		this.secImage.setDepth(11);
 
 		this.p1 = new Phaser.Math.Vector2(621,128);
 		this.p2 = new Phaser.Math.Vector2(1142,128);
@@ -241,6 +235,27 @@ export class UpgradeScene extends BaseScene {
 		this.reorder();
 		*/
 
+	}
+
+	initiateEquipped(){
+		this.buttonList.forEach((b1) => {
+			if(b1.gID == this.masterData.side.gID){
+				b1.equip();
+				this.equippedButtons.push(b1);
+			}
+		})
+		this.buttonList.forEach((b2) => {
+			if(b2.gID == this.masterData.primary.gID){
+				b2.equip();
+				this.equippedButtons.push(b2);
+			}
+		})
+		this.buttonList.forEach((b3) => {
+			if(b3.gID == this.masterData.secondary.gID){
+				b3.equip();
+				this.equippedButtons.push(b3);
+			}
+		})
 	}
 
 	sellWeapon(){
@@ -611,6 +626,10 @@ export class UpgradeScene extends BaseScene {
 	gunToPosition(){
 		
 	}
+	
+	resetMoneyText(){
+		this.moneyTxt.setPosition(24, 96)
+	}
 
 	addEffect(e: Effect){
 		this.gfx.push(e);
@@ -618,6 +637,9 @@ export class UpgradeScene extends BaseScene {
 	}
 
 	updateEffects(t: number, d: number){
+		if(this.gfx.length <= 0){
+			return;
+		}
 		for(let h = (this.gfx.length-1); h >= 0; h--){
 			this.gfx[h].update(t, d);
 			if(this.gfx[h].deleteFlag) {

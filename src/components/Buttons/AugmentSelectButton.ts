@@ -14,11 +14,13 @@ export class AugmentSelectButton extends Button{
     public aug: Augment;
     private internalCooldown: number[] = [0,250];
     private index: number = 0;
-    constructor(scene: BaseScene, own:AugmentScreen, x: number, y: number, aug: Augment, allowed: boolean = false){
+    public cost: number = 1000;
+    constructor(scene: BaseScene, own:AugmentScreen, x: number, y: number, aug: Augment, allowed: boolean = false, cost: number = 1000){
         super(scene, x, y);
         this.scene = scene;
         this.owner = own;
         this.aug = aug;
+        this.cost = cost;
         this.bkg = this.scene.add.image(0,0,"aug_select_back");
         this.add(this.bkg);
         this.bkg.setAlpha(0.5);
@@ -57,8 +59,12 @@ export class AugmentSelectButton extends Button{
     }
 
     trigger(){
-        this.owner.replaceEmptyAugment(this.aug);
-        this.owner.closeAddMode();
+        if(this.owner.verifyCost(this.cost)){
+            this.owner.replaceEmptyAugment(this.aug);
+            this.owner.swapAddMode();
+        } else {
+            this.scene.sound.play("cancelfail", {volume:0.25});
+        }
     }
 
     rest(){

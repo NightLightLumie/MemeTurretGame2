@@ -21,7 +21,7 @@ export class GlobalVariables {
     public maxAugOverLevel: number = 13;
     public maxAugLevel: number = 10;
     public boxCount: number = 0;
-    public money: number = 500;
+    public money: number = 5000;
     public widgets: number = 10;
     public skipcutscenes: boolean;
 
@@ -63,8 +63,6 @@ export class GlobalVariables {
         {id: 31, name: "Danmaku Charm", curLevel:0, spr: ["item_rd", "danmakucharm"], maxLevel:10, desc:"Empowers your next gunshot to explode in a ring of 16 random bullets. The enemy directly struck can only be hit by 50% of the bullets. Each bullet does 280 damage. 8s cd.", upgradeDesc: "+1 bullets fired. -0.65s cd."},
 
         {id: 32, name: "Medkit", curLevel:-1, spr: ["item_gr", "medkit"], maxLevel:-1, desc:"Restore 50% of your max HP.", upgradeDesc: ""},
-
-
     ];
 
     public augmentWeights: number[][] = [
@@ -95,8 +93,32 @@ export class GlobalVariables {
 
     ]
 
+
+
     public defaultParam: WeaponParams = {type:0,name:"Lutra",class:"pistol", dmg: 1, spd: 10000, rof: 5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 18, load: 1.5, width: 1, rad: 1, acc: 0,
      arpen: [0,0], crit: [0,1], ele: 1, onhit:0, weight: 0, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0], customaug: {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: []};
+
+
+    public augCosts: Map<string,number[]> = new Map([
+        ["default", [0,0]],
+        ["Impact", [7500,7500]],
+        ["Barrage", [7500,7500]],
+        ["Magazine", [5000,6500]],
+        ["Swiftload", [5000,6500]],
+        ["Melter", [7500,7500]],
+        ["Flaying", [3500,5000]],
+        ["Razor Shot", [5000,6500]],
+        ["Demolition", [5000,6500]],
+        ["Penetrator", [7500,7500]],
+        ["Concentration", [1500,2500]],
+        ["Critical Eye", [7500,7500]],
+        ["Merciless", [7500,7500]],
+        ["Trickshot", [5000,6500]],
+        ["Focus", [5000,6500]],
+        ["Tactician", [5000,6500]],
+        ["Power Assist", [1500,2500]],
+        ["Slayer", [3500,5000]],
+    ]); 
 
     public augList: Augment[] = [
         {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""},
@@ -337,10 +359,21 @@ export class GlobalVariables {
         }
     }
 
-    getPassiveChance(k: string){
+    getPassiveChance(k: string): number{
         let n = 0.1;
         if(this.passiveRollChance.has(k)){
             let p = this.passiveRollChance.get(k);
+            if(p != null){
+                n = p;
+            }
+        }
+        return n;
+    }
+
+    getAugmentCost(k: string): number[]{
+        let n = [10000,10000];
+        if(this.augCosts.has(k)){
+            let p = this.augCosts.get(k);
             if(p != null){
                 n = p;
             }

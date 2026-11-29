@@ -198,6 +198,7 @@ export class AugmentUI extends Phaser.GameObjects.Container{
                 this.refreshBars();
                 this.gunJargon.xredraw(this.tempGun);
                 this.scene.unhideSellButton();
+                this.scene.widgetButton.unveil();
                 break;
             } case "macguffin": {
                 this.hideAugScreen();
@@ -212,6 +213,13 @@ export class AugmentUI extends Phaser.GameObjects.Container{
                 break;
             }
         }
+    }
+
+    cleanUpAddScreen(){
+        this.hideAugScreen();
+        this.dispBars.setDepth(15);
+        this.gunJargon.setVisible(true);
+        this.scene.unlockButtons();
     }
 
     hideAugScreen(){

@@ -54,6 +54,7 @@ export class LavaBucket extends Item{
             this.cooldown -= d;
             if(this.cooldown <= 0){
                 let px = this.findSpawn();
+                this.scene.sound.play("pourlava", {volume: 0.5});
                 this.scene.addGroundHazard(new LavaPool(this.scene,px[0],px[1],this.owner.getActiveWeapon(),this));
                 this.cooldown += this.maxCD;
                 this.owner.bankedCasts++;

@@ -3,34 +3,16 @@ import { Target } from "../Target";
 import { Augment,PassiveAbility } from "../DataTypes";
 import { Bullet } from "./Bullet";
 import { Rocket } from "./Rocket";
-import { Buff, BurstTracker, Weapon } from "./Weapon";
+import { Weapon } from "./Weapon";
+import { Buff, BurstTracker } from "./WeaponDataTypes";
 import { BulletSpawner } from "./BulletSpawner";
 import { DamageInstance } from "@/scenes/GameScene";
 import { BasicEffect } from "../Graphics/BasicEffect";
 import { DelayedBlast } from "../Graphics/DelayedBlast";
 
-
-export interface HitInfo{
+export interface HitInfo {
     tg: Target;
     vt: Phaser.Math.Vector2;
-}
-
-export interface HitLog{
-    cooldown: number;
-    weaponID: number;
-}
-
-export interface DmgStack{
-    type: number;
-    damage: number;
-    curhits: number;
-    maxhits: number;
-    image: Phaser.GameObjects.Image;
-    drawsize: number;
-    bop: boolean;
-    alpha: number;
-    sound: string;
-    explode: string;
 }
 
 export interface DotParams{

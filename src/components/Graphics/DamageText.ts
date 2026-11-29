@@ -124,6 +124,14 @@ export class DamageText extends Effect{
                 flash = false;
                 amplitude = 0;
                 break;
+            } case "moneyloss": {
+                size = 80;
+                this.negative *= 2.5;
+                color1 = "red";
+                color2 = "white";
+                flash = true;
+                amplitude = 0;
+                break;
             } case "widgetgain": {
                 size = 80;
                 this.negative *= 2;

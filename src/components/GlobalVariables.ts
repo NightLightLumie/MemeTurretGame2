@@ -22,7 +22,7 @@ export class GlobalVariables {
     public maxAugLevel: number = 10;
     public boxCount: number = 0;
     public money: number = 10000;
-    public widgets: number = 500;
+    public widgets: number = 10;
     public skipcutscenes: boolean;
 
     public defaultItem: ItemParams = {id: -999, name: "default", spr: ["itemtile", "itemtile"], curLevel:0, maxLevel:10, desc:"DEFAULT", upgradeDesc: "DEFAULT"};

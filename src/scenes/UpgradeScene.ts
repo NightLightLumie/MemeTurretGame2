@@ -645,6 +645,11 @@ export class UpgradeScene extends BaseScene {
 		this.moneyTxt.setText("Money: " + "\n" + (this.masterData.money) + "€");
 	}
 
+	signalInsufficientFunds(){
+		this.addEffect(new DamageText(this, 960, 540 ,"Not enough money!","moneyloss"));
+		this.sound.play("cancelfail", {volume:0.25});
+	}
+
 	addEffect(e: Effect){
 		this.gfx.push(e);
 		this.gfxLayer.add(e);

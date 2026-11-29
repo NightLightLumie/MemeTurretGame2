@@ -637,18 +637,20 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
 
     getAugCost(): number {
         let n = this.scene.masterData.getAugmentCost(this.owner.tempGun.augs[this.augindex].name);
-        let cost = Math.round((this.owner.tempGun.augs[this.augindex].level*n[0])+(n[1]*Math.pow(1.25, this.owner.tempGun.augs[this.augindex].level)));
+        let cost = Math.round(0.5*(this.owner.tempGun.augs[this.augindex].level*n[0])+(n[1]*Math.pow(1.25, this.owner.tempGun.augs[this.augindex].level)));
         return cost;
     }
 
     upgrade(){
         if(this.scene.masterData.money < this.getAugCost()){
-            this.scene.sound.play("cancelfail", {volume:0.25});
+            this.scene.signalInsufficientFunds();
             return;
         }
         if((this.owner.tempGun.augs[this.augindex].level < this.owner.tempGun.augs[this.augindex].maxlv) && 
         (this.owner.tempGun.augs[this.augindex].level < this.owner.tempGun.augs[this.augindex].lvcap)) {
-            this.buy(this.getAugCost());
+            let cost = this.getAugCost();
+            this.buy(cost);
+            this.scene.addEffect(new DamageText(this.scene, 1360, 840 ,"-" + cost + "€","moneyloss"));
             this.owner.tempGun.augs[this.augindex].level += 1;
             if(this.checkAugCap()){
                 let cc = this.getAugCost();

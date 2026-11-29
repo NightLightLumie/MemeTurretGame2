@@ -64,7 +64,9 @@ export class AugmentSelectButton extends Button{
             this.owner.replaceEmptyAugment(this.aug);
             this.owner.swapAddMode();
         } else {
-            this.scene.sound.play("cancelfail", {volume:0.25});
+            if(this.scene instanceof UpgradeScene){
+                this.scene.signalInsufficientFunds();
+            }
         }
     }
 

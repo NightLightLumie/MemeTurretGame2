@@ -24,6 +24,7 @@ export class GlobalVariables {
     public money: number = 10000;
     public widgets: number = 10;
     public skipcutscenes: boolean;
+    public quickplay: boolean;
 
     public defaultItem: ItemParams = {id: -999, name: "default", spr: ["itemtile", "itemtile"], curLevel:0, maxLevel:10, desc:"DEFAULT", upgradeDesc: "DEFAULT"};
 
@@ -605,6 +606,9 @@ export class GlobalVariables {
     }
 
     saveGame(){
+        if(this.quickplay){
+            return;
+        }
         try{
             localStorage.removeItem("memeturretsave2");
         } catch {
@@ -646,6 +650,16 @@ export class GlobalVariables {
                 }
             }
         }
+    }
+
+    
+    quickplayGame(){
+        for(let n = 0; n < this.gunList.size; n++){
+            this.generateSuperMaxGun(n);
+        }
+        this.widgets = 999999999;
+        this.money = 999999999;
+        this.quickplay = true;
     }
 
     parseSave(data: TempSave){

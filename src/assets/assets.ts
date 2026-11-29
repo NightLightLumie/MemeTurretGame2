@@ -271,6 +271,7 @@ const spritesheets: SpriteSheet[] = [
 
 	spritesheet('ui/startbtn', 'startbtn',240,120),
 	spritesheet('ui/loadbtn', 'loadbtn',280,120),
+	spritesheet('ui/qpbtn', 'qpbtn',280,120),
 	spritesheet('ui/skipt', 'skipt',400,160),
 	spritesheet('ui/playt', 'playt',400,160),
 	spritesheet("ui/upgradebtn", "upgradebtn", 400, 300),

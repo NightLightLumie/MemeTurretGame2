@@ -42,7 +42,7 @@ export class TitleScene extends BaseScene {
 
 	public sBtn: MainSceneButton;
 	public lBtn: MainSceneButton;
-
+	public qpBtn: MainSceneButton;
 	public ltimer: number[];
 	public fx: Effect[];
 
@@ -121,17 +121,23 @@ export class TitleScene extends BaseScene {
 		this.fscreen.setVisible(false);
 		this.add.existing(this.fscreen);
 
-		this.sBtn = new MainSceneButton(this,500,920,"startbtn");
+		this.sBtn = new MainSceneButton(this,500,870,"startbtn");
 		this.add.existing(this.sBtn);
-		this.sBtn.setScale(2.5);
+		this.sBtn.setScale(1.75);
 		this.sBtn.setDepth(10);
-		this.lBtn = new MainSceneButton(this,1420,920,"loadbtn");
-		this.lBtn.setScale(2.5);
+		this.lBtn = new MainSceneButton(this,1420,870,"loadbtn");
+		this.lBtn.setScale(1.75);
 		this.add.existing(this.lBtn);
 		this.lBtn.setDepth(10);
+	
+		this.qpBtn = new MainSceneButton(this,960,970,"qpbtn");
+		this.qpBtn.setScale(1.5);
+		this.add.existing(this.qpBtn);
+		this.qpBtn.setDepth(10);
 
 		this.sBtn.veil();
 		this.lBtn.veil();
+		this.qpBtn.veil();
 
 		this.background.setVisible(false);
 		this.background.setDepth(-5);
@@ -249,7 +255,7 @@ export class TitleScene extends BaseScene {
 		*/
 		this.sBtn.on("down",()=> {this.newgameAndContinue();})
 		this.lBtn.on("down", ()=> {this.loadAndContinue();})
-
+		this.qpBtn.on("down", ()=> {this.quickPlayAndContinue();})
 		this.isStarting = false;
 	}
 
@@ -312,6 +318,7 @@ export class TitleScene extends BaseScene {
 				this.fx.push(exp);
 				this.sBtn.unveil();
 				this.lBtn.unveil();
+				this.qpBtn.unveil();
 			}
 		}
 
@@ -386,7 +393,23 @@ export class TitleScene extends BaseScene {
 			console.log("loading game");
 			this.sBtn.lock();
 			this.lBtn.lock();
+			this.qpBtn.lock();
 			this.masterData.loadGame();
+			this.progress();
+		}
+	}
+
+	quickPlayAndContinue(){
+		if(!this.ready){
+			return;
+		}
+		if(!this.isStarting){
+			this.masterData.skipcutscenes = true;
+			console.log("starting quickplay...");
+			this.sBtn.lock();
+			this.lBtn.lock();
+			this.qpBtn.lock();
+			this.masterData.quickplayGame();
 			this.progress();
 		}
 	}
@@ -400,6 +423,7 @@ export class TitleScene extends BaseScene {
 			console.log("starting new game");
 			this.sBtn.lock();
 			this.lBtn.lock();
+			this.qpBtn.lock();
 			this.masterData.newGame();
 			this.progress();
 		}

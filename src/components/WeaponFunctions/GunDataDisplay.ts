@@ -144,7 +144,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             if(spd >= 0){
                 ctt += "+";
             }
-            ctt += spd.toFixed(1)+" %";  
+            ctt += this.smartRound(spd) +" %";  
         }
         this.cap.setText(ctt);
         this.reload.setText("Reload Time: " + this.smartRound(wp.maxLoad/1000) + " sec");

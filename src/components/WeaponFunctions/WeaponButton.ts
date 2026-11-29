@@ -179,7 +179,7 @@ export class WeaponButton extends Button {
             if(this.position == this.scene.curPos){
                 this.scene.select(this);
             }
-            this.scene.sound.play("shift",{volume: 0.5});
+            this.scene.sound.play("shift",{volume: 0.25});
         }
 
     }
@@ -214,7 +214,7 @@ export class WeaponButton extends Button {
             if(this.position == this.scene.curPos){
                 this.scene.select(this);
             }
-            this.scene.sound.play("shift",{volume: 0.5});
+            this.scene.sound.play("shift",{volume: 0.25});
         }
 
     }

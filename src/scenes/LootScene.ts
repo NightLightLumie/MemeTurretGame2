@@ -101,7 +101,7 @@ export class LootScene extends BaseScene{
     generateLootTable(q: number): number[]{
         this.lootTable = [];
         if(q == 999){
-            this.lootTable = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+            this.lootTable = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,15];
         }
         if(q == 9999){
             this.lootTable = [0,1,2,3,4,5,6,7,7,8,9,9,10,10,11,12,12,13,13,14];

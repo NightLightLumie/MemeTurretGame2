@@ -17,6 +17,7 @@ import { ItemDisplay } from "./Graphics/ItemDisplay";
 import { DamageText } from "./Graphics/DamageText";
 import { Notifiable } from "./WeaponFunctions/Receiver";
 import { LavaBucket } from "./GameFunctions/Items/LavaBucket";
+import { SimpleCDItem } from "./GameFunctions/Items/SimpleCDItem";
 
 const ACCELERATION = 350;
 const MAX_SPEED = 500;
@@ -456,6 +457,9 @@ implements Notifiable {
 		if((this.health <= 0) && sturdy){
 			this.health = 1;
 			this.health += (0.25*this.maxHP);
+			this.scene.sound.play("focussash", {volume: 1});
+			this.scene.addHitEffect(new ScalingEffect(this.scene, this.x, this.y, "focusring", 350, Math.random()*360,0,[0.01,8],[0.9,0]));
+			this.curIFrames += 1000;
 		}
 
 		this.redHP = 0;

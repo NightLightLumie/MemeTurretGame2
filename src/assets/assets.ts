@@ -208,6 +208,7 @@ const images: Image[] = [
 	image('spells/reddiamond', 'reddiamond'),
 	image('spells/yellowknife', 'yellowknife'),
 	image('spells/reactivering', 'reactivering'),
+	image('spells/focusring', 'focusring'),
 
 	// Enemies
 	image('enemies/enemy_1', 'enemy_1'),
@@ -362,6 +363,7 @@ const audios: Audio[] = [
 	sound('tree/totalfail', 'totalfail', 0.5),
 	sound('tree/pourlava', 'pourlava', 0.5),
 	sound('tree/burn', 'burn', 0.5),
+	sound('tree/focussash', 'focussash', 0.5),
 	sound('player/miss', 'miss', 0.5),
 	sound('player/rb', 'rb', 0.5),
 	sound('player/cmt', 'cmt', 0.5),

@@ -20,7 +20,7 @@ export class SimpleCDItem extends Item{
             } case "Focus Sash": {
                 this.cooldown = 10;
                 this.maxCD = 180000;
-                this.value = 0.15;
+                this.value = 0.25;
                 this.owner.sashed = true;
                 break;
             } case "Mandrake": {
@@ -50,7 +50,7 @@ export class SimpleCDItem extends Item{
                 break;
             } case "Focus Sash": {
                 this.upgradeCD(6000);
-                this.value -= 0.015;
+                this.value -= 0.025;
                 break;
             } case "Mandrake": {
                 this.owner.leech[1] += 2;
@@ -69,6 +69,9 @@ export class SimpleCDItem extends Item{
             this.cooldown -= d;
             if(this.cooldown <= 0){
                 this.cooldown = 0;
+                if(this.key == "Focus Sash"){
+                    this.owner.sashed = true;
+                }
             }
         }
     }

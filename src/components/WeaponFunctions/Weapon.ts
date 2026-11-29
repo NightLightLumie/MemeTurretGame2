@@ -554,7 +554,7 @@ implements Notifiable {
                     }
                     b.cooldown[0] = b.cooldown[1];
                     //console.log("cur cooldown" + b.cooldown);
-                    this.scene.sound.play("end_reload", {volume:0.75});
+                    this.scene.sound.play("end_reload", {volume:0.35});
                 }
                 break;
             } default: {

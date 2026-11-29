@@ -73,10 +73,10 @@ export class GreenUfo extends Ufo {
         if(!this.deleteFlag){
             this.gib();
             this.scene.sound.play("dead",{volume:0.25});
-            if(Math.random() < this.scene.getDropChance("ufo")){
+            if(Math.random() < this.scene.getDropChance("greenufo")){
                 this.scene.dropBox();
             }
-            if(Math.random() < this.scene.getWidgetChance("ufo")){
+            if(Math.random() < this.scene.getWidgetChance("greenufo")){
                 this.scene.dropWidget();
             }
             this.processOnKill();

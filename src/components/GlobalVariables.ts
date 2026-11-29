@@ -198,7 +198,7 @@ export class GlobalVariables {
             {name: "Blueshift", desc: "Direct hit damage multiplier doubled. Gain 100% direct hit chance.", activated: false}]}
         ],
         [15, {type:15,name:"NTR-141 ser.H",class:"smg", dmg: 60, spd: 20000, rof: 11.5, spcd: [500, 1000, 50, 10000], shots: 1, pen: 1, pcd: -999, clip: 24, load: 1, width: 1, rad: 1,
-         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 36, weight: 0.06, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,1], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain clip size equal to 15% of your firerate (in shots/second). +15% conversion per upgrade."}, 
+         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 36, weight: 0.06, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,1], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain clip size equal to 15% of your firerate (in shots/second). +15% conversion per upgrade."}, 
          passives: [{name: "Jealousy Burst", desc: "Alt-fire to gain 100% critical chance and 2 flat pierce for 5s.", activated: true}, {name: "NTR Dogma", desc: "Firerate upgrades are twice as effective.", activated: false}, {name: "Indecency", desc: "Gain +0.02 flat pierce per enemy killed, up to +2 total. Resets on weapon switch.", activated: false}]}],
 
         /*

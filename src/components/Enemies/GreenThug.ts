@@ -17,6 +17,9 @@ export class GreenThug extends Thug{
         if(this.difficulty >= 30){
             this.armor = [15,15];
         }
+        if(this.difficulty > 50){
+            this.armor[1] += (this.difficulty-50)*2;
+        }
     }
 
     attack(t: number, d: number){

@@ -26,6 +26,9 @@ export class GreenUfo extends Ufo {
         if(this.difficulty >= 35){
             this.armor = [25,30];
         }
+        if(this.difficulty > 50){
+            this.armor[1] += (this.difficulty-50)*2;
+        }
     }
 
     attack(t: number, d: number){

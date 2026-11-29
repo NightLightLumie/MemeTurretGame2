@@ -91,6 +91,9 @@ export class Carrier extends Target{
         if(this.difficulty >= 45){
             this.armor = [25,40];
         }
+        if(this.difficulty > 50){
+            this.armor[1] += (this.difficulty-50)*3;
+        }
         //this.pID = this.scene.getProjID();
     }
 

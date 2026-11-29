@@ -54,7 +54,7 @@ export class Ufo extends Target{
         this.gx.fillStyle(0x008080,0.85);
         this.add(this.gx);
         this.ghosting = true;
-        this.setAlpha(0.6);
+        this.setAlpha(0.5);
         this.invuln = true;
 
         if(this.scene.tracing){
@@ -67,6 +67,10 @@ export class Ufo extends Target{
         this.setStackDisplay();
         this.setDifficulty(diff);
         this.value = Math.trunc(100*(1+(this.difficulty/10)));
+        if(this.difficulty > 50){
+            this.armor = [20,20];
+            this.armor[1] += (this.difficulty-50)*2;
+        }
         //this.pID = this.scene.getProjID();
     }
 
@@ -139,7 +143,7 @@ export class Ufo extends Target{
     updateBounds(){
         switch(this.boundState){
             case 0: {
-                if(this.playerDist() < 1900){
+                if(this.playerDist() < 2000){
                     this.boundState = 1;
                     this.setAlpha(1);
                     this.invuln = false;

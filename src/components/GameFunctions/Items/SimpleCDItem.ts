@@ -44,12 +44,12 @@ export class SimpleCDItem extends Item{
         }
         switch(this.key){
             case "Cancel Death": {
-                this.scene.dbTimer[0] += 25;
-                this.scene.dbTimer[1] += 25;
+                this.scene.dbTimer[0] += 50;
+                this.scene.dbTimer[1] += 50;
                 this.upgradeCD(1500);
                 break;
             } case "Focus Sash": {
-                this.upgradeCD(3000);
+                this.upgradeCD(6000);
                 this.value -= 0.015;
                 break;
             } case "Mandrake": {

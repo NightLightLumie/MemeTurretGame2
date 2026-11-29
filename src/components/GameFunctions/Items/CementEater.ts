@@ -24,7 +24,9 @@ export class CementEater extends Item{
         if(this.level < this.maxLevel){
             this.level++;
             this.mitigation += 0.03;
-            this.maxCD -= 500;
+            this.cooldown = this.cooldown/this.maxCD;
+            this.maxCD -= 750;
+            this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");
             return;

@@ -21,7 +21,7 @@ export class StatItem extends Item{
                 this.owner.upgradeSpeed(0.2);
                 break;
             } case "Fortify": {
-                this.owner.dmgRes += 0.15;
+                this.owner.dmgRes += 0.1;
                 break;
             } case "Light Dragon's Blessing": {
                 this.owner.dmgRes += -1;
@@ -75,17 +75,17 @@ export class StatItem extends Item{
                 this.owner.upgradeSpeed(0.05);
                 break;
             } case "Fortify": {
-                this.owner.dmgRes += 0.01;
+                this.owner.dmgRes += 0.015;
                 break;
             } case "Light Dragon's Blessing": {
-                this.owner.dmgRes += 0.05;
-                this.owner.dmgCap -= 0.01;
+                this.owner.dmgRes += 0.075;
+                this.owner.dmgCap -= 0.0125;
                 break;
             } case "Vaccine": {
-                this.owner.maxIFrames += 30;
+                this.owner.maxIFrames += 40;
                 break;
             } case "Disproportionation": {
-                this.owner.deferDamage += 0.03;
+                this.owner.deferDamage += 0.06;
                 break;
             } case "Void Dragon's Blessing": {
                 this.owner.smite += 0.01;

@@ -23,7 +23,7 @@ export class ReactiveBarrier extends Item{
             this.level++;
             this.multiplier += 1;
             this.cooldown = this.cooldown/this.maxCD;
-            this.cooldown -= 1000;
+            this.maxCD -= 3000;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");

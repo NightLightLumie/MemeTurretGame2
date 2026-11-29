@@ -22,7 +22,7 @@ export class RuneCircle extends Item{
             this.level++;
             this.percent += 0.4;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 200;
+            this.maxCD -= 300;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");

@@ -18,8 +18,8 @@ export class UltrasonicBarrier extends Item {
     levelUp(){
         if(this.level < this.maxLevel){
             this.level++;
-            this.shieldCoeff += 0.01;
-            this.regenRate += 0.001;
+            this.shieldCoeff += 0.035;
+            this.regenRate += 0.003;
             this.owner.pShield[0] = this.owner.pShield[0]/this.owner.pShield[1];
             this.owner.pShield[1] = (this.shieldCoeff*this.owner.maxHP);
             this.owner.pShield[0] *= this.owner.pShield[1];

@@ -764,19 +764,25 @@ export class GameScene extends BaseScene {
 
 	}
 
-	dropBox(){
-		switch(this.masterData.makeBox()){
-			case 0: {
-				this.dropNormalBox();
-				return;
-			} case 999: {
-				this.dropMaxBox();
-				return;
-			} case 9999: {
-				this.dropSuperMaxBox();
-				return;
+	dropBox(supermax: boolean = false){
+		if(supermax){
+			this.dropSuperMaxBox();
+			return;
+		} else {
+			switch(this.masterData.makeBox()){
+				case 0: {
+					this.dropNormalBox();
+					return;
+				} case 999: {
+					this.dropMaxBox();
+					return;
+				} case 9999: {
+					this.dropSuperMaxBox();
+					return;
+				}
 			}
 		}
+
 	}
 
 	dropWidget(){
@@ -823,7 +829,7 @@ export class GameScene extends BaseScene {
 				if(this.difficulty < 10){
 					return 1;
 				} else {
-					return 0.25;
+					return 0.5;
 				}
 			} default: {
 				return 0.0001;

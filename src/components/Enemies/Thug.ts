@@ -65,8 +65,6 @@ export class Thug extends Target{
         if(this.difficulty > 45){
             this.armor = [20,30];
         }
-
-        this.isElite = true;
         //this.pID = this.scene.getProjID();
     }
 

@@ -30,6 +30,7 @@ import { PlayerObject } from "@/components/PlayerObject";
 import { GreenThug } from "@/components/Enemies/GreenThug";
 import { Carrier } from "@/components/Enemies/Carrier";
 import { GreenUfo } from "@/components/Enemies/GreenUfo";
+import { AnnouncePanel } from "@/components/Graphics/AnnouncePanel";
 
 export interface DamageInstance{
 	amt: number;
@@ -116,6 +117,7 @@ export class GameScene extends BaseScene {
 	private superPause: boolean = false;
 	private pScreen: Phaser.GameObjects.Image;
 	private storedVolume: number;
+	private achScreen: AnnouncePanel;
 
 	private nextButton: NextSceneButton;
 
@@ -149,6 +151,10 @@ export class GameScene extends BaseScene {
 		this.background.setOrigin(0.5,0.5);
 		this.background.setScale(4);
 		this.background.setDepth(-100);
+
+		this.achScreen = new AnnouncePanel(this,0,0);
+		this.add.existing(this.achScreen);
+		this.achScreen.setDepth(125);
 
 		this.endScreen = this.add.image(0, 0, "rip");
 		this.endScreen.setOrigin(0.5,0.5);
@@ -409,6 +415,7 @@ export class GameScene extends BaseScene {
 			return;
 		}
 		this.fScreen.update(time, delta);
+		this.achScreen.update(time, delta);
 		if(this.musicList[0] != null){
 			if(this.musicList[0] instanceof Music){
 				this.musicList[0].updateFades(delta);
@@ -555,6 +562,13 @@ export class GameScene extends BaseScene {
 	announceWave(){
 		this.sound.play("vineboom", { volume: 0.4 });
 		this.curWave++;
+		if(this.difficulty >= 50){
+			let check = this.masterData.getAchievementStatus("Challenger Deep");
+			if((check[0] != "default") && (check[2] != true)){
+				this.achScreen.queueAchievement(check[1]);
+				this.masterData.setAchievementStatus("Challenger Deep", true);
+			}
+		}
 		this.addPlayerEffect(new TextEffect(this,this.player.x,this.player.y,"Next Wave! Enemies become stronger!", "red", 140, true, "white", 1800, 50, 4, 0));
 	}
 

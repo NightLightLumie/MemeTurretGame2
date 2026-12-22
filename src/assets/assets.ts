@@ -121,6 +121,7 @@ const images: Image[] = [
 	image('ui/passiveback', 'passiveback'),
 	image('ui/augboxwhite', 'augboxwhite'),
 	image('ui/reticle', 'reticle'),
+	image('ui/a1_panel', 'a1_panel'),
 
 	//item shop
 	image('ui/itemframeback', 'itemframeback'),
@@ -203,6 +204,7 @@ const images: Image[] = [
 	image('spells/greenparticle', 'greenparticle'),
 	image('spells/greensq', 'greensq'),
 	image('spells/firesq', 'firesq'),
+	image('spells/smoke_simple', 'smoke_simple'),
 	image('spells/shuriken', 'shuriken'),
 	image('spells/superforce', 'superforce'),
 	image('spells/zoltraak', 'zoltraak'),
@@ -400,6 +402,7 @@ const audios: Audio[] = [
 
 	sound('tree/ufobullet_fire', 'ufobullet_fire', 0.5),
 	sound('tree/darksouls', 'darksouls', 0.5),
+	sound('tree/achieve', 'achieve', 0.5),
 
 	sound('ui/open_0', 'open_0', 0.5),
 	sound('ui/open_1', 'open_1', 0.5),

@@ -42,7 +42,7 @@ export class FlakBurst extends Effect {
             console.log("Gun damage: " + this.gdmg);
             dlist.push({amt: this.gdmg, type: "gun", tags: ["gun","aoe", "onhit"]});
         }
-        this.scene.sound.play("flakthump", {volume:2});
+        this.scene.sound.play("flakthump", {volume:3});
         this.scene.addHitEffect(new BasicEffect(this.scene,"hit_purple",this.x, this.y, 3, 100, false, 0, Math.random()*360, [sc,sc]));
         this.scene.simpleExplode(dlist, this.x, this.y, 100);
         

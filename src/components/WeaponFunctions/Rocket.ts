@@ -41,13 +41,14 @@ export class Rocket extends Missile {
                 this.eScale = 2*this.owner.blast/256;
                 this.sfile = "meme_explosion";
 
-                this.trail = this.scene.add.particles(0,0,"firesq",{
+                this.trail = this.scene.add.particles(0,0,"smoke_simple",{
                     frame: 0,
                     x: 0,
                     y: 0,
                     follow: this,
                     followOffset: this.offset,
                     angle: {min: -180, max: 180},
+                    color: [0xFFF491, 0xB8B8B8],
                     speed: 120,
                     frequency: 20,
                     alpha: {start: 0.8, end: 0},
@@ -67,15 +68,16 @@ export class Rocket extends Missile {
                 this.eScale = 2*this.owner.blast/256;
                 this.sfile = "meme_explosion";
                 this.cluster = true;
-                this.trail = this.scene.add.particles(0,0,"firesq",{
+                this.trail = this.scene.add.particles(0,0,"smoke_simple",{
                     frame: 0,
                     x: 0,
                     y: 0,
                     follow: this,
                     followOffset: this.offset,
                     angle: {min: -180, max: 180},
+                    color: [0xFFF491, 0xB8B8B8],
                     speed: 120,
-                    frequency: 20,
+                    frequency: 15,
                     alpha: {start: 0.8, end: 0},
                     scale: {start: 0.25, end: 0.75},
                     rotate: {min: -180, max: 180},

@@ -73,6 +73,10 @@ export class GlobalVariables {
 
     ];
 
+    public achievements: [string,string,boolean][] = [
+        ["Challenger Deep", "a1_panel", false],
+    ]
+
     public augmentWeights: number[][] = [
         [0, 2], // default
         [1, 2], // impact
@@ -712,6 +716,23 @@ export class GlobalVariables {
         this.inv.soldGuns = new Map();
         for(let ns = 0; ns < sk.length; ns++){
             this.inv.gunList.set(sk[ns], sv[ns]);
+        }
+    }
+
+    getAchievementStatus(key: string): [string, string, boolean]{
+        for(let n = 0; n < this.achievements.length; n++){
+            if(this.achievements[n][0] == key){
+                return structuredClone(this.achievements[n]);
+            }
+        }
+        return ["default", "coin", true];
+    }
+
+    setAchievementStatus(key: string, b: boolean){
+        for(let n = 0; n < this.achievements.length; n++){
+            if(this.achievements[n][0] == key){
+                this.achievements[n][2] = b;
+            }
         }
     }
 

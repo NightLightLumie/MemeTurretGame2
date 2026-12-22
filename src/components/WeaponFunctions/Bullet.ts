@@ -99,7 +99,7 @@ export class Bullet extends Phaser.GameObjects.Container{
         this.slay = this.owner.slay;
 
         this.thits = [];
-        this.tags = ["gun", "projectile"];
+        this.tags = ["gun", "bullet", "projectile"];
         this.trackers = [];
         this.cmds = cmds;
         this.a = a;
@@ -393,7 +393,7 @@ export class Bullet extends Phaser.GameObjects.Container{
                 b = "crit";
                 tgs.push("crit");
             }
-            if(this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: tgs}, [20,20], this.arpen, this.slay) == true){
+            if(this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: tgs}, [20,20], this.arpen, this.slay, this.dh) == true){
                 this.processBasicHit(ix);
                 if(this.owner.repeats.length > 0){
                     this.owner.repeats.forEach((r)=>{
@@ -406,7 +406,7 @@ export class Bullet extends Phaser.GameObjects.Container{
                                 bn = "critrepeat";
                                 rtgs.push("crit");
                             }
-                            this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rtgs}, [20,20], this.arpen, this.slay);
+                            this.thits[ix].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rtgs}, [20,20], this.arpen, this.slay, this.dh);
                             this.processBasicHit(ix,true);
                         }
                     })
@@ -433,7 +433,7 @@ export class Bullet extends Phaser.GameObjects.Container{
             b = "crit";
             ptgs.push("crit");
         }
-        if(this.thits[n].tg.takePierceDamage({amt: this.dmg, type: b, tags: ptgs},this.pID,this.weaponID, this.arpen, this.slay) == true){
+        if(this.thits[n].tg.takePierceDamage({amt: this.dmg, type: b, tags: ptgs},this.pID,this.weaponID, this.arpen, this.slay, this.dh) == true){
             this.processBasicHit(n);
             if(this.owner.repeats.length > 0){
                 this.owner.repeats.forEach((r)=>{
@@ -445,7 +445,7 @@ export class Bullet extends Phaser.GameObjects.Container{
                         {
                             bn = "critrepeat";
                         }
-                        this.thits[n].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rptgs}, [20,20], this.arpen, this.slay);
+                        this.thits[n].tg.takeTypedDamage({amt: this.dmg, type: b, tags: rptgs}, [20,20], this.arpen, this.slay, this.dh);
                         this.processBasicHit(n, true);
                     }
                 })

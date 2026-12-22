@@ -3,6 +3,8 @@ import { Missile } from "./Missile";
 import { Weapon } from "./Weapon";
 import { Target } from "../Target";
 import { BasicEffect } from "../Graphics/BasicEffect";
+import { randomSign } from "../TurretMath";
+import { BlendModes } from "phaser";
 
 export class Rocket extends Missile {
     public scene: GameScene;
@@ -11,11 +13,16 @@ export class Rocket extends Missile {
     public sfile: string = "";
     public blast: number = 0;
     private multiplier: number = 1;
+    private cluster: boolean = false;
+    private tdist: number = 140;
+    private offset: Phaser.Math.Vector2;
     constructor(scene: GameScene, x: number, y: number, name: string, angle: number, owner: Weapon, vscale: number = 1){
         super(scene,x,y,name,angle, vscale);
         this.scene = scene;
         this.owner = owner;
         this.damage = this.owner.damage;
+        this.offset = new Phaser.Math.Vector2(this.tdist*Math.cos(this.vangle+Math.PI),this.tdist*Math.sin(this.vangle+Math.PI));
+        console.log("offset: " + this.offset.x + " " + this.offset.y);
         this.initiateParams();
     }
 
@@ -33,6 +40,49 @@ export class Rocket extends Missile {
                 this.radius = 18;
                 this.eScale = 2*this.owner.blast/256;
                 this.sfile = "meme_explosion";
+
+                this.trail = this.scene.add.particles(0,0,"firesq",{
+                    frame: 0,
+                    x: 0,
+                    y: 0,
+                    follow: this,
+                    followOffset: this.offset,
+                    angle: {min: -180, max: 180},
+                    speed: 120,
+                    frequency: 20,
+                    alpha: {start: 0.8, end: 0},
+                    scale: {start: 0.75, end: 0.5},
+                    rotate: {min: -180, max: 180},
+                    lifespan: 300,
+                    blendMode: BlendModes.ADD
+                });
+                this.scene.referForDelete(this.trail);
+                break;
+            } case 16: {
+                this.v[0] *= this.owner.wp.spd;
+                this.v[1] *= this.owner.wp.spd;
+                this.damage = this.owner.damage*dh;
+                this.blast = this.owner.blast;
+                this.radius = 18;
+                this.eScale = 2*this.owner.blast/256;
+                this.sfile = "meme_explosion";
+                this.cluster = true;
+                this.trail = this.scene.add.particles(0,0,"firesq",{
+                    frame: 0,
+                    x: 0,
+                    y: 0,
+                    follow: this,
+                    followOffset: this.offset,
+                    angle: {min: -180, max: 180},
+                    speed: 120,
+                    frequency: 20,
+                    alpha: {start: 0.8, end: 0},
+                    scale: {start: 0.25, end: 0.75},
+                    rotate: {min: -180, max: 180},
+                    lifespan: 300,
+                    blendMode: BlendModes.ADD
+                });
+                this.scene.referForDelete(this.trail);
                 break;
             }
              default: {
@@ -41,12 +91,21 @@ export class Rocket extends Missile {
         }
     }
 
+    updateTrail(){
+        this.trail.followOffset.set(this.tdist*Math.cos(this.vangle+Math.PI),this.tdist*Math.sin(this.vangle+Math.PI));
+    }
+
     processHit(t: Target): void {
         if(!this.deleteFlag){
             this.deleteFlag = true;
+            let flipx = randomSign();
+            let flipy = randomSign();
+            if(this.trail != null){
+                this.trail.stop();
+            }
             this.scene.playSound("meme_explosion",0.5);
-            this.scene.gunExplosion([{amt: this.damage, type: "gun", tags: ["projectile", "aoe"]}],this.x,this.y,this.blast,this.owner.arpen,this.owner.slay);
-            this.scene.addHitEffect(new BasicEffect(this.scene,"exp",this.x,this.y,25,15,false,2,Math.random()*360,[this.eScale,this.eScale]));
+            this.scene.gunExplosion([{amt: this.damage, type: "gun", tags: ["gun", "rocket", "projectile", "aoe"]}],this.x,this.y,this.blast,this.owner.arpen,this.owner.slay);
+            this.scene.addHitEffect(new BasicEffect(this.scene,"exp",this.x,this.y,24,25,false,2,Math.random()*360,[flipx*this.eScale,flipy*this.eScale]));
         }
     }
 }

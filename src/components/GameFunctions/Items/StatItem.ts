@@ -16,12 +16,13 @@ export class StatItem extends Item{
             case "Yin-Yang Orb": {
                 this.owner.shrink += 0.25;
                 this.owner.refreshHitbox();
+                this.owner.dodge += 0.1;
                 break;
             } case "Zoomies": {
                 this.owner.upgradeSpeed(0.2);
                 break;
             } case "Fortify": {
-                this.owner.dmgRes += 0.1;
+                this.owner.dmgRes += 0.15;
                 break;
             } case "Light Dragon's Blessing": {
                 this.owner.dmgRes += -1;
@@ -43,14 +44,18 @@ export class StatItem extends Item{
                 this.owner.sticky += 100;
                 break;
             } case "Cast Gun": {
-                this.owner.conversion += 1;
+                this.owner.conversion[0] += 100;
+                this.owner.conversion[1] += 0.1;
                 break;
             } case "Phoenix's Tail": {
                 this.owner.lives += 3;
                 this.owner.eRegenPoint += 0.25;
                 break;
             } case "Binding Shots": {
-                this.owner.inhibitor += 0.15;
+                this.owner.inhibitor += 0.2;
+                break;
+            } case "Aspect of the Worm": {
+                this.owner.staticRegen += 0.002;
                 break;
             } default: {
                 console.log("Cannot find item with name: " + this.key);
@@ -70,6 +75,7 @@ export class StatItem extends Item{
             case "Yin-Yang Orb": {
                 this.owner.shrink += 0.05;
                 this.owner.refreshHitbox();
+                this.owner.dodge += 0.01;
                 break;
             } case "Zoomies": {
                 this.owner.upgradeSpeed(0.05);
@@ -78,7 +84,7 @@ export class StatItem extends Item{
                 this.owner.dmgRes += 0.015;
                 break;
             } case "Light Dragon's Blessing": {
-                this.owner.dmgRes += 0.075;
+                this.owner.dmgRes += 0.07;
                 this.owner.dmgCap -= 0.0125;
                 break;
             } case "Vaccine": {
@@ -97,13 +103,17 @@ export class StatItem extends Item{
                 this.owner.sticky += 10;
                 break;
             } case "Cast Gun": {
-                this.owner.conversion += 0.05;
+                this.owner.conversion[0] += 10;
+                this.owner.conversion[1] += 0.05;
                 break;
             } case "Phoenix's Tail": {
                 this.owner.eRegenPoint += 0.025;
                 break;
             } case "Binding Shots": {
                 this.owner.inhibitor += 0.015;
+                break;
+            } case "Aspect of the Worm": {
+                this.owner.staticRegen += 0.0002;
                 break;
             } default: {
                 console.log("Cannot find item with name: " + this.key);

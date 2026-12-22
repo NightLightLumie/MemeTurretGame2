@@ -100,7 +100,7 @@ export class Armory {
             passives: structuredClone(wp.passives),
         } satisfies WeaponEntry;
         this.addGun(gun.gID,gun);
-        console.log("Stored additional gun: " + JSON.stringify(gun));
+        //console.log("Stored additional gun: " + JSON.stringify(gun));
         return gun.gID;
     }
 

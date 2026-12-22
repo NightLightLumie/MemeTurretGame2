@@ -68,13 +68,13 @@ export class StickyTracer extends Effect{
         lx.push({
             amt: this.dmg,
             type: "spell",
-            tags: ["aoe"],
+            tags: ["spell", "aoe"],
         });
         if(this.gdmg > 0){
             lx.push({
                 amt: this.gdmg,
                 type: "gun",
-                tags: ["aoe"],
+                tags: ["gun", "aoe"],
             });
         }
         this.scene.addHitEffect(new BasicEffect(this.scene,"exp",this.x,this.y,25,15,false,2,Math.random()*360,[2*this.rad/256,2*this.rad/256]));

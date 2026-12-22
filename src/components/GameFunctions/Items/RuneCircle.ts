@@ -6,7 +6,7 @@ import { SpellProjectile } from "@/components/WeaponFunctions/SpellProjectile";
 import { ScalingEffect } from "@/components/Graphics/ScalingEffect";
 
 export class RuneCircle extends Item{
-    public percent: number = 1;
+    public percent: number = 2;
     private dmgRadius: number = 750;
     private fRad: number = 144; //super hacky
     constructor(scene: GameScene, p: Player, name: string, slot: number){
@@ -20,7 +20,7 @@ export class RuneCircle extends Item{
     levelUp(){
         if(this.level < this.maxLevel){
             this.level++;
-            this.percent += 0.4;
+            this.percent += 0.8;
             this.cooldown = this.cooldown/this.maxCD;
             this.maxCD -= 300;
             this.cooldown *= this.maxCD;
@@ -31,14 +31,15 @@ export class RuneCircle extends Item{
     }
 
     fetchItemData(): number[] {
-        return[this.percent*this.owner.health*(1+this.owner.bonusSpellDamage), 0];
+        return[this.percent*this.owner.health*(1+this.owner.bonusSpellDamage), this.owner.getConversionDamage()];
     }
 
     shock(){
         let dlist: DamageInstance[] = [];
         dlist.push({amt: this.percent*this.owner.health*(1+this.owner.bonusSpellDamage), type: "spell", tags: ["spell","aoe"]});
-        if(this.owner.conversion > 0){
-            dlist.push({amt: (this.owner.conversion*this.owner.getActiveWeapon().damage), type: "gun", tags: ["gun","aoe"]});
+        let gd = this.owner.getConversionDamage();
+        if(gd > 0){
+            dlist.push({amt: gd, type: "gun", tags: ["gun","aoe", "onhit"]});
         }
 
         this.scene.simpleExplode(dlist,this.owner.x,this.owner.y,this.dmgRadius);

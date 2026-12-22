@@ -1,6 +1,7 @@
 import { GameScene } from "@/scenes/GameScene";
 import { Target } from "../Target";
 import { PlayerObject } from "../PlayerObject";
+import { getDistance } from "../TurretMath";
 
 export class Missile extends PlayerObject{
     protected spr: Phaser.GameObjects.Sprite;
@@ -44,10 +45,17 @@ export class Missile extends PlayerObject{
         if(this.doAnim){
             this.updateAnim(t,d);
         }
+        if(this.trail != null){
+            this.updateTrail();
+        }
         this.x += this.v[0]*(d/1000);
         this.y += this.v[1]*(d/1000);
         this.spr.angle += this.spin*(d/1000);
         this.checkBounds();
+    }
+
+    updateTrail(){
+
     }
 
     updateAnim(t: number, d: number){
@@ -65,7 +73,7 @@ export class Missile extends PlayerObject{
     }
 
     checkBounds(){
-        if(this.playerDist() > (this.scene.getCameraDiag()+ 3*this.radius)){
+        if(getDistance(this,this.scene.player) > (this.scene.getCameraDiag()+ 3*this.radius)){
             this.deleteFlag = true;
             if(this.trail != null){
                 this.trail.stop();
@@ -74,7 +82,7 @@ export class Missile extends PlayerObject{
     }
 
     hitCheck(t: Target){
-        let r = this.targetDist(t);
+        let r = getDistance(this,t);
         if(r < (this.radius+t.radius)){
             this.processHit(t);
         }
@@ -82,15 +90,6 @@ export class Missile extends PlayerObject{
 
     processHit(t: Target){
         this.deleteFlag = true;
-    }
-
-    targetDist(t: Target): number{
-        return Math.sqrt(Math.pow(t.x-this.x,2)+Math.pow(t.y-this.y,2));
-    }
-
-    
-    playerDist(): number{
-        return Math.sqrt(Math.pow(this.scene.player.x-this.x,2)+Math.pow(this.scene.player.y-this.y,2));
     }
 
 }

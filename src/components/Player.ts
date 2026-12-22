@@ -1,7 +1,5 @@
 import { DamageInstance, GameScene } from "@/scenes/GameScene";
 import { WeaponDisplay } from "./WeaponDisplay";
-import { GunFu } from "./GameFunctions/Items/GunFu";
-import { UltrasonicBarrier } from "./GameFunctions/Items/UltrasonicBarrier";
 import { Weapon } from "./WeaponFunctions/Weapon";
 import { Item } from "./GameFunctions/Items/Item";
 import { ScalingEffect } from "./Graphics/ScalingEffect";
@@ -16,8 +14,7 @@ import { Echolocator } from "./GameFunctions/Items/Echolocator";
 import { ItemDisplay } from "./Graphics/ItemDisplay";
 import { DamageText } from "./Graphics/DamageText";
 import { Notifiable } from "./WeaponFunctions/Receiver";
-import { LavaBucket } from "./GameFunctions/Items/LavaBucket";
-import { SimpleCDItem } from "./GameFunctions/Items/SimpleCDItem";
+import { Fidgeter } from "./GameFunctions/Items/Fidgeter";
 
 const ACCELERATION = 350;
 const MAX_SPEED = 500;
@@ -109,7 +106,7 @@ implements Notifiable {
 	public dmgTracker: boolean[] = [false,false];
 	public bonusGunDamage: number = 0;
 	public bonusSpellDamage: number = 0;
-	public conversion: number = 0;
+	public conversion: number[] = [0,0];
 	public tags: string[] = [];
 	public smite: number = 0;
 	public execute: number = 0;
@@ -123,7 +120,9 @@ implements Notifiable {
 	public baseLives: number = 1;
 	public eRegenPoint: number = 0;
 	public leech: number[] = [0,0,0];
+	public staticRegen: number = 0;
 	public inhibitor: number = 0;
+	public dodge: number = 0;
 	public itemBuffStacks: {type: string, amt: number}[] = [
 		{type: "Spinach", amt: 0}, {type: "Hi-Power Rounds", amt: 0},
 		{type: "Huge Rod", amt: 0}
@@ -265,6 +264,7 @@ implements Notifiable {
 		this.curGunAngle = 0;
 
 		this.danmaku = false;
+		
 		/*
 		this.items.push(new GunFu(this.scene,this,"Gun-Fu", 0));
 		this.items.push(new StatItem(this.scene,this,"Cast Gun", 1));
@@ -290,6 +290,7 @@ implements Notifiable {
 			new Weapon(this.scene, b, this.scene.masterData.primary.augs),
 			new Weapon(this.scene, c, this.scene.masterData.secondary.augs),
 		]
+		this.loadout.forEach((wp) => wp.setOwner(this));
 
 	}
 
@@ -375,6 +376,22 @@ implements Notifiable {
 				this.bankedCasts++;
 			}
 		}
+
+		let sh = this.findItem("Fidget Spin");
+		if(sh instanceof Fidgeter){
+			sh.storedHits += n;
+		}
+
+		let dsc = 1;
+		if(n > 100){
+			dsc = 1.5;
+		}
+		if(n > 250){
+			dsc = 2;
+		}
+		const a1 = Math.random()*Math.PI;
+		this.scene.addHitText(new DamageText(this.scene,this.x+(60*Math.cos(a1)),this.y+(60*Math.sin(a1)),"-"+this.smartRound(n), "playerdmg", dsc));
+
 		if((this.tShields.length > 0) || (this.pShield[0] > 0)){
 			this.takeShieldDamage(n);
 		} else {
@@ -462,7 +479,10 @@ implements Notifiable {
 			this.curIFrames += 1000;
 		}
 
-		this.redHP = 0;
+		this.redHP -= n*0.25;
+		if(this.redHP <= 0) {
+			this.redHP = 0;
+		}
 		if(this.deferDamage > 0){
 			this.redHP += n*this.deferDamage;
 			if(this.redHP > (this.maxHP - this.health)){
@@ -578,28 +598,47 @@ implements Notifiable {
     }
 
 	updateGlobalTickEvents(){
+		let totalregen = 0;
 		if((this.lives <= 1) && (this.eRegenPoint > 0)){
 			if(this.health < (this.maxHP*this.eRegenPoint)){
 				let lxs = (this.globalTickTimer[1]/1000)*0.01*this.maxHP;
 				this.health += lxs;
-				this.scene.addHitEffect(new DamageText(this.scene,(this.x-20)+(2*Math.random()*20),(this.y-20)+(2*Math.random()*20),"+"+this.smartRound(lxs), "heal"));
+				totalregen += lxs;
+			}
+			if(this.health > (this.maxHP*this.eRegenPoint)){
+				this.health = this.maxHP*this.eRegenPoint;
 			}
 		}
 		if(this.redHP > 0){
-			if(this.redHP < (0.01*(this.globalTickTimer[1]/1000)*this.maxHP)){
+			if(this.redHP < (0.025*(this.globalTickTimer[1]/1000)*this.maxHP)){
 				this.health += this.redHP;
-				this.scene.addHitEffect(new DamageText(this.scene,(this.x-20)+(2*Math.random()*20),(this.y-20)+(2*Math.random()*20),"+"+this.smartRound(this.redHP), "heal"));
+				totalregen += this.redHP;
 				this.redHP = 0;
 			} else {
-				let lnp = (0.01*(this.globalTickTimer[1]/1000)*this.maxHP);
+				let lnp = (0.025*(this.globalTickTimer[1]/1000)*this.maxHP);
 				this.health += lnp;
 				this.redHP -= lnp;
-				this.scene.addHitEffect(new DamageText(this.scene,(this.x-20)+(2*Math.random()*20),(this.y-20)+(2*Math.random()*20),"+"+this.smartRound(lnp), "heal"));
+				totalregen += lnp;
 			}
-			if(this.health > this.maxHP){
+			if(this.health >= this.maxHP){
 				this.health = this.maxHP;
 				this.redHP = 0;
 			}
+		}
+
+		if(this.staticRegen > 0){
+			if(this.health < this.maxHP){
+				let regentick = (this.staticRegen*this.maxHP)*(this.globalTickTimer[1]/1000);
+				this.health += regentick;
+				totalregen += regentick;
+			}
+			if(this.health >= this.maxHP){
+				this.health = this.maxHP;
+				this.redHP = 0;
+			}
+		}
+		if(totalregen > 0){
+			this.scene.addHitText(new DamageText(this.scene,(this.x-20)+(2*Math.random()*20),(this.y-20)+(2*Math.random()*20),"+"+this.smartRound(totalregen), "heal"));
 		}
 	}
 
@@ -761,7 +800,7 @@ implements Notifiable {
 							lm = Math.trunc(this.leech[0]);
 							this.health += lm;
 						}
-						this.scene.addHitEffect(new DamageText(this.scene,(this.x-20)+(2*Math.random()*20),(this.y-20)+(2*Math.random()*20),"+"+lm, "heal"));
+						this.scene.addHitText(new DamageText(this.scene,(this.x-20)+(2*Math.random()*20),(this.y-20)+(2*Math.random()*20),"+"+lm, "heal"));
 						this.leech[0] = 0;
 						if(this.health > this.maxHP){
 							this.health = this.maxHP;
@@ -791,10 +830,24 @@ implements Notifiable {
 
 		}
 		let dmgn = [(this.sticky*(1+this.bonusSpellDamage)),0];
-		if(this.conversion > 0){
-			dmgn[1] = this.conversion*this.getActiveWeapon().damage*(1+(this.bonusGunDamage));
+		if(this.getConversionDamage() > 0){
+			dmgn[1] = this.getConversionDamage();
 		}
 		this.scene.addHitEffect(new StickyTracer(this.scene,0,0,dmgn,t));
+	}
+
+	getConversionDamage(adjust: boolean = true): number{
+		if((this.conversion[0] <= 0) && (this.conversion[1] <= 0)){
+			return 0;
+		}
+		let percent = this.conversion[1]*this.getActiveWeapon().damage;
+		if(percent > 500) {
+			percent = 500;
+		}
+		if(adjust){
+			percent *= (1+this.bonusGunDamage);
+		}
+		return this.conversion[0]+percent;
 	}
 
 	resonate(tp: string){
@@ -806,6 +859,14 @@ implements Notifiable {
 	}
 
 	notify(type: string, amt: number){
+		switch(type){
+			case "dmgres": {
+				this.dmgRes += amt;
+				break;
+			} default: {
+				break;
+			}
+		}
 
 	}
 
@@ -820,6 +881,7 @@ implements Notifiable {
 		if(this.loadout[this.activeWeapon].loadTime > 0){
 			this.scene.sound.play("start_reload", {volume:0.75});	
 		}
+		this.loadout[this.activeWeapon].switchTo();
 
 		this.scene.refreshGUI();
 	}
@@ -835,6 +897,7 @@ implements Notifiable {
 		if(this.loadout[this.activeWeapon].loadTime > 0){
 			this.scene.sound.play("start_reload", {volume:0.75});	
 		}
+		this.loadout[this.activeWeapon].switchTo();
 
 		this.scene.refreshGUI();
 	}
@@ -965,9 +1028,6 @@ implements Notifiable {
 			console.log("Tried to log invalid permabuff item! - " + key);
 		}
 	}
-
-
-
 
 	getActiveWeapon(): Weapon{
 		return this.loadout[this.activeWeapon];

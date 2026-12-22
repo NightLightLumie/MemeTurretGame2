@@ -102,6 +102,7 @@ implements Notifiable {
     private multiplier: number = 0.25;
     private activePassives: string[] = [];
     private buffResetConditions: string[] = [];
+    private myOwner: Notifiable | null;
 
     constructor(scene: BaseScene, wp: WeaponParams, augments: Augment[] = []){
         super();
@@ -157,6 +158,9 @@ implements Notifiable {
         {name: "Slayer", index: 17, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage to bosses and elite enemies."}, //Boss and elite damage, +2.5% each
         {name: "CUSTOM", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""},
 */
+    setOwner(n: Notifiable){
+        this.myOwner = n;
+    }
     loadPassives(){
         if(this.wp.passives.length <= 0){
             return;
@@ -247,7 +251,8 @@ implements Notifiable {
     initiatePassive(name: string){
         switch(name){
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
-            case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {
+            case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {} case "Force Multiplier": {}
+            case "Bodega Blast": {} case "Prepackaged": {
                 this.parseBasePassives(name);
                 break;
             } case "Timeless": {
@@ -340,9 +345,15 @@ implements Notifiable {
                 this.rof = (this.wp.rof*(1+(0.2*this.augVars[2])));
                 this.maxCD = 1000/this.rof;
                 if(this.specialStat > 0){
-                    console.log("special: " + this.specialStat);
                     this.parseSpecialStat();
                 }
+                break;
+            } case "Force Multiplier": {
+                this.dh += 0.2*this.augVars[13];
+                break;
+            } case "Bodega Blast": {
+                this.blast += 150;
+                this.damage *= (1+(this.blast*0.0005));
                 break;
             } default: {
                 break;
@@ -744,6 +755,27 @@ implements Notifiable {
         }
         if(this.loadTime > 0) {
             this.loadTime = this.maxLoad;
+        }
+        this.handleSwapAway();
+    }
+
+    switchTo(){
+        this.handleSwapTowards();
+    }
+
+    handleSwapTowards(){
+        if(this.hasPassive("Prepackaged", true)){
+            if(this.myOwner != null){
+                this.myOwner.notify("dmgres", 0.1);
+            }
+        }
+    }
+
+    handleSwapAway(){
+        if(this.hasPassive("Prepackaged", true)){
+            if(this.myOwner != null){
+                this.myOwner.notify("dmgres", -0.1);
+            }
         }
     }
 

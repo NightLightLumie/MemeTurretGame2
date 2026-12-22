@@ -386,7 +386,7 @@ export class WeaponOperator{
            } case 9: { 
                //2-fanged wolf
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
-               this.p.scene.sound.play(("gun_1"),{volume: 0.7});
+               this.p.scene.sound.play("gun_"+w.type,{volume: 0.7});
                let bx = this.p.x+(w.fRad*Math.cos(a));
                let by = this.p.y+(w.fRad*Math.sin(a));
 
@@ -409,9 +409,9 @@ export class WeaponOperator{
                aa.recalculateCrit();
                bb.recalculateCrit();
                break;
-           } case 6: {//LOSSNEN
+           } case 6: {} case 16: {//LOSSNEN, LAW-108
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
-               this.p.scene.sound.play("rocket",{volume: 0.7});
+               this.p.scene.sound.play("gun_"+w.type,{volume: 0.7});
                this.p.scene.addPlayerProjectile(new Rocket(this.p.scene,this.p.x+(w.fRad*Math.cos(a)),this.p.y+(w.fRad*Math.sin(a)),"missile",a+ofs,w));
                //Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w));
                break; 

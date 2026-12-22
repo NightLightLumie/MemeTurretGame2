@@ -1,6 +1,7 @@
 import { UpgradeScene } from "@/scenes/UpgradeScene";
 import { WeaponEntry } from "../DataTypes";
 import { Weapon } from "./Weapon";
+import { smartRound } from "../TurretMath";
 
 export class GunDataDisplay extends Phaser.GameObjects.Container{
     public scene:UpgradeScene;
@@ -12,13 +13,14 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
     private reload: Phaser.GameObjects.Text;
     private pierce: Phaser.GameObjects.Text;
     private acc: Phaser.GameObjects.Text;
+    private dhit: Phaser.GameObjects.Text;
     private crit: Phaser.GameObjects.Text;
     private arpen: Phaser.GameObjects.Text;
 
     private pstitle: Phaser.GameObjects.Text;
     private psdesc: Phaser.GameObjects.Text;
 
-    private sp: number = 32;
+    private sp: number = 30;
 
     private wrap: number = 472;
 
@@ -33,62 +35,68 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         this.add(this.ndisp);
 
         this.dmg = this.scene.addText({
-			x: 0, y: 70+0*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+0*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.dmg.setWordWrapWidth(this.wrap);
         this.add(this.dmg);
 
         this.rof = this.scene.addText({
-			x: 0, y: 70+1*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+1*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.rof.setWordWrapWidth(this.wrap);
         this.add(this.rof);
 
         this.cap = this.scene.addText({
-			x: 0, y: 70+2*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+2*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.cap.setWordWrapWidth(this.wrap);
         this.add(this.cap);
 
         this.reload = this.scene.addText({
-			x: 0, y: 70+3*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+3*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.reload.setWordWrapWidth(this.wrap);
         this.add(this.reload);
 
         this.pierce = this.scene.addText({
-			x: 0, y: 70+4*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+4*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.pierce.setWordWrapWidth(this.wrap);
         this.add(this.pierce);
 
         this.acc = this.scene.addText({
-			x: 0, y: 70+5*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+5*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.acc.setWordWrapWidth(this.wrap);
         this.add(this.acc);
 
+        this.dhit = this.scene.addText({
+			x: 0, y: 70+6*(this.sp), size: 18, color: "#FFFFFF", text: "",
+		});
+        this.dhit.setWordWrapWidth(this.wrap);
+        this.add(this.dhit);
+
         this.crit = this.scene.addText({
-			x: 0, y: 70+6*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+7*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.crit.setWordWrapWidth(this.wrap);
         this.add(this.crit);
 
         this.arpen = this.scene.addText({
-			x: 0, y: 70+7*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 70+8*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.arpen.setWordWrapWidth(this.wrap);
         this.add(this.arpen);
 
 
         this.pstitle = this.scene.addText({
-			x: 0, y: 140+7*(this.sp), size: 28, color: "#FFFFFF", text: "",
+			x: 0, y: 140+8*(this.sp), size: 28, color: "#FFFFFF", text: "",
 		});
         this.pstitle.setWordWrapWidth(this.wrap);
         this.add(this.pstitle);
 
         this.psdesc = this.scene.addText({
-			x: 0, y: 200+7*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 200+8*(this.sp), size: 20, color: "#FFFFFF", text: "",
 		});
         this.psdesc.setWordWrapWidth(this.wrap);
         this.add(this.psdesc);
@@ -125,16 +133,16 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         this.ndisp.setText(e.name);
         let dtg = ""
         if(e.shots == 1){
-            dtg = ("Damage: " + this.smartRound(wp.damage));
+            dtg = ("Damage: " + smartRound(wp.damage));
         } else {
-            dtg = ("Damage: " + this.smartRound(wp.damage) + " x " + wp.shots + "");
+            dtg = ("Damage: " + smartRound(wp.damage) + " x " + wp.shots + "");
         }
         if((wp.onHit > 0)){
             dtg += "  ";
-            dtg += ("On-Hit: " + this.smartRound(wp.onHit));
+            dtg += ("On-Hit: " + smartRound(wp.onHit));
         }
         this.dmg.setText(dtg);
-        this.rof.setText("Cycle Rate: " + this.smartRound(wp.rof) + " / sec");
+        this.rof.setText("Cycle Rate: " + smartRound(wp.rof) + " / sec");
 
         let ctt = ("Capacity: " + wp.maxAmmo);
         let spd = 0;
@@ -144,26 +152,27 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             if(spd >= 0){
                 ctt += "+";
             }
-            ctt += this.smartRound(spd) +" %";  
+            ctt += smartRound(spd) +" %";  
         }
         this.cap.setText(ctt);
-        this.reload.setText("Reload Time: " + this.smartRound(wp.maxLoad/1000) + " sec");
+        this.reload.setText("Reload Time: " + smartRound(wp.maxLoad/1000) + " sec");
         if(e.rad > 1){
             let io = ""
             if(e.pen > 1) {
-                io += "Pierce: " + this.smartRound(wp.pierce);
+                io += "Pierce: " + smartRound(wp.pierce);
                 io += "  ";
             }
-            io += "Blast Radius: " + this.smartRound(wp.blast);
+            io += "Blast Radius: " + smartRound(wp.blast);
             this.pierce.setText(io);
         } else {
-            this.pierce.setText("Pierce: " + this.smartRound(wp.pierce));
+            this.pierce.setText("Pierce: " + smartRound(wp.pierce));
         }
         let deg = "";
         if(e.type == 10) {}
-        this.acc.setText("Accuracy Cone: " + this.smartRound(wp.acc) + " deg");
-        this.crit.setText("Crit Chance/Damage: " + this.smartRound(100*wp.crit[0]) + "% / " + this.smartRound(100*wp.crit[1]) + "%");
-        this.arpen.setText("Armor Penetration: " + (wp.arpen[0]) + " / " + this.smartRound(100*wp.arpen[1]) + "%");
+        this.acc.setText("Accuracy Cone: " + smartRound(wp.acc) + " deg");
+        this.dhit.setText("Direct Hit Chance: " + smartRound(100*wp.dh) + "%");
+        this.crit.setText("Crit Chance/Damage: " + smartRound(100*wp.crit[0]) + "% / " + smartRound(100*wp.crit[1]) + "%");
+        this.arpen.setText("Armor Penetration: " + (wp.arpen[0]) + " / " + smartRound(100*wp.arpen[1]) + "%");
         if(tmp.passives.length > 0){
             let pst = "";
             let count = 0;
@@ -173,7 +182,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
                     count++;
                     switch(tmp.passives[px].name){
                         case "Romp": {
-                            pst+= ("true damage equal to "+this.smartRound(10*(1+(ag[18]*0.25))) + "x the pre-augment base damage.");
+                            pst+= ("true damage equal to "+smartRound(10*(1+(ag[18]*0.25))) + "x the pre-augment base damage.");
                             break;
                         } default: {
                             break;
@@ -200,18 +209,5 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             this.psdesc.setText("");
         }
         return tmp;
-    }
-
-    smartRound(n: number): string{
-        let rr = n*100;
-        rr = Math.round(rr);
-        if((rr % 100) == 0){
-            return ""+Math.trunc(rr/100);
-        } else if ((rr % 10) == 0) {
-            rr = Math.trunc(rr*0.1)/10;
-            return ""+(rr);
-        } else {
-            return (rr/100).toFixed(2);
-        }
     }
 }

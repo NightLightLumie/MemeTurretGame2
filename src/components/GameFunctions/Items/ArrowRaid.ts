@@ -6,7 +6,7 @@ import { SpellProjectile } from "@/components/WeaponFunctions/SpellProjectile";
 
 export class ArrowRaid extends Item{
     private mode: number = 0;
-    public damage: number = 590;
+    public damage: number = 395;
     private shots: number = 3;
     public dist: number = 0;
     public maxDist: number = 600;
@@ -30,7 +30,7 @@ export class ArrowRaid extends Item{
     }
 
     fetchItemData(): number[] {
-        return[this.damage*(1+this.owner.bonusSpellDamage), (1+this.owner.bonusGunDamage)*this.owner.conversion*this.owner.getActiveWeapon().damage];
+        return[this.damage*(1+this.owner.bonusSpellDamage), this.owner.getConversionDamage()];
     }
 
     shootArrows(){

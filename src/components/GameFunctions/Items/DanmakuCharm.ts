@@ -24,7 +24,7 @@ export class DanmakuCharm extends Item{
             this.level++;
             this.shots++;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 650;
+            this.maxCD -= 675;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");
@@ -33,7 +33,7 @@ export class DanmakuCharm extends Item{
     }
 
     fetchItemData(): number[] {
-        return[this.damage*(1+this.owner.bonusSpellDamage), (1+this.owner.bonusGunDamage)*this.owner.conversion*this.owner.getActiveWeapon().damage];
+        return[this.damage*(1+this.owner.bonusSpellDamage), this.owner.getConversionDamage()];
     }
 
     getRandomBullet(): string{

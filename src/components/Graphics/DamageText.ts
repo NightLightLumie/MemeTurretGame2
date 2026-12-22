@@ -116,6 +116,13 @@ export class DamageText extends Effect{
                 color2 = "lime";
                 flash = false;
                 break;
+            } case "playerdmg": {
+                size = 50;
+                color1 = "crimson";
+                color2 = "tomato";
+                flash = true;
+                fadeTime = 1000;
+                break;
             } case "money": {
                 size = 80;
                 this.negative *= 2;

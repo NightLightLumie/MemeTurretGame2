@@ -71,6 +71,7 @@ export class Ufo extends Target{
             this.armor = [20,20];
             this.armor[1] += (this.difficulty-50)*2;
         }
+        this.myTags.push("ufo");
         //this.pID = this.scene.getProjID();
     }
 

@@ -8,20 +8,20 @@ import { BlendModes } from "phaser";
 
 export class SpellProjectile extends Missile{
     public scene: GameScene;
-    private owner: Weapon;
-    private eScale: number = 1;
+    protected owner: Weapon;
+    protected eScale: number = 1;
     public sfile: string = "";
     public blast: number = 0;
     public pierce: number = 0;
-    private multiplier: number = 1;
-    private ref: Item;
-    private stored: number[];
-    private effectName: string;
-    private boom: boolean;
-    private hitScale: number[] = [1,1];
-    private gunBonus: number = 0;
-    private damageType: string = "spell";
-    private tags: string[] = ["spell", "projectile"];
+    protected multiplier: number = 1;
+    protected ref: Item;
+    protected stored: number[];
+    protected effectName: string;
+    protected boom: boolean;
+    protected hitScale: number[] = [1,1];
+    protected gunBonus: number = 0;
+    protected damageType: string = "spell";
+    protected tags: string[] = ["spell", "projectile"];
 
 
     constructor(scene: GameScene, x: number, y: number, name: string, angle: number, owner: Weapon, ref: Item, vscale: number = 1){
@@ -34,7 +34,7 @@ export class SpellProjectile extends Missile{
         this.effectName = "spellhitpink";
         this.boom = false;
         this.initiateParams();
-        this.gunBonus = (this.scene.player.getActiveWeapon().damage*this.scene.player.conversion*(1+this.scene.player.bonusGunDamage));
+        this.gunBonus = (this.scene.player.getConversionDamage());
     }
 
     initiateParams(){
@@ -160,14 +160,6 @@ export class SpellProjectile extends Missile{
         
     }
 
-
-    hitCheck(t: Target){
-        let r = this.targetDist(t);
-        if(r < (this.radius+t.radius)){
-            this.processHit(t);
-        }
-    }
-
     logEnemy(t: Target){
         if(!this.stored.includes(t.tID)){
             this.stored.push(t.tID);
@@ -195,7 +187,7 @@ export class SpellProjectile extends Missile{
                     this.scene.addHitEffect(new BasicEffect(this.scene,"exp",this.x,this.y,25,15,false,2,Math.random()*360,[this.eScale,this.eScale]));
                 }
                 this.scene.addHitEffect(new BasicEffect(this.scene,this.effectName,t.x,t.y,3,100,false,0,Math.random()*360,this.hitScale));
-                if(this.scene.player.conversion > 0){
+                if(this.gunBonus > 0){
                     t.takeTypedDamage({amt: this.gunBonus, type: "gun", tags: ["gun", "projectile", "onhit"]}, [20,20]);
                 }
             }

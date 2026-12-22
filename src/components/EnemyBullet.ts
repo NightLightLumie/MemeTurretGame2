@@ -1,6 +1,7 @@
 import { GameScene } from "@/scenes/GameScene";
 import { Player } from "./Player";
 import { BasicEffect } from "./Graphics/BasicEffect";
+import { getDistance, randomSign } from "./TurretMath";
 
 export class EnemyBullet extends Phaser.GameObjects.Container{
     private spr: Phaser.GameObjects.Sprite;
@@ -102,37 +103,43 @@ export class EnemyBullet extends Phaser.GameObjects.Container{
     }
 
     checkBounds(){
-        if(this.playerDist() > (this.scene.getCameraDiag()+ 3*this.radius)){
+        if(getDistance(this,this.scene.player) > (this.scene.getCameraDiag()+ 3*this.radius)){
             this.deleteFlag = true;
         }
     }
 
     hitCheck(){
-        let r = this.playerDist();
+        if(this.deleteFlag){
+            return;
+        }
+        let r = getDistance(this,this.scene.player);
         if(r < (this.radius+(this.scene.player.hitsize*(1-this.scene.player.shrink)))){
-            this.scene.playSound("turret_hit", 0.5);
-            this.spawnHitAnim();
-            this.scene.player.takeHit(this.damage);
+            if(Math.random() > this.scene.player.dodge){
+                this.scene.playSound("turret_hit", 0.5);
+                this.spawnHitAnim();
+                this.scene.player.takeHit(this.damage);
+
+            } else {
+                this.scene.playSound("negate", 0.5);
+                this.scene.addPlayerEffect(new BasicEffect(this.scene,"blue_sparkle",this.x,this.y,15,50,false,0,0,[randomSign(),randomSign()]));
+            }
             this.deleteFlag = true;
+
         }
     }
 
     spawnHitAnim(){
         switch(this.key){
             case "ufobullet": {
-                this.scene.addPlayerEffect(new BasicEffect(this.scene,this.hitAnim,this.x,this.y,this.hitAnimFrames,150,false,0,Math.random()*360,[1,1]));
+                this.scene.addPlayerEffect(new BasicEffect(this.scene,this.hitAnim,this.x,this.y,this.hitAnimFrames,150,false,0,Math.random()*360,[randomSign(),randomSign()]));
                 break;
             } case "uforocket": {
                 this.scene.sound.play("meme_explosion", {volume: 0.75});
-                this.scene.addPlayerEffect(new BasicEffect(this.scene,this.hitAnim,this.x,this.y,this.hitAnimFrames,20,false,0,Math.random()*360,[1.5,1.5]));
+                this.scene.addPlayerEffect(new BasicEffect(this.scene,this.hitAnim,this.x,this.y,this.hitAnimFrames,20,false,0,Math.random()*360,[randomSign()*1.5,randomSign()*1.5]));
                 break;
             } default: {
                 break;
             }
         }
-    }
-
-    playerDist(): number{
-        return Math.sqrt(Math.pow(this.scene.player.x-this.x,2)+Math.pow(this.scene.player.y-this.y,2));
     }
 }

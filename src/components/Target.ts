@@ -4,6 +4,7 @@ import { BasicEffect } from "./Graphics/BasicEffect";
 import { DamageText } from "./Graphics/DamageText";
 import { ScalingEffect } from "./Graphics/ScalingEffect";
 import { DotTracker } from "./WeaponFunctions/DotTracker";
+import { randomSign, smartRound } from "./TurretMath";
 
 export interface DamageBatch {
     key: string;
@@ -56,6 +57,7 @@ export class Target extends Phaser.GameObjects.Container{
     public isElite: boolean = false;
     public batchedDamage: DamageBatch[] = [];
     public totalBatchedDamage: number = 0;
+    public myTags: string[] = ["enemy"];
     //public pID: number = 0;
 
 
@@ -131,7 +133,7 @@ export class Target extends Phaser.GameObjects.Container{
             this.takeTypedDamage({amt: b.amt, type: b.type, tags: b.tags}, [20,20]);
             let sp = b.sprite;
             if(sp.spr != "default"){
-                this.scene.addHitEffect(new BasicEffect(this.scene,sp.spr,this.x,this.y,sp.maxFrames,sp.flen,false,0,Math.random()*360,[1,1]));
+                this.scene.addHitEffect(new BasicEffect(this.scene,sp.spr,this.x,this.y,sp.maxFrames,sp.flen,false,0,Math.random()*360,[randomSign(),randomSign()]));
             }
             if(sp.sound != "default"){
                 this.scene.sound.play(sp.sound, {volume: 0.25});
@@ -180,7 +182,7 @@ export class Target extends Phaser.GameObjects.Container{
                 this.takeTypedDamage({amt: value.damage*(1+this.scene.player.bonusGunDamage), type: "stack", tags: ["gun", "stack", "truedamage"]},[20,20]);
                 //console.log("boom");
                 this.scene.sound.play(value.sound,{volume: 1});
-                this.scene.addHitEffect(new BasicEffect(this.scene,"hit_spark",this.x,this.y,3,100,false,0,Math.random()*360));
+                this.scene.addHitEffect(new BasicEffect(this.scene,"hit_spark",this.x,this.y,3,100,false,0,Math.random()*360, [randomSign(),randomSign()]));
                 if(tmpr >= 0){
                     value.curhits = tmpr;
                     value.bop = true;
@@ -253,7 +255,7 @@ export class Target extends Phaser.GameObjects.Container{
 
     checkPlayerActions(dmg: DamageInstance){
         if(this.scene.player.sticky > 0){
-            if(dmg.tags.includes("spell") && dmg.tags.includes("projectile")){
+            if(dmg.tags.includes("spell") && (dmg.tags.includes("projectile") || dmg.tags.includes("applysticky"))){
                 this.scene.player.addSticky(this);
             }
         }
@@ -270,11 +272,8 @@ export class Target extends Phaser.GameObjects.Container{
             if(this.hp > 0){
                 if(this.scene.player.smite > 0){
                     if(!this.smited){
-                        let a = Math.random();
-                        if(a < 0.5){
-                            a = -1;
-                        }
-                        this.scene.addHitEffect(new BasicEffect(this.scene,"bad_fire",this.x,this.y-128,6,75,false,0,0,[a,1]));
+
+                        this.scene.addHitEffect(new BasicEffect(this.scene,"bad_fire",this.x,this.y-128,6,75,false,0,0,[randomSign(),1]));
                         this.takeTypedDamage({amt: this.maxHP*this.scene.player.smite, type: "smite", tags: ["smite", "truedamage"]}, [40,40]);
                         this.scene.sound.play("bigfire", {volume:0.75});
                         this.smited = true;
@@ -291,13 +290,19 @@ export class Target extends Phaser.GameObjects.Container{
 
     }
 
-    takeTypedDamage(dmg: DamageInstance, offset: number[] = [0,0], penetration: number[] = [0,0], slay: number = 1): boolean{
+    takeTypedDamage(dmg: DamageInstance, offset: number[] = [0,0], penetration: number[] = [0,0], slay: number = 1, dh: number = 1): boolean{
         if(this.invuln || (this.hp <= 0) || this.deleteFlag){
             return false;
         }
         let fdmg = dmg.amt;
+        if(this.myTags.includes("ufo") && dmg.tags.includes("flak")){
+            fdmg *= 2;
+        }
         if((!dmg.tags.includes("truedamage")) && (!dmg.tags.includes("smite"))){
             fdmg = this.adjustDamageAmt(fdmg, penetration, slay);
+        }
+        if(fdmg <= 0){
+            return true;
         }
         this.hp -= fdmg;
         this.checkPlayerActions(dmg);
@@ -306,14 +311,16 @@ export class Target extends Phaser.GameObjects.Container{
         if((dmg.type == "crit") || (dmg.type == "critrepeat") || (dmg.type=="spellcrit") || (dmg.type == "smite")){
             nx = "!";
         }
-        this.scene.addHitEffect(new DamageText(this.scene,(this.x-offset[0])+(2*Math.random()*offset[0]),(this.y-offset[1])+(2*Math.random()*offset[1]),""+this.smartRound(fdmg)+nx, dmg.type));
-        this.hitStun = 20;
+        this.scene.addHitText(new DamageText(this.scene,(this.x-offset[0])+(2*Math.random()*offset[0]),(this.y-offset[1])+(2*Math.random()*offset[1]),""+smartRound(fdmg)+nx, dmg.type, dh));
+        if(dmg.tags.includes("bullet") || dmg.tags.includes("rocket")){
+            this.hitStun = 20;
+        }
         if(this.hp <= 0) {
             this.die();
         } else {
             if(this.hp < (((this.scene.player.execute*this.damageScale+this.appliedExecute)*this.maxHP))){
                 this.die();
-                this.scene.addHitEffect(new DamageText(this.scene,(this.x-40)+(2*Math.random()*40),(this.y-40)+(2*Math.random()*40),""+(this.smartRound(this.hp))+"!", "execute"));
+                this.scene.addHitText(new DamageText(this.scene,(this.x-40)+(2*Math.random()*40),(this.y-40)+(2*Math.random()*40),""+(smartRound(this.hp))+"!", "execute"));
                 this.scene.sound.play("execute", {volume:0.5});
                 this.scene.addHitEffect(new ScalingEffect(this.scene, this.x, this.y, "vibrator", 250, Math.random()*360,0,[0.01,2],[1,0]));
                 this.hp = 0;
@@ -435,7 +442,7 @@ export class Target extends Phaser.GameObjects.Container{
         if(this.deleteFlag != true){
             if(this.hp < (this.scene.player.execute*this.maxHP)){
                 this.die();
-                this.scene.addHitEffect(new DamageText(this.scene,this.x,this.y,""+(this.smartRound(this.hp))+"!", "execute"));
+                this.scene.addHitEffect(new DamageText(this.scene,this.x,this.y,""+(smartRound(this.hp))+"!", "execute"));
                 this.scene.sound.play("execute", {volume:0.5});
                 this.scene.addHitEffect(new ScalingEffect(this.scene, this.x, this.y, "vibrator", 250, Math.random()*360,0,[0.01,2],[1,0]));
                 this.hp = 0;
@@ -456,7 +463,7 @@ export class Target extends Phaser.GameObjects.Container{
         this.bLog.set(bulletID,{cooldown: pcd, weaponID: wid});
     }
 
-    takePierceDamage(d: DamageInstance, p: number, wID: number, arpen: number[] = [0,0], slay: number = 1): boolean{
+    takePierceDamage(d: DamageInstance, p: number, wID: number, arpen: number[] = [0,0], slay: number = 1, dh: number = 1): boolean{
         if((this.hp <= 0) || (this.deleteFlag == true)){
             return false;
         }
@@ -467,14 +474,14 @@ export class Target extends Phaser.GameObjects.Container{
                     return false;
                 } else {
                     let mm = this.scene.handler.getParams(wID);
-                    this.takeTypedDamage(d,[20,20], arpen, slay);
+                    this.takeTypedDamage(d,[20,20], arpen, slay, dh);
                     tr.cooldown = mm.pcd;
                     this.bLog.set(p, tr);
                 }
             }
         } else {
             let mx = this.scene.handler.getParams(wID);
-            this.takeTypedDamage(d,[20,20], arpen, slay);
+            this.takeTypedDamage(d,[20,20], arpen, slay, dh);
             this.bLog.set(p,{cooldown: mx.pcd, weaponID: wID});
         }
         return true;
@@ -521,19 +528,6 @@ export class Target extends Phaser.GameObjects.Container{
 
     unSeek(){
         this.seeking = false;
-    }
-
-    smartRound(n: number): string{
-        let rr = n*100;
-        rr = Math.round(rr);
-        if((rr % 100) == 0){
-            return ""+Math.trunc(rr/100);
-        } else if ((rr % 10) == 0) {
-            rr = Math.trunc(rr*0.1)/10;
-            return ""+(rr);
-        } else {
-            return (rr/100).toFixed(2);
-        }
     }
 
     checkBulletLog(n: number): boolean{

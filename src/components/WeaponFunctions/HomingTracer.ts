@@ -3,6 +3,7 @@ import { Missile } from "./Missile";
 import { Target } from "../Target";
 import { BasicEffect } from "../Graphics/BasicEffect";
 import { BlendModes } from "phaser";
+import { getDistance } from "../TurretMath";
 
 
 export class HomingTracer extends Missile {
@@ -174,7 +175,7 @@ export class HomingTracer extends Missile {
                 return;
             }
         }
-        let r = this.targetDist(t);
+        let r = getDistance(this,t);
         if(r < (this.radius+t.radius)){
             this.processHit(t);
         }

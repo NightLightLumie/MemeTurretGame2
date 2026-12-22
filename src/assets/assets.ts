@@ -77,6 +77,7 @@ const images: Image[] = [
 	image('items/ultrasonicbarrier', 'ultrasonicbarrier'),
 	image('items/reactivebarrier', 'reactivebarrier'),
 	image('items/spinach', 'spinach'),
+	image('items/wormaspect', 'wormaspect'),
 	image('items/yinyangorb', 'yinyangorb'),
 	image('items/zoomies', 'zoomies'),
 	image('items/vaccine', 'vaccine'),
@@ -97,6 +98,8 @@ const images: Image[] = [
 	image('items/arrowraid', 'arrowraid'),
 	image('items/ultravibration', 'ultravibration'),
 	image('items/voiddragon', 'voiddragon'),
+	image('items/ratflakker', 'ratflakker'),
+	image('items/fidgeter', 'fidgeter'),
 	image('items/echolocator', 'echolocator'),
 	image('items/arcanemissile', 'arcanemissile'),
 	image('items/hugerod', 'hugerod'),
@@ -117,6 +120,7 @@ const images: Image[] = [
 	image('ui/aug_select_back', 'aug_select_back'),
 	image('ui/passiveback', 'passiveback'),
 	image('ui/augboxwhite', 'augboxwhite'),
+	image('ui/reticle', 'reticle'),
 
 	//item shop
 	image('ui/itemframeback', 'itemframeback'),
@@ -161,6 +165,7 @@ const images: Image[] = [
 	image('weapons/gun_13', 'gun_13'),
 	image('weapons/gun_14', 'gun_14'),
 	image('weapons/gun_15', 'gun_15'),
+	image('weapons/gun_16', 'gun_16'),
 	image('weapons/gun_placeholder', 'gun_placeholder'),
 
 	image('weapons/aug_0', 'aug_0'),
@@ -198,6 +203,7 @@ const images: Image[] = [
 	image('spells/greenparticle', 'greenparticle'),
 	image('spells/greensq', 'greensq'),
 	image('spells/firesq', 'firesq'),
+	image('spells/shuriken', 'shuriken'),
 	image('spells/superforce', 'superforce'),
 	image('spells/zoltraak', 'zoltraak'),
 	image('spells/nova', 'nova'),
@@ -209,6 +215,8 @@ const images: Image[] = [
 	image('spells/yellowknife', 'yellowknife'),
 	image('spells/reactivering', 'reactivering'),
 	image('spells/focusring', 'focusring'),
+	image('spells/shuriken', 'shuriken'),
+	image('spells/kunai', 'kunai'),
 
 	// Enemies
 	image('enemies/enemy_1', 'enemy_1'),
@@ -251,6 +259,7 @@ const images: Image[] = [
 const spritesheets: SpriteSheet[] = [
 	spritesheet("anims/splash", "splash", 64, 64),
 	spritesheet("anims/exp", "exp", 256, 256),
+	spritesheet("anims/flak_expl", "flak_expl", 256, 256),
 	spritesheet("enemies/enemy_2", "enemy_2", 360, 360),
 	spritesheet("enemies/enemy_2_gr", "enemy_2_gr", 360, 360),
 	spritesheet("enemies/carriertop", "carriertop", 360, 360),
@@ -264,6 +273,7 @@ const spritesheets: SpriteSheet[] = [
 	spritesheet("anims/blue_exp", "blue_exp", 128, 128),
 	spritesheet("anims/blue_grav", "blue_grav", 128, 128),
 	spritesheet("anims/uforocket", "uforocket", 148, 120),
+	spritesheet("anims/blue_sparkle", "blue_sparkle", 256, 256),
 	spritesheet("ui/aug", "aug", 48, 64),
 	spritesheet("ui/aug_extra", "aug_extra", 48, 64),
 	spritesheet("ui/aug_button_frame", "aug_button_frame", 64, 64),
@@ -324,6 +334,7 @@ const audios: Audio[] = [
 	sound('weapons/gun_3', 'gun_3', 0.5),
 	sound('weapons/gun_4', 'gun_4', 0.5),
 	sound('weapons/gun_5', 'gun_5', 0.5),
+	sound('weapons/gun_6', 'gun_6', 0.5),
 	sound('weapons/gun_7', 'gun_7', 0.5),
 	sound('weapons/gun_7_low', 'gun_7_low', 0.5),
 	sound('weapons/gun_8', 'gun_8', 0.5),
@@ -335,6 +346,7 @@ const audios: Audio[] = [
 	sound('weapons/gun_13', 'gun_13', 0.5),
 	sound('weapons/gun_14', 'gun_14', 0.5),
 	sound('weapons/gun_15', 'gun_15', 0.5),
+	sound('weapons/gun_16', 'gun_16', 0.5),
 
 	sound('weapons/multishrap', 'multishrap', 0.5),
 	sound('weapons/miniblast', 'miniblast', 0.5),
@@ -364,7 +376,10 @@ const audios: Audio[] = [
 	sound('tree/totalfail', 'totalfail', 0.5),
 	sound('tree/pourlava', 'pourlava', 0.5),
 	sound('tree/burn', 'burn', 0.5),
+	sound('tree/stab', 'stab', 0.5),
+	sound('tree/sharp', 'sharp', 0.5),
 	sound('tree/focussash', 'focussash', 0.5),
+	sound('tree/negate', 'negate', 0.5),
 	sound('player/miss', 'miss', 0.5),
 	sound('player/rb', 'rb', 0.5),
 	sound('player/cmt', 'cmt', 0.5),
@@ -380,9 +395,10 @@ const audios: Audio[] = [
 	sound('player/runethud', 'runethud', 0.5),
 	sound('player/arcanehit', 'arcanehit', 0.5),
 	sound('player/upaug', 'upaug', 0.5),
+	sound('player/kunailaunch', 'kunailaunch', 0.5),
+	sound('player/flakthump', 'flakthump', 0.5),
 
 	sound('tree/ufobullet_fire', 'ufobullet_fire', 0.5),
-
 	sound('tree/darksouls', 'darksouls', 0.5),
 
 	sound('ui/open_0', 'open_0', 0.5),

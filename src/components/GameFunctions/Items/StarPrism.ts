@@ -20,9 +20,9 @@ export class StarPrism extends Item{
     levelUp(){
         if(this.level < this.maxLevel){
             this.level++;
-            this.damage += 50;
+            this.damage += 80;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 10;
+            this.maxCD -= 15;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");
@@ -31,7 +31,7 @@ export class StarPrism extends Item{
     }
 
     fetchItemData(): number[] {
-        return[this.damage*(1+this.owner.bonusSpellDamage), (1+this.owner.bonusGunDamage)*this.owner.conversion*this.owner.getActiveWeapon().damage];
+        return[this.damage*(1+this.owner.bonusSpellDamage), this.owner.getConversionDamage()];
     }
 
     shootStars(){
@@ -46,7 +46,7 @@ export class StarPrism extends Item{
             this.scene.addPlayerProjectile(new SpellProjectile(this.scene,this.owner.x+(100*Math.cos(5*Math.PI/4)),this.owner.y+(100*Math.sin(5*Math.PI/4)),"starshot",5*Math.PI/4,this.owner.getActiveWeapon(),this,1));
             this.scene.addPlayerProjectile(new SpellProjectile(this.scene,this.owner.x+(100*Math.cos(7*Math.PI/4)),this.owner.y+(100*Math.sin(7*Math.PI/4)),"starshot",7*Math.PI/4,this.owner.getActiveWeapon(),this,1));
         }
-        this.scene.sound.play("starthrow",{volume:0.25});
+        this.scene.sound.play("starthrow",{volume:0.35});
         this.owner.bankedCasts++;
     }
 
@@ -66,7 +66,7 @@ export class StarPrism extends Item{
             if(this.mode > 1){
                 this.mode = 0;
             }
-            this.cooldown = this.maxCD;
+            this.cooldown += this.maxCD;
         }
     }
 

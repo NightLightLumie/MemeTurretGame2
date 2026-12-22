@@ -17,6 +17,8 @@ import { StarPrism } from "./Items/StarPrism";
 import { UltrasonicBarrier } from "./Items/UltrasonicBarrier";
 import { SimpleCDItem } from "./Items/SimpleCDItem";
 import { StatItem } from "./Items/StatItem";
+import { Fidgeter } from "./Items/Fidgeter";
+import { RatFlak } from "./Items/RatFlak";
 
 export class ItemButton extends Button {
     public scene: GameScene;
@@ -27,6 +29,7 @@ export class ItemButton extends Button {
     private mode: string;
     private myShop: ItemShop;
     public hardlock: boolean;
+    public postmax: boolean = false;
     private key: string;
     constructor(scene:GameScene,x:number,y:number, owner: ItemShop){
         super(scene,x,y);
@@ -105,19 +108,23 @@ export class ItemButton extends Button {
             return;
         } else if (this.mode == "buy"){
             let ee = this.scene.masterData.getInfiniteItems();
+            let mult = 1;
+            if(this.postmax){
+                mult = 2;
+            }
             if(ee.includes(this.key)){
                 switch(this.key){
                     case "Spinach": {
-                        this.scene.player.upgradeHP(0.05);
-                        this.scene.player.logItemBuffStacks(this.key, 1);
+                        this.scene.player.upgradeHP(0.025*mult);
+                        this.scene.player.logItemBuffStacks(this.key, 1*mult);
                         break;
                     } case "Hi-Power Rounds": {
-                        this.scene.player.bonusGunDamage += 0.05;
-                        this.scene.player.logItemBuffStacks(this.key, 1);
+                        this.scene.player.bonusGunDamage += 0.025*mult;
+                        this.scene.player.logItemBuffStacks(this.key, 1*mult);
                         break;
                     } case "Huge Rod": {
-                        this.scene.player.bonusSpellDamage += 0.075;
-                        this.scene.player.logItemBuffStacks(this.key, 1);
+                        this.scene.player.bonusSpellDamage += 0.0325*mult;
+                        this.scene.player.logItemBuffStacks(this.key, 1*mult);
                         break;
                     } case "Medkit": {
                         this.scene.player.health += (0.5*this.scene.player.maxHP);
@@ -168,6 +175,12 @@ export class ItemButton extends Button {
                     } case "Lava Bucket": {
                         this.scene.player.items.push(new LavaBucket(this.scene,this.scene.player,this.key,slot));
                         break;
+                    } case "Ratflakker": {
+                        this.scene.player.items.push(new RatFlak(this.scene,this.scene.player,this.key,slot));
+                        break;
+                    } case "Fidget Spin": {
+                        this.scene.player.items.push(new Fidgeter(this.scene,this.scene.player,this.key,slot));
+                        break;
                     } case "Reactive Barrier": {
                         this.scene.player.items.push(new ReactiveBarrier(this.scene,this.scene.player,this.key,slot));
                         break;
@@ -186,7 +199,7 @@ export class ItemButton extends Button {
                     } case "Yin-Yang Orb": {} case "Zoomies": {} case "Fortify": {}
                     case "Light Dragon's Blessing": {} case "Vaccine": {} case "Disproportionation": {}
                     case "Void Dragon's Blessing": {} case "Ultravibration": {} case "Sticky Bomb": {}
-                    case "Cast Gun": {} case "Phoenix's Tail": {} case "Binding Shots": {
+                    case "Cast Gun": {} case "Phoenix's Tail": {} case "Binding Shots": {} case "Aspect of the Worm": {
                         this.scene.player.items.push(new StatItem(this.scene,this.scene.player,this.key,slot));
                         break;
                     } default: {
@@ -202,13 +215,13 @@ export class ItemButton extends Button {
     adjustPermabuffStackDesc(key: string){
         switch(key){
             case "Spinach": {
-                this.txt += " (Current bonus: " + (5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
+                this.txt += " (Current bonus: " + (2.5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
                 break;
             } case "Hi-Power Rounds": {
-                this.txt += " (Current bonus: " + (5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
+                this.txt += " (Current bonus: " + (2.5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
                 break;
             } case "Huge Rod": {
-                this.txt += " (Current bonus: " + (7.5*this.scene.player.fetchItemBuffStacks(key)) + "%)";
+                this.txt += " (Current bonus: " + (3.25*this.scene.player.fetchItemBuffStacks(key)) + "%)";
                 break;
             } case "Medkit": {
                 break;

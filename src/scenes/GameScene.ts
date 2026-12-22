@@ -56,6 +56,7 @@ export class GameScene extends BaseScene {
 	private eDisp: Phaser.GameObjects.Container;
 	private fDisp: Phaser.GameObjects.Container;
 	private grDisp: Phaser.GameObjects.Container;
+	private txtDisp: Phaser.GameObjects.Container;
 
 	private dotter: Phaser.GameObjects.Graphics;
 
@@ -136,12 +137,14 @@ export class GameScene extends BaseScene {
 	}
 
 	create(): void {
+		this.input.setDefaultCursor('url(assets/images/ui/reticle.png) 32 32, default');
 		this.fade(false, 200, 0x000000);
 		this.resetVariables();
 		this.musicList = [];
 		this.musicList.push(new Music(this,"m_lv1",{volume: this.musicVolume}));
 		this.musicList[0].setSeek(0);
 		this.musicList[0].play();
+
 		this.background = this.add.image(0, 0, "tempbkg");
 		this.background.setOrigin(0.5,0.5);
 		this.background.setScale(4);
@@ -239,7 +242,11 @@ export class GameScene extends BaseScene {
 
 		this.ebDisp = new Phaser.GameObjects.Container(this,0,0); // display layer for enemy bullets
 		this.add.existing(this.ebDisp);
-		this.ebDisp.setDepth(14);
+		this.ebDisp.setDepth(15);
+
+		this.txtDisp = new Phaser.GameObjects.Container(this,0,0); // display layer for damage and heal text
+		this.add.existing(this.txtDisp);
+		this.txtDisp.setDepth(13);
 
 		this.pDisp = new Phaser.GameObjects.Container(this,0,0); // display layer for player
 		this.add.existing(this.pDisp);
@@ -283,7 +290,7 @@ export class GameScene extends BaseScene {
 		this.initTouchControls();
 		this.cLevel = new Levels(this);
 		this.cLevel.load(0);
-
+		
 		this.nextButton = new NextSceneButton(this,0,0);
 		this.nextButton.setScale(2,2);
 		this.nextButton.setDepth(300);
@@ -395,6 +402,7 @@ export class GameScene extends BaseScene {
 
 	update(time: number, delta: number) {
 		const pointer = this.input.activePointer;
+
 		const worldX = this.cameras.main.getWorldPoint(pointer.x, pointer.y).x;
  		const worldY = this.cameras.main.getWorldPoint(pointer.x, pointer.y).y;
 		if(this.superPause){
@@ -425,6 +433,7 @@ export class GameScene extends BaseScene {
 					} else {
 						this.dbTimer[0] = 0;
 						this.swapToDeathScreen();
+						this.input.setDefaultCursor('default');
 					}
 				} else {
 					this.dbScreen.setAlpha(this.dbTimer[0]/this.dbTimer[1]);
@@ -644,7 +653,7 @@ export class GameScene extends BaseScene {
 			this.tList[i].update(t, d);
 			this.globalDamage.forEach((dm) => {
 				if((this.tList[i].deleteFlag != true) && (this.tList[i].invuln != true)){
-					this.tList[i].takeTypedDamage({amt: dm, type: "spell", tags: ["spell", "aoe", "global"]},[20,20]);
+					this.tList[i].takeTypedDamage({amt: dm, type: "spell", tags: ["spell", "aoe", "trueddamage", "global"]},[20,20]);
 				}
 			})
 
@@ -740,6 +749,11 @@ export class GameScene extends BaseScene {
 	addHitEffect(e: Effect){
 		this.hitEffects.push(e);
 		this.eDisp.add(e);
+	}
+
+	addHitText(e: Effect){
+		this.hitEffects.push(e);
+		this.txtDisp.add(e);
 	}
 
 	addPartEffect(e: Effect){

@@ -6,7 +6,7 @@ import { VHLaser } from "@/components/Graphics/VHLaser";
 
 
 export class BasicAttackMagic extends Item{
-    public damage: number = 500;
+    public damage: number = 550;
     public crit: number = 0.2;
     constructor(scene: GameScene, p: Player, name: string, slot: number){
         super(scene, p, name, slot);
@@ -19,10 +19,10 @@ export class BasicAttackMagic extends Item{
     levelUp(){
         if(this.level < this.maxLevel){
             this.level++;
-            this.damage += 40;
+            this.damage += 100;
             this.crit += 0.03;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 450;
+            this.maxCD -= 460;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");
@@ -31,7 +31,7 @@ export class BasicAttackMagic extends Item{
     }
 
     fetchItemData(): number[] {
-        return[this.damage*(1+this.owner.bonusSpellDamage), this.owner.conversion*this.owner.getActiveWeapon().damage*(1+this.owner.bonusGunDamage), this.crit];
+        return[this.damage*(1+this.owner.bonusSpellDamage), this.owner.getConversionDamage(), this.crit];
     }
 
     shoot(){

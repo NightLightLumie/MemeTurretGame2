@@ -122,10 +122,10 @@ export class ItemShop extends Phaser.GameObjects.Container{
     }
 
     initializeItems(){
-        let ixs = [];
+        let ixs: string[] = [];
         for(let nn = 0; nn < this.scene.player.items.length; nn++){
             if(this.scene.player.items[nn].level < this.scene.player.items[nn].maxLevel){
-                ixs.push(nn);
+                ixs.push(this.scene.player.items[nn].key);
             }
         }
         if(ixs.length > 1){
@@ -152,6 +152,7 @@ export class ItemShop extends Phaser.GameObjects.Container{
                 if(this.scene.player.health < this.scene.player.maxHP){
                     this.tButtons[3].loadItem("Medkit", false);
                 }
+                this.tButtons.forEach((tbb) => {tbb.postmax = true});
             } else {
                 //load up to 4 items
                 let nmx = ixs.length;
@@ -159,7 +160,7 @@ export class ItemShop extends Phaser.GameObjects.Container{
                     nmx = this.tButtons.length-1;
                 }
                 for (let se = 0; se < nmx; se++){
-                    this.tButtons[se].loadItem(this.scene.player.items[ixs[se]].key,true);
+                    this.tButtons[se].loadItem(ixs[se],true);
                 }
                 //fill rest with infinite stack items;
                 let st = 0;

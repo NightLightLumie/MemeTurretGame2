@@ -40,7 +40,7 @@ export class Fireball extends Item {
     levelUp(){
         if(this.level < this.maxLevel){
             this.level++;
-            this.damage += 100;
+            this.damage += 250;
         } else {
             console.log("Item already at max level.");
             return;
@@ -48,7 +48,7 @@ export class Fireball extends Item {
     }
 
     fetchItemData(): number[] {
-        return[this.damage*(1+this.owner.bonusSpellDamage), (1+this.owner.bonusGunDamage)*this.owner.conversion*this.owner.getActiveWeapon().damage];
+        return[this.damage*(1+this.owner.bonusSpellDamage), this.owner.getConversionDamage()];
     }
 
     shootFireballs(){

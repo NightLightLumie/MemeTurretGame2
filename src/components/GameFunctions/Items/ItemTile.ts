@@ -9,6 +9,7 @@ import { Fireball } from "./Fireball";
 import { Echolocator } from "./Echolocator";
 import { ArrowRaid } from "./ArrowRaid";
 import { StarPrism } from "./StarPrism";
+import { CementEater } from "./CementEater";
 
 export class ItemTile extends Phaser.GameObjects.Container{
     public scene: GameScene;
@@ -71,15 +72,20 @@ export class ItemTile extends Phaser.GameObjects.Container{
 
     update(){
         if(this.ref != null){
-            this.lv.setText("Lv." + this.ref.level);
+            if(this.ref.level < this.ref.maxLevel){
+                this.lv.setText("Lv." + this.ref.level);
+            } else {
+                this.lv.setText("Lv. MAX");
+            }
+
             if(!(this.ref instanceof StatItem)){
                 if((!(this.ref instanceof KoboldMiniNova)) && (!(this.ref instanceof UltrasonicBarrier))){
                     if((!(this.ref instanceof Fireball)) && (!(this.ref instanceof Echolocator))){
                         if(this.ref instanceof ArrowRaid){
                             this.txt.setText(Math.trunc(this.ref.dist) + " / " + this.ref.maxDist);
-                            if(this.ref.dist > 0){
+                            if((this.ref.dist > 0) || (this.ref.cooldown > 0)){
                                 this.overlay.setVisible(true);
-                                this.overlay.setScale(1,this.ref.dist/this.ref.maxDist);
+                                this.overlay.setScale(1,this.ref.cooldown/this.ref.maxCD);
                                 this.tile.setAlpha(0.5);
                                 this.icon.setAlpha(0.5);
                             } else {
@@ -88,9 +94,12 @@ export class ItemTile extends Phaser.GameObjects.Container{
                                 this.tile.setAlpha(1);
                                 this.icon.setAlpha(1);
                             }
-                        } else{
+                        } else {
                             if(this.ref instanceof StarPrism){
                                 this.txt.setText(this.ref.shots + " / " + this.ref.maxShots);
+                            }
+                            if(this.ref instanceof CementEater){
+                                this.txt.setText(this.ref.cement + " / " + this.ref.maxCement);
                             }
                             if(this.ref.cooldown > 0){
                                 this.overlay.setVisible(true);

@@ -26,47 +26,96 @@ export class GlobalVariables {
     public skipcutscenes: boolean;
     public quickplay: boolean;
 
+    public earnedAchievements: string[] = [];
+
+    public globalTotals: {
+        kills: number;
+        totalwidgets: number;
+        moneyspent: number;
+        revives: number;
+        damagedealt: number;
+
+        magicCrits: number;
+
+    } = {
+        kills: 0,
+        totalwidgets: 0,
+        moneyspent: 0,
+        revives: 0,
+        damagedealt: 0,
+
+        magicCrits: 0,
+    }
+
+    public expTable:{
+        pistol: number,
+        smg: number,
+        shotgun: number,
+        assault: number,
+        lmg: number,
+        sniper: number,
+        blaster: number,
+        rocket: number,
+        jet: number,
+        special: number,
+    } = {
+        pistol: 0,
+        smg: 0,
+        shotgun: 0,
+        assault: 0,
+        lmg: 0,
+        sniper: 0,
+        blaster: 0,
+        rocket: 0,
+        jet: 0,
+        special: 0,
+    }
+
     public defaultItem: ItemParams = {id: -999, name: "default", spr: ["itemtile", "itemtile"], curLevel:0, maxLevel:10, desc:"DEFAULT", upgradeDesc: "DEFAULT"};
 
     public infItemList: ItemParams[] = [
         {id: -1, name: "Medkit", curLevel:-1, spr: ["item_gr", "medkit"], maxLevel:-1, desc:"Restore 50% of your max HP.", upgradeDesc: ""},
         {id: -2, name: "Spinach", spr: ["item_gr", "spinach"], curLevel:-1, maxLevel:-1, desc:"Increases max HP by 2.5%. Can be stacked indefinitely and does not occupy an item slot. Get two stacks if your items are fully upgraded.", upgradeDesc: ""},
-        {id: -3, name: "Huge Rod", spr: ["item_rd", "hugerod"], curLevel:-1, maxLevel:-1, desc:"Increases spell damage by 3.25%. Can be stacked indefinitely and does not consume an item slot. Get two stacks if all your items are fully upgraded.", upgradeDesc: ""},
+        {id: -3, name: "Huge Rod", spr: ["item_rd", "hugerod"], curLevel:-1, maxLevel:-1, desc:"Increases spell power by 3.25%. Can be stacked indefinitely and does not consume an item slot. Get two stacks if all your items are fully upgraded.", upgradeDesc: ""},
         {id: -4, name: "Hi-Power Rounds", spr: ["item_rd", "hipowerrounds"], curLevel:-1, maxLevel:-1, desc:"Increases gun damage by 2.5%. Can be stacked indefinitely and does not consume an item slot. Get two stacks if if all your items are fully upgraded.", upgradeDesc: ""},
 
     ];
+
+    public spellItems: string[] =
+    ["Ultrasonic Shield", "Reactive Barrier", "Gun-Fu", "Explosive Magazine", "Rune Circle", "Ratflakker", "Fidget Spin", "Prism of Stars", "Cast Gun", "Kobold Mini-Nova",
+    "Sticky Bomb", "Arrow Raid", "Basic Attack Magic", "Arcane Missile", "Danmaku Charm"];
+
     public itemList: ItemParams[] = [
         {id: 0, name: "Cancel Death", spr: ["item_gr", "canceldeath"], curLevel:0, maxLevel:10, desc:"Press ''x'' immediately after being hit to negate fatal damage (250 ms window). If activated, become invulnerable for 5s. 60s cd. Activating too early grants 0.25s of invulnerability and places this ability on full cooldown.", upgradeDesc: "+50 ms window. -1.5s cd."},
         {id: 1, name: "Mandrake", spr: ["item_gr", "mandrake"], curLevel:0, maxLevel:10, desc:"Defeating an enemy heals you for 1% of its max hp rounded down, up to a cap of 10 per enemy. 1s cd.", upgradeDesc: "-0.05s cd. +2 healing cap."},
         {id: 2, name: "Aspect of the Worm", spr: ["item_gr", "wormaspect"], curLevel:0, maxLevel:10, desc:"Heal for 0.2% max HP per second.", upgradeDesc: "+0.2% max HP regen per second."},
-        {id: 3, name: "Ultrasonic Shield", spr: ["item_gr", "ultrasonicbarrier"], curLevel:0, maxLevel:10, desc:"Gain a slowly recharging shield equal to 25% of your max HP. The shield regenerates at a rate equal to 1% max HP per second. Regen is disabled for 3s on taking damage.", upgradeDesc: "+3.5% max HP shielding. +0.3% max HP shield regen rate."},
-        {id: 4, name: "Reactive Barrier", spr: ["item_gr", "reactivebarrier"], curLevel:0, maxLevel:10, desc:"Negates one hit every 60s, retaliating for 5x the damage negated in a moderate radius around you.", upgradeDesc: "+1x damage multiplier. -3s cd. "},
+        {id: 3, name: "Ultrasonic Shield", spr: ["item_gr", "ultrasonicbarrier"], curLevel:0, maxLevel:10, desc:"Gain a slowly recharging shield equal to 25% of your max HP. The shield regenerates at a rate equal to 1% max HP per second. Benefits from spell power boosts. Regen is disabled for 3s on taking damage.", upgradeDesc: "+3.5% max HP shielding. +0.3% max HP shield regen rate."},
+        {id: 4, name: "Reactive Barrier", spr: ["item_gr", "reactivebarrier"], curLevel:0, maxLevel:10, desc:"Negates one hit every 60s, retaliating for 5x the damage negated in a moderate radius around you.", upgradeDesc: "+1x damage multiplier. -5s cd. "},
         {id: 5, name: "Yin-Yang Orb", spr: ["item_gr", "yinyangorb"], curLevel:0, maxLevel:10, desc:"Shrink your hitbox against projectiles by 25%. Projectiles that hit you have a 10% chance to be negated.", upgradeDesc: "Shrink hitbox by an additional 5%. +1% negation chance."},
-        {id: 6, name: "Zoomies", spr: ["item_gr", "zoomies"], curLevel:0, maxLevel:10, desc:"Gain 20% movement speed.", upgradeDesc: "+5% additional movement speed."},
-        {id: 7, name: "Fortify", spr: ["item_gr", "fortify"], curLevel:0, maxLevel:10, desc:"Reduce incoming damage by 10%.", upgradeDesc: "+1.5% additional damage resistance."},
+        {id: 6, name: "Zoomies", spr: ["item_gr", "zoomies"], curLevel:0, maxLevel:10, desc:"Gain 30% movement speed and 15% reload haste.", upgradeDesc: "+9% additional movement speed and 4.5% reload haste."},
+        {id: 7, name: "Fortify", spr: ["item_gr", "fortify"], curLevel:0, maxLevel:10, desc:"Reduce incoming damage by 10%.", upgradeDesc: "+2% additional damage resistance."},
         {id: 8, name: "Phoenix's Tail", spr: ["item_gr", "phoenixtail"], curLevel:0, maxLevel:0, desc:"Grants 3 extra lives. The last life grants 1% regen per second if under 25% HP.", upgradeDesc: "+2.5% emergency regeneration HP threshold."},
         {id: 9, name: "Light Dragon's Blessing", spr: ["item_gr", "lightdragon"], curLevel:0, maxLevel:10, desc:"Take +100% extra damage, but damage can't exceed 25% of your hp per hit.", upgradeDesc: "Extra damage taken reduced by 7%. HP damage cap decreased by 1.25%."},
-        {id: 10, name: "Binding Shots", spr: ["item_gr", "bindingshots"], curLevel:0, maxLevel:10, desc:"Injured enemies deal 15% less damage.", upgradeDesc: "+1.5% additional damage reduction."},
-        {id: 11, name: "Gun-Fu", spr: ["item_gr", "gunfu"], curLevel:0, maxLevel:10, desc:"Gain a shield after reloading. The more ammo reloaded, the larger the shield, starting at 2 shield points per ammo. 30s cd.", upgradeDesc: "+0.2 shield per ammo. -1.5s cd."},
+        {id: 10, name: "Binding Shots", spr: ["item_gr", "bindingshots"], curLevel:0, maxLevel:10, desc:"Injured enemies deal 15% less damage.", upgradeDesc: "+2% additional damage reduction."},
+        {id: 11, name: "Gun-Fu", spr: ["item_gr", "gunfu"], curLevel:0, maxLevel:10, desc:"Gain a shield after reloading. The more ammo reloaded, the larger the shield, starting at 2 shield points per ammo. Benefits from spell power boosts. 30s cd.", upgradeDesc: "+0.2 shield per ammo. -1.75s cd."},
         {id: 12, name: "Focus Sash", spr: ["item_gr", "focussash"], curLevel:0, maxLevel:10, desc:"The next lethal hit is negated if you are above 25% hp. Heal for 25% max HP and gain 1s invulnerability on activation. 180s cd.", upgradeDesc: "-2.5% hp required to be active. -6s cd."},
-        {id: 13, name: "Eat Cement", spr: ["item_gr", "eatcement"], curLevel:0, maxLevel:10, desc:"Every 10 spell casts stores a stack, 15s cd. On hit, consume a stack to brace the attack and receive -50% damage.", upgradeDesc: "+3% damage mitigation. -0.75s cd."},
+        {id: 13, name: "Eat Cement", spr: ["item_gr", "eatcement"], curLevel:0, maxLevel:10, desc:"Every 10 spell casts stores a stack, 15s cd. On hit, consume a stack to brace the attack and receive -50% damage.", upgradeDesc: "+3% damage mitigation. -1s cd."},
         {id: 14, name: "Vaccine", spr: ["item_gr", "vaccine"], curLevel:0, maxLevel:10, desc:"Grants invulnerability frames upon taking a hit, 0.2s duration.", upgradeDesc: "+40 ms duration."},
         {id: 15, name: "Disproportionation", spr: ["item_gr", "disproportionation"], curLevel:0, maxLevel:10, desc:"20% of damage taken to HP is converted to red health. Red health regenerates at 2.5% max HP per second. If more damage is taken, an additional 25% is also dealt to remaining red health.", upgradeDesc: "+6% damage converted to red health."},
-
         
         {id: 16, name: "Explosive Magazine", spr: ["item_rd", "fireball"], curLevel:0, maxLevel:10, desc:"Release a random spread of 6 fireballs when reloading, dealing 750 damage each.", upgradeDesc: "+250 damage per fireball."},
         {id: 17, name: "Rune Circle", spr: ["item_rd", "runecircle"], curLevel:0, maxLevel:10, desc:"Deals damage equal to 200% of your current health every 5 seconds in a moderate radius around you.", upgradeDesc: "+80% current health as damage. -0.3s cd."},
-        {id: 18, name: "Ratflakker", spr: ["item_rd", "ratflakker"], curLevel:0, maxLevel:10, desc:"Detonates a shrapnel burst at the cursor, dealing 90 spell damage, and two follow-up bursts each dealing the same amount as gun damage. Double damage against UFOs. 1.25s cd.", upgradeDesc: "-0.1s cd. +4 damage per burst. +1 additional burst."},
+        {id: 18, name: "Ratflakker", spr: ["item_rd", "ratflakker"], curLevel:0, maxLevel:10, desc:"Detonates a shrapnel burst at the cursor, dealing 85 spell damage, and two follow-up bursts each dealing the same amount as gun damage. Triple damage against UFOs. 0.75s cd.", upgradeDesc: "-0.05s cd. +2 damage per burst. +1 additional burst."},
         {id: 19, name: "Fidget Spin", spr: ["item_rd", "fidgeter"], curLevel:0, maxLevel:10, desc:"Release two rotating shuriken dealing 150 damage and piercing up to 3 enemies. 4s cd. Release an additional shuriken whenever you take damage equal to 15% max HP. Enemies hit by shuriken are also stabbed by 3 kunai after a 0.5s delay, each doing the same damage.", upgradeDesc: "+30 damage. -0.3s cd."},
         {id: 20, name: "Void Dragon's Blessing", spr: ["item_rd", "voiddragon"], curLevel:0, maxLevel:10, desc:"The first instance of weapon damage on an enemy smites it for 15% of its max health, ignoring resistances. Deals 50% damage to bosses.", upgradeDesc: "+1% max HP damage."},
         {id: 21, name: "Prism of Stars", curLevel:0, spr: ["item_rd", "starprism"], maxLevel:10, desc:"Fire stars in cardinal, then intercardinal directions every 5 gun shots, up once every 0.5s. Each star does 350 damage and pierces through enemies.", upgradeDesc: "+80 damage per star. -0.015s cd."},
-        {id: 22, name: "Cast Gun", spr: ["item_rd", "castgun"], curLevel:0, maxLevel:10, desc:"Spell projectiles deal additional gun damage equivalent to 100 + 50% of your current weapon's damage (up to 500).", upgradeDesc: "+10 damage, +5% current weapon damage."},
+        {id: 22, name: "Cast Gun", spr: ["item_rd", "castgun"], curLevel:0, maxLevel:10, desc:"Spell projectiles deal additional gun damage equivalent to 100 + 50% of your current weapon's damage (up to 350).", upgradeDesc: "+10 damage, +5% current weapon damage."},
         {id: 23, name: "Kobold Mini-Nova", spr: ["item_rd", "koboldmininova"], curLevel:0, maxLevel:10, desc:"Deal 20 damage per second to all enemies on the field. Ignores resistances.", upgradeDesc: "+8 damage per second."},
-        {id: 24, name: "Sticky Bomb", spr: ["item_rd", "stickybomb"], curLevel:0, maxLevel:10, desc:"Enemies struck by your spell projectiles explode after 2s for 100 additional damage in a small area.", upgradeDesc: "+10 damage."},
+        {id: 24, name: "Sticky Bomb", spr: ["item_rd", "stickybomb"], curLevel:0, maxLevel:10, desc:"Enemies struck by your spell projectiles explode after 2s for 100 additional damage in a small area.", upgradeDesc: "+20 damage."},
         {id: 25, name: "Echolocator", spr: ["item_rd", "echolocator"], curLevel:0, maxLevel:10, desc:"Gun damage increases spell damage by 10%, stacking up to 10 times. Spell damage increases gun damage by 5%, stacking up to 10 times. 1s cd per stack. Stacks last 10s.", upgradeDesc: "+1% spell damage and +0.5% gun damage per stack. +1s duration of stacks."},
-        {id: 26, name: "Arrow Raid", spr: ["item_rd", "arrowraid"], curLevel:0, maxLevel:10, desc:"Fires a spread of 3 arrows from your gun every 600 pixels moved, up to twice per second. Each arrow deals 395 damage and penetrates up to 3 enemies.", upgradeDesc: "+1 arrows per cast."},
+        {id: 26, name: "Arrow Raid", spr: ["item_rd", "arrowraid"], curLevel:0, maxLevel:10, desc:"Fires a spread of 3 arrows from your gun every 1200 pixels moved, up to once per second. Each arrow deals 495 damage and penetrates up to 3 enemies. Every other arrow deals gun damage.", upgradeDesc: "+50% chance for an additional arrow."},
         {id: 27, name: "Basic Attack Magic", spr: ["item_rd", "basicmagic"], curLevel:0, maxLevel:10, desc:"Fires a vertical or horizontal magic blast through cursor every 5s, dealing 550 damage and piercing enemies. 20% chance to critically strike for double damage.", upgradeDesc: "+100 dmg per blast. -0.46s cd. +3% crit chance."},
-        {id: 28, name: "Lava Bucket", spr: ["item_rd", "lavabucket"], curLevel:0, maxLevel:10, desc:"Randomly spawns a lava puddle within a moderate radius every 15 seconds. The puddle deals 2000 damage per second to enemies touching it.", upgradeDesc: "+450 damage per second. -1s cd."},
+        {id: 28, name: "Lava Bucket", spr: ["item_rd", "lavabucket"], curLevel:0, maxLevel:10, desc:"Randomly spawns a lava puddle within a moderate radius every 15 seconds. The puddle deals 1000 damage per second to enemies touching it.", upgradeDesc: "+475 damage per second. -1s cd."},
         {id: 29, name: "Ultravibration", spr: ["item_rd", "ultravibration"], curLevel:0, maxLevel:10, desc:"Enemies under 10% hp are executed upon taking damage and grant extra gold. Bosses have half the execute threshold.", upgradeDesc: "+1% execute threshold."},
         {id: 30, name: "Arcane Missile", spr: ["item_rd", "arcanemissile"], curLevel:0, maxLevel:10, desc:"Automatically attack the closest enemy in range with magic missiles. Each missile deals 750 damage. 3s cd.", upgradeDesc: "+60 damage. -0.25s cd."},
         {id: 31, name: "Danmaku Charm", curLevel:0, spr: ["item_rd", "danmakucharm"], maxLevel:10, desc:"Empowers your next gunshot to explode in a ring of 16 random bullets. The enemy directly struck can only be hit by 50% of the bullets. Each bullet does 280 damage. 8s cd.", upgradeDesc: "+1 bullets fired. -0.675s cd."},
@@ -74,7 +123,26 @@ export class GlobalVariables {
     ];
 
     public achievements: [string,string,boolean][] = [
-        ["Challenger Deep", "a1_panel", false],
+        ["Challenger Deep", "a1_panel", false], // get to wave 10
+        ["Suzaku", "a2_panel", false], // revive with phoenix's tail 13 times
+        ["Atlas of Catalan", "a3_panel", false], // carry over 999 widgets
+        ["Beehive Barrier", "a4_panel", false], // shield over 100% max HP
+        ["Otterly Cursed", "a5_panel", false], // explode more than 100 widgets in one attempt
+        ["Just a Flesh Wound", "a6_panel", false], // buy 10 or more medkits in a single run
+        ["% HP Damage is OP", "a7_panel", false], // max level void dragon's blessing and ultravibrator
+        ["Touhou Reflexes", "a8_panel", false], // cancel death 3 times in a row
+        ["Having a Bad Time", "a9_panel", false], // die on the first wave
+        ["Questionable Choice", "a10_panel", false], // buy echolocator without any damage spells
+        ["Baby Steps", "a11_panel", false], // see a new wave for the first time
+        ["Unionized", "a12_panel", false], // defeat a boss for the first time
+        ["Zoltraak", "a13_panel", false], // crit 1000 times with Basic Attack Magic
+        ["Skeptic", "a14_panel", false], // kill 100 UFOs in a single run
+        ["Power Creep", "a15_panel", false], // unlock all of a gun's passive and augment slots
+        ["Skinner Box", "a16_panel", false], // open a super mega loot box
+        ["Punish Me", "a17_panel", false], // take 20000 damage in a single run
+        ["Minimalist", "a18_panel", false], // defeat a boss without carrying any items
+        ["Broken Keyboard", "a19_panel", false], // defeat a boss without switching guns
+        ["Biblical Greed", "a20_panel", false], // exit a run with over 20 lootboxes
     ]
 
     public augmentWeights: number[][] = [
@@ -176,7 +244,7 @@ export class GlobalVariables {
          acc: 6.5, arpen: [0,0], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.025, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Full Tilt", desc: "Magazine size increased by 25% and rate-of-fire increased by 10%. Hits further increase the rate-of-fire by 4% each, up to 40%. Bonus resets on switch or reload.", activated: false}]}],
         [2, {type:2,name:"ANTIK",class:"shotgun", dmg: 115, spd: 20000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 6, pen: 1.5, pcd: -999, clip: 8, load: 2.5, width: 1, rad: 1,
-         acc: 15, arpen: [0,0], crit: [0.001,1.5], ele: 1, onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: 1, onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Timeless", desc: "+3 pellets and +1 flat rate of fire",activated:false}]}],
         [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 785, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2, width: 1, rad: 1,
          acc: 0, arpen: [0,0], crit: [0.001,3], ele: 1, onhit: 0, weight: 0.35, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
@@ -184,14 +252,14 @@ export class GlobalVariables {
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
          acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: 1, onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Clearance", desc: "Hits from this weapon have a 40% chance to deal damage twice.", activated: false}]}],
-        [5, {type:5,name:"WS-Cropper",class:"lmg", dmg: 215, spd: 28000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 75, load: 3, rad: 1,
+        [5, {type:5,name:"WS-Cropper",class:"lmg", dmg: 215, spd: 28000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 75, load: 2.75, rad: 1,
          width: 1, acc: 7, arpen: [3,0], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.25, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Shear", desc: "+2 flat rate of fire, +1 flat pierce.",activated:false}]}],
         [6, {type:6,name:"LOSSNEN",class:"rocket", dmg: 1655, spd: 4500, rof: 1, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 2, load: 2.5, width: 1, rad: 320,
          acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: 1, onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Wholesale", desc: "+60% total damage",activated:false}]}],
         [7, {type:7,name:"Ottertail",class:"smg", dmg: 235, spd: 22000, rof: 11, spcd: [500, 1000, 25, 10000], shots: 1, pen: 1, pcd: -999, clip: 42, load: 1.75, width: 1, rad: 1,
-         acc: 9, arpen: [5,0.20], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.15, rarity: 4, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
+         acc: 7.5, arpen: [5,0.20], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.15, rarity: 4, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
         passives: [{name: "Romp", desc: "Hits from this weapon apply a stack of Romp. At 7 stacks, trigger to deal ", activated: true},
             {name: "Screwdriver", desc: "Alt-fire to shoot a rapid burst of 7 accurate shots.", activated: true},
             {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp.", activated: false}
@@ -215,7 +283,7 @@ export class GlobalVariables {
          acc: 5.5, arpen: [0,0], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.025, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Beyond Tilt", desc: "Alt-fire to gain 40% fire rate for 6s.", activated: true}, {name: "Nimble", desc: "Base reload time decreased by 40%.", activated: false}]}
         ],
-        [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.25, width: 1, rad: 1,
+        [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.05, width: 1, rad: 1,
         acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: 1, onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
         passives: [{name: "Penetrating Blast", desc: "Alt-fire to consume all current ammo and fire a slug shot that explodes into an equivalent amount of shrapnel. Shrapnel has 1 bonus pierce and instantly refills the magazine after 5 kills.", activated: true}, 
             {name: "Hibachi", desc: "+4 flat clip size.", activated: false}]}
@@ -225,7 +293,7 @@ export class GlobalVariables {
         passives: [{name: "Teamchat", desc: "On-hit damage also benefits from base damage upgrades.", activated: true}, 
             {name: "Against the Flow", desc: "Hitting an enemy restores 25% of the magazine ammo (rounded down) per second for 2 seconds.", activated: false}]}
         ],
-        [14, {type:14,name:"Azuraeus", class:"assault", dmg: 345, spd: 10000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 70, load: 2.25, width: 1, rad: 220,
+        [14, {type:14,name:"Azuraeus", class:"assault", dmg: 345, spd: 10000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 70, load: 2.35, width: 1, rad: 220,
         acc: 2.25, arpen: [10,0.15], crit: [0.001,2], ele: 1, onhit: 0, weight: 0.35, rarity: 12, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Draconic Force", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Bullets create cluster explosions dealing 40% of the original damage. +10% additional damage per upgrade."}, 
         passives: [{name: "Blastblight", desc: "Hits with this weapon explode to deal the same damage again.", activated: true},
             {name: "Radical no.212", desc: "Bullets have a 25% chance to split into 3 upon hit.", activated: false}, 
@@ -241,7 +309,12 @@ export class GlobalVariables {
             {name: "Force Multiplier", desc: "Direct hit upgrades are three times as effective.",activated:true},
             {name: "Bodega Blast", desc: "+150 flat blast radius. Gain +0.05% damage per 1 blast radius.",activated:false},
             {name: "Prepackaged", desc: "+10% damage resistance while deployed.",activated:false}]}],
-
+        [17, {type:17,name:"ELDIG",class:"assault", dmg: 315, spd: 15000, rof: 3.25, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 32, load: 1.8, width: 1, rad: 1,
+         acc: 3.25, arpen: [5,0], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.175, rarity: 1, burst:[1,1], dot: [{
+            key: "ELDIG", initTicks: 3*4, maxTicks: 6*4, initDamage: 150*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 150*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], 
+            augs: [0,1,1,0, 1,1,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         passives: [{name: "Slow Burn", desc: "Firerate upgrades are half as effective, but damage upgrades are 50% more effective. +200 flat damage.", activated: true},
+            {name: "Piercing Flame", desc: "Fires in a 2-round burst. Bullets completely pierce burning targets.", activated: false}]}],
         /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
         acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 41, weight: 0.15, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
@@ -258,25 +331,26 @@ export class GlobalVariables {
     ]);
 
     public passiveRollChance: Map<string, number> = new Map([
-        ["Hi-Point", 0.1],
-        ["Full Tilt", 0.1],
-        ["Timeless", 0.05],
-        ["Long Bolts", 0.1],
-        ["Clearance", 0.05],
-        ["Shear", 0.1],
-        ["Otter Space", 0.02],
-        ["Quality and Quantity", 0.1],
-        ["Domination", 0.025],
+        ["Hi-Point", 0.075],
+        ["Full Tilt", 0.075],
+        ["Timeless", 0.03],
+        ["Long Bolts", 0.075],
+        ["Clearance", 0.03],
+        ["Shear", 0.075],
+        ["Otter Space", 0.015],
+        ["Quality and Quantity", 0.075],
+        ["Domination", 0.02],
         ["Havoc", 0.03],
         ["Nimble", 0.05],
         ["Hibachi", 0.03],
-        ["Against the Flow", 0.03],
+        ["Against the Flow", 0.02],
         ["Radical no.212", 0.015],
         ["Blueshift", 0.0125],
-        ["NTR Dogma", 0.05],
-        ["Indecency", 0.03],
+        ["NTR Dogma", 0.03],
+        ["Indecency", 0.02],
         ["Bodega Blast", 0.03],
-        ["Prepackaged", 0.025],
+        ["Prepackaged", 0.02],
+        ["Piercing Flame", 0.02],
     ]);
 
     public side: WeaponEntry;
@@ -682,6 +756,11 @@ export class GlobalVariables {
         for(let n = 0; n < this.gunList.size; n++){
             this.generateSuperMaxGun(n);
         }
+        
+        this.achievements.forEach((ac) => {
+            ac[2] = true;
+            this.earnedAchievements.push(ac[1]);
+        })
         this.widgets = 9999999999;
         this.money = 9999999999;
         this.quickplay = true;
@@ -726,6 +805,35 @@ export class GlobalVariables {
             }
         }
         return ["default", "coin", true];
+    }
+
+    hasAchievement(key: string){
+        
+        if(this.quickplay){
+            return true;
+        }
+        if(this.earnedAchievements.includes(key)){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    achieve(key: string): string{
+        if(this.hasAchievement(key)){
+            return "default";
+        } else {
+            for(let n = 0; n < this.achievements.length; n++){
+                if(this.achievements[n][0] == key){
+                    if(this.achievements[n][2] != true){
+                        this.earnedAchievements.push(key);
+                        this.achievements[n][2] = true;
+                        return this.achievements[n][1];
+                    }
+                }
+            }
+            return "default";
+        }
     }
 
     setAchievementStatus(key: string, b: boolean){

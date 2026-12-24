@@ -156,6 +156,10 @@ export class DamageText extends Effect{
                 flash = true;
                 amplitude = 0.25;
                 break;
+            } case "fire": {
+                color1 = "orange";
+                color2 = "orange";
+                break;
             } default: {
                 break;
             }

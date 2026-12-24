@@ -5,6 +5,8 @@ import { DamageText } from "./Graphics/DamageText";
 import { ScalingEffect } from "./Graphics/ScalingEffect";
 import { DotTracker } from "./WeaponFunctions/DotTracker";
 import { randomSign, smartRound } from "./TurretMath";
+import { DotParams } from "./WeaponFunctions/WeaponOperator";
+import { DotInstance } from "./WeaponFunctions/DotHandler";
 
 export interface DamageBatch {
     key: string;
@@ -37,7 +39,7 @@ export class Target extends Phaser.GameObjects.Container{
     public weight: number = 1;
     protected seeking: boolean = false;
     protected tpr: number[] = [];
-    protected dots: DotTracker[];
+    protected dots: DotInstance[];
     protected unstackFactor: number = 500;
     public hp: number = 500;
     public maxHP: number = 500;
@@ -69,6 +71,7 @@ export class Target extends Phaser.GameObjects.Container{
         this.stackLog = new Map(); //logs of stacks for procs
         this.batchedDamage = [];
         this.totalBatchedDamage = 0;
+        this.dots = [];
     }
 
     setStackDisplay(){
@@ -101,6 +104,7 @@ export class Target extends Phaser.GameObjects.Container{
                 if(this.batchedDamage[h].interval[0] >= this.batchedDamage[h].interval[1]){
                     if(this.totalBatchedDamage > (this.hp-(((this.scene.player.execute*this.damageScale+this.appliedExecute)*this.maxHP)))){
                         this.forceBatchedDamage();
+                        return;
                     } else {
                         if(this.takeTypedDamage({amt: this.batchedDamage[h].amt, type: this.batchedDamage[h].type, tags: this.batchedDamage[h].tags}, [20,20], [0,0], 1)){
                             let sp = this.batchedDamage[h].sprite
@@ -130,13 +134,14 @@ export class Target extends Phaser.GameObjects.Container{
 
     forceBatchedDamage(){
         this.batchedDamage.forEach((b) => {
-            this.takeTypedDamage({amt: b.amt, type: b.type, tags: b.tags}, [20,20]);
-            let sp = b.sprite;
-            if(sp.spr != "default"){
-                this.scene.addHitEffect(new BasicEffect(this.scene,sp.spr,this.x,this.y,sp.maxFrames,sp.flen,false,0,Math.random()*360,[randomSign(),randomSign()]));
-            }
-            if(sp.sound != "default"){
-                this.scene.sound.play(sp.sound, {volume: 0.25});
+            if(this.takeTypedDamage({amt: b.amt, type: b.type, tags: b.tags}, [20,20])){
+                let sp = b.sprite;
+                if(sp.spr != "default"){
+                    this.scene.addHitEffect(new BasicEffect(this.scene,sp.spr,this.x,this.y,sp.maxFrames,sp.flen,false,0,Math.random()*360,[randomSign(),randomSign()]));
+                }
+                if(sp.sound != "default"){
+                    this.scene.sound.play(sp.sound, {volume: 0.25});
+                }
             }
         });
         this.batchedDamage = [];
@@ -145,6 +150,13 @@ export class Target extends Phaser.GameObjects.Container{
 
     updateLogs(t:number,d:number){
         this.processBatchedDamage(t,d);
+
+		for(let dt = (this.dots.length-1); dt >= 0; dt--){
+			this.dots[dt].update(t, d);
+			if(this.dots[dt].deleteFlag) {
+				this.dots.splice(dt,1);
+			}
+		}
 
         this.bLog.forEach((value: HitLog, key: number) => {
             if(value.cooldown > 0) {
@@ -296,7 +308,7 @@ export class Target extends Phaser.GameObjects.Container{
         }
         let fdmg = dmg.amt;
         if(this.myTags.includes("ufo") && dmg.tags.includes("flak")){
-            fdmg *= 2;
+            fdmg *= 3;
         }
         if((!dmg.tags.includes("truedamage")) && (!dmg.tags.includes("smite"))){
             fdmg = this.adjustDamageAmt(fdmg, penetration, slay);
@@ -344,6 +356,7 @@ export class Target extends Phaser.GameObjects.Container{
             if(dt.key == nkey){
                 dt.amt += this.adjustDamageAmt(namt,arpen,slay, false);
                 included = true;
+                console.log("found batch");
             }
         });
         if(!included){
@@ -459,6 +472,26 @@ export class Target extends Phaser.GameObjects.Container{
         this.stackLog.set(pd,ap);
     }
 
+    addDot(n: DotParams): boolean[]{
+        if(this.deleteFlag || this.invuln){
+            return [false, false];
+        }
+        let found = false;
+        this.dots.forEach((dt) => {
+            if(dt.key == n.key){
+                dt.increment(n);
+                found = true;
+            }
+        });
+        if(!found){
+            this.dots.push(new DotInstance(this, n));
+            return [true,false];
+        } else {
+            return [true, true];
+        }
+
+    }
+
     logBullet(bulletID: number, pcd: number, wid: number){
         this.bLog.set(bulletID,{cooldown: pcd, weaponID: wid});
     }
@@ -514,6 +547,11 @@ export class Target extends Phaser.GameObjects.Container{
             this.scene.sound.play("dead",{volume:0.25});
         }
         this.deleteFlag = true;
+        //this.processOnKill();
+    }
+
+    delete(){
+        this.deleteFlag = true;
     }
 
     processOnKill(){
@@ -524,6 +562,7 @@ export class Target extends Phaser.GameObjects.Container{
         }
         this.scene.score += this.value*this.scene.expScale;
         this.scene.player.addScore(this.value*this.scene.expScale);
+        this.scene.logKill(this.myTags);
     }
 
     unSeek(){

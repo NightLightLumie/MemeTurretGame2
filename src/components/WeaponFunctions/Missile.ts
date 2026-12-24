@@ -3,7 +3,7 @@ import { Target } from "../Target";
 import { PlayerObject } from "../PlayerObject";
 import { getDistance } from "../TurretMath";
 
-export class Missile extends PlayerObject{
+export class Missile extends PlayerObject {
     protected spr: Phaser.GameObjects.Sprite;
     public scene: GameScene;
     protected key: string = "";

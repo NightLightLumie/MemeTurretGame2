@@ -112,12 +112,30 @@ export class GameScene extends BaseScene {
 	private musicList: Phaser.Sound.WebAudioSound[];
 	private queuedMusic: MusicKey;
 	private musicVolume: number = 0.6;
-	public curWave: number = 1;
+	public curWave: number = 0;
 	public tempBoxes: number[] = [];;
 	private superPause: boolean = false;
 	private pScreen: Phaser.GameObjects.Image;
 	private storedVolume: number;
-	private achScreen: AnnouncePanel;
+	public runStats: {
+		score: number,
+		widgets: number,
+		money: number,
+		lootboxes: number,
+
+		damageTaken: number,
+		gunSwaps: number,
+
+		enemiesKilled: number,
+		UFOKills: number,
+		planeKills: number,
+		bossKills: number,
+
+		cancelDeathChain: number,
+		medkits: number,
+		maxWave: number,
+	}
+	public achScreen: AnnouncePanel;
 
 	private nextButton: NextSceneButton;
 
@@ -152,9 +170,9 @@ export class GameScene extends BaseScene {
 		this.background.setScale(4);
 		this.background.setDepth(-100);
 
-		this.achScreen = new AnnouncePanel(this,0,0);
+		this.achScreen = new AnnouncePanel(this,0,0,1/this.zoom[0]);
 		this.add.existing(this.achScreen);
-		this.achScreen.setDepth(125);
+		this.achScreen.setDepth(998);
 
 		this.endScreen = this.add.image(0, 0, "rip");
 		this.endScreen.setOrigin(0.5,0.5);
@@ -324,10 +342,29 @@ export class GameScene extends BaseScene {
 		this.dbTimer = [250,250];
 		this.queuedMusic = "m_lv1";
 		this.musicVolume = 0.8;
-		this.curWave = 1;
+		this.curWave = 0;
 		this.tempBoxes = [];
 		this.superPause = false;
 		this.storedVolume = 0;
+
+		this.runStats = {
+			score: 0,
+			widgets: 0,
+			money: 0,
+			lootboxes: 0,
+
+			damageTaken: 0,
+			gunSwaps: 0,
+
+			enemiesKilled: 0,
+			UFOKills: 0,
+			planeKills: 0,
+			bossKills: 0,
+	
+			cancelDeathChain: 0,
+			medkits: 0,
+			maxWave: 0,
+		}
 	}
 
 	initiateTestObjects(){
@@ -373,6 +410,14 @@ export class GameScene extends BaseScene {
 		this.player.health = this.player.maxHP;
 		this.player.lives--;
 		this.sound.play("revive", {volume: 0.5});
+		if(this.player.lives >= this.player.baseLives){
+			this.masterData.globalTotals.revives += 1;
+			if(this.masterData.globalTotals.revives >= 13){
+				if(!this.masterData.hasAchievement("Suzaku")){
+					this.achScreen.queueAchievement(this.masterData.achieve("Suzaku"));
+				}
+			}
+		}
 	}
 	
 	cancelDie(): boolean {
@@ -387,11 +432,18 @@ export class GameScene extends BaseScene {
 			this.addHitEffect(new ScalingEffect(this,this.player.x,this.player.y,"superforce",500,0,0,[0,6],[1,0], "follow"));
 			this.player.health = 1;
 			this.sound.play("megacancel", {volume:0.5});
+			this.runStats.cancelDeathChain += 1;
+			if(this.runStats.cancelDeathChain >= 3){
+				if(!this.masterData.hasAchievement("Touhou Reflexes")){
+					this.achScreen.queueAchievement(this.masterData.achieve("Touhou Reflexes"));
+				}
+			}
 			return true;
 		} else {
 			this.player.curIFrames += 250;
 			this.sound.play("cancelfail", {volume:0.25});
 			this.addHitEffect(new ScalingEffect(this,this.player.x,this.player.y,"superforce",250,0,0,[3,1],[0.5,0], "follow"));
+			this.runStats.cancelDeathChain = 0;
 			return false;
 		}
 
@@ -411,11 +463,13 @@ export class GameScene extends BaseScene {
 
 		const worldX = this.cameras.main.getWorldPoint(pointer.x, pointer.y).x;
  		const worldY = this.cameras.main.getWorldPoint(pointer.x, pointer.y).y;
+		
 		if(this.superPause){
 			return;
 		}
-		this.fScreen.update(time, delta);
 		this.achScreen.update(time, delta);
+		this.achScreen.setPosition(this.player.x, this.player.y);
+		this.fScreen.update(time, delta);
 		if(this.musicList[0] != null){
 			if(this.musicList[0] instanceof Music){
 				this.musicList[0].updateFades(delta);
@@ -438,6 +492,16 @@ export class GameScene extends BaseScene {
 					if(this.player.lives > 1){
 						this.revive();
 					} else {
+						if(this.curWave <= 0){
+							if(!this.masterData.hasAchievement("Having a Bad Time")){
+								this.achScreen.queueAchievement(this.masterData.achieve("Having a Bad Time"));
+							}
+						}
+						if(this.tempBoxes.length >= 20){
+							if(!this.masterData.hasAchievement("Biblical Greed")){
+								this.achScreen.queueAchievement(this.masterData.achieve("Biblical Greed"));
+							}
+						}
 						this.dbTimer[0] = 0;
 						this.swapToDeathScreen();
 						this.input.setDefaultCursor('default');
@@ -489,6 +553,7 @@ export class GameScene extends BaseScene {
 			this.ui.update(time,delta);
 			this.sounds = [];
 		}
+		this.achScreen.setPosition(this.player.x, this.player.y);
 	}
 
 	openItemShop(){
@@ -562,14 +627,42 @@ export class GameScene extends BaseScene {
 	announceWave(){
 		this.sound.play("vineboom", { volume: 0.4 });
 		this.curWave++;
-		if(this.difficulty >= 50){
-			let check = this.masterData.getAchievementStatus("Challenger Deep");
-			if((check[0] != "default") && (check[2] != true)){
-				this.achScreen.queueAchievement(check[1]);
-				this.masterData.setAchievementStatus("Challenger Deep", true);
+		this.addPlayerEffect(new TextEffect(this,this.player.x,this.player.y,"Next Wave! Enemies become stronger!", "red", 140, true, "white", 1800, 50, 4, 0));
+	}
+
+	logKill(tags: string[]){
+		this.runStats.enemiesKilled += 1;
+		if(tags.includes("boss")){
+			this.runStats.bossKills += 1;
+			if(this.runStats.bossKills <= 1){
+				if(!this.masterData.hasAchievement("Unionized")){
+					console.log("Adding achievement: Unionized");
+					this.achScreen.queueAchievement(this.masterData.achieve("Unionized"));
+				}
+				if(this.player.items.length <= 0){
+					if(!this.masterData.hasAchievement("Minimalist")){
+						console.log("Adding achievement: Minimalist");
+						this.achScreen.queueAchievement(this.masterData.achieve("Minimalist"));
+					}
+				}
+				if(this.runStats.gunSwaps <= 0){
+					if(!this.masterData.hasAchievement("Broken Keyboard")){
+						console.log("Adding achievement: Broken Keyboard");
+						this.achScreen.queueAchievement(this.masterData.achieve("Broken Keyboard"));
+					}
+				}
+
 			}
 		}
-		this.addPlayerEffect(new TextEffect(this,this.player.x,this.player.y,"Next Wave! Enemies become stronger!", "red", 140, true, "white", 1800, 50, 4, 0));
+		if(tags.includes("ufo")){
+			this.runStats.UFOKills += 1;
+			if(this.runStats.UFOKills > 1000){
+				if(!this.masterData.hasAchievement("Skeptic")){
+					console.log("Adding achievement: Skeptic");
+					this.achScreen.queueAchievement(this.masterData.achieve("Skeptic"));
+				}
+			}
+		}
 	}
 
 	addGroundEnemy(t: Target){
@@ -965,6 +1058,13 @@ export class GameScene extends BaseScene {
 		})
 		if(dmged && crt){
 			this.sound.play("crit",{volume: 0.75});
+			this.masterData.globalTotals.magicCrits += 1;
+
+			if(this.masterData.globalTotals.magicCrits >= 1000){
+				if(!this.masterData.hasAchievement("Zoltraak")){
+					this.achScreen.queueAchievement(this.masterData.achieve("Zoltraak"));
+				}
+			}
 		}
 	}
 
@@ -986,6 +1086,13 @@ export class GameScene extends BaseScene {
 		})
 		if(dmged && crt){
 			this.sound.play("crit",{volume: 0.75});
+			this.masterData.globalTotals.magicCrits += 1;
+
+			if(this.masterData.globalTotals.magicCrits >= 1000){
+				if(!this.masterData.hasAchievement("Zoltraak")){
+					this.achScreen.queueAchievement(this.masterData.achieve("Zoltraak"));
+				}
+			}
 		}
 	}
 
@@ -1195,6 +1302,26 @@ export class GameScene extends BaseScene {
 		this.queuedMusic = this.getNextMusic();
 		console.log("next music" + this.queuedMusic);
 
+	}
+
+	incDifficulty(n: number, announce: boolean = false){
+		this.difficulty += n;
+		if(announce){
+			this.announceWave();
+			this.advanceMusic();
+			if(this.difficulty >= 50){
+				if(!this.masterData.hasAchievement("Challenger Deep")){
+					console.log("Adding achievement: Challenger Deep");
+					this.achScreen.queueAchievement(this.masterData.achieve("Challenger Deep"));
+				}
+			}
+			if(this.difficulty > 0){
+				if(!this.masterData.hasAchievement("Baby Steps")){
+					console.log("Adding achievement: Baby Steps");
+					this.achScreen.queueAchievement(this.masterData.achieve("Baby Steps"));
+				}
+			}
+		}
 	}
 
 	forcePause(){

@@ -106,11 +106,11 @@ export class LevelParser {
                 break;
             } case "incDifficulty": {
                 if(args.length > 0){
-                    this.scene.difficulty += args[0];
+                    let aa = false;
                     if(cond[0] == true){
-                        this.scene.announceWave();
-                        this.scene.advanceMusic();
+                        aa = true;
                     }
+                    this.scene.incDifficulty(args[0], aa);
                 }
                 this.index++;
                 break;

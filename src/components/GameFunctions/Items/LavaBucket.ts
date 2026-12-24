@@ -7,7 +7,7 @@ import { LavaPool } from "@/components/WeaponFunctions/LavaPool";
 
 
 export class LavaBucket extends Item{
-    public damage: number = 2000;
+    public damage: number = 1000;
     protected spawnRadius: number = 600;
     constructor(scene: GameScene, p: Player, name: string, slot: number){
         super(scene, p, name, slot);
@@ -20,12 +20,12 @@ export class LavaBucket extends Item{
         if(this.level < this.maxLevel){
             this.level++;
             this.maxCD -= 1000;
-            this.damage += 450;
+            this.damage += 475;
         }
     }
 
     fetchItemData(): number[] {
-        return[this.damage*(1+this.owner.bonusSpellDamage), 0];
+        return[this.damage*(1+this.owner.bonusSpellDamage), this.scene.player.getConversionDamage()];
     }
 
     findSpawn(): number[] {

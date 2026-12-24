@@ -35,7 +35,7 @@ export class GunFu extends Item{
             this.level++;
             this.rate += 0.2;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 1500;
+            this.maxCD -= 1750;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");

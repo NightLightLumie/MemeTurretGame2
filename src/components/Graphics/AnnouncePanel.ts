@@ -1,15 +1,19 @@
-import { GameScene } from "@/scenes/GameScene";
+import { BaseScene } from "@/scenes/BaseScene";
 
 export class AnnouncePanel extends Phaser.GameObjects.Container{
-    public scene: GameScene;
     private queue: string[];
     private ready: boolean = true;
-    private wTimer: number[] = [0,3000];
+    private wTimer: number[] = [0,2500];
     private fTimer: number[] = [0,1000];
     private vTimer: number[] = [0,200];
     private achImage: Phaser.GameObjects.Image;
+    private orient: Phaser.GameObjects.Image;
     private dAlpha: number = 0.75;
-    constructor(scene: GameScene, x: number, y: number){
+    private baseScale: number = 2;
+    private curScale: number = 1;
+    private mode: string;
+    private followTarget: string;
+    constructor(scene: BaseScene, x: number, y: number, sceneScale: number = 1){
         super(scene,x,y);
         this.scene = scene;
         this.queue = [];
@@ -17,15 +21,23 @@ export class AnnouncePanel extends Phaser.GameObjects.Container{
         this.achImage.setScale(1.5,1.5);
         this.achImage.setAlpha(0.75);
         this.add(this.achImage);
+        
+        this.curScale = sceneScale/this.baseScale;
+        this.setScale(this.curScale);
+        
+        this.orient = this.scene.add.image(0,0,"coin");
+        this.add(this.orient);
+        this.orient.setVisible(false);
     }
 
     queueAchievement(name: string){
+        if(name == "default"){
+            return;
+        }
         this.queue.push(name);
     }
 
     update(t: number, d: number){
-        this.x = this.scene.player.x;
-        this.y = this.scene.player.y;
         if(this.queue.length > 0){
             if(this.ready){
                 this.announce();
@@ -56,7 +68,11 @@ export class AnnouncePanel extends Phaser.GameObjects.Container{
     }
 
     announce(){
-        this.scene.playSound("achieve", 0.5);
+        if(this.queue[0] == "a1_panel"){
+            this.scene.sound.play("bigachieve", {volume: 0.4});
+        } else {
+            this.scene.sound.play("achieve", {volume: 0.4}); 
+        }
         this.achImage.setTexture(this.queue[0]);
         this.achImage.setVisible(true);
         this.achImage.setAlpha(1);

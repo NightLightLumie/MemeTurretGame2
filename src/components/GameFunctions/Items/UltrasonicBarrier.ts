@@ -52,7 +52,7 @@ export class UltrasonicBarrier extends Item {
             return;
         }
         if(this.owner.pShield[0] < this.owner.pShield[1]){
-            this.owner.pShield[0] += (this.regenRate*this.owner.pShield[1])*(d/1000);
+            this.owner.pShield[0] += (this.regenRate*this.owner.pShield[1])*(1+this.owner.bonusSpellDamage)*(d/1000);
             if(this.owner.pShield[0] > this.owner.pShield[1]){
                 this.owner.pShield[0] = this.owner.pShield[1];
             }

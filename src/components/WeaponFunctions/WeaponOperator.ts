@@ -16,7 +16,22 @@ export interface HitInfo {
 }
 
 export interface DotParams{
+    key: string;
+    initTicks: number;
+    maxTicks: number;
+    
+    initDamage: number;
+    maxDamage: number;
 
+    tickTime: number;
+
+    tickInc: number;
+    damageInc: number;
+
+    tags: string[];
+    sound: string;
+    pen: number[];
+    slay: number;
 }
 
 //element: 0 = phys, 1 = fire, 2 = thunder, 3 = poison/acid, 4 = ice, 5 = plasma
@@ -257,6 +272,8 @@ export class WeaponOperator{
            } case 6: { //LOSSNEN
            } case 10: { //WS-Crossfade SE
            } case 13: {  //NTR-67 PS
+           } case 14: {  //Azuraeus
+           } case 16: {  //Lawson 108
            } case 4: { //bjuron
             console.log("Error firing special on gun with no special shot");
             break;
@@ -429,6 +446,13 @@ export class WeaponOperator{
                }
                this.p.scene.sound.play("gun_10",{volume: 0.7});
                break;
+           } case 17: {
+               let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
+               this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
+               let pb = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w);
+               pb.setSprite("pbullet_r_med", [64,52]);
+               this.p.scene.addBullet(pb);
+               break;
            } default: {
                break;
            }
@@ -519,6 +543,24 @@ export class WeaponOperator{
                         }
                         let x2 = new DelayedBlast(this.p.scene,[structuredClone(dmg3)],w,w.blast,"miniblast",250+(Math.random()*150),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
                         this.p.scene.addHitEffect(x2);
+                    }
+                }
+                break;
+           } case 17: {
+                this.p.scene.addHitEffect(new BasicEffect(this.p.scene,"spellhitorange",bLoc[0],
+                bLoc[1],3,100,false,0,Math.random()*360,[0.75,0.75]));
+                if(t.deleteFlag == true){
+                    return;
+                }
+                if(w.dotStats.key != "default"){
+                    let dst = structuredClone(w.dotStats);
+                    dst.maxDamage *= b.globalDamageScale;
+                    dst.damageInc *= b.globalDamageScale;
+                    dst.initDamage *= b.globalDamageScale;
+                    if(t.addDot(dst)[1]){
+                        if(w.hasPassive("Piercing Flame", true)){
+                            b.pierce += 1;
+                        }
                     }
                 }
                 break;

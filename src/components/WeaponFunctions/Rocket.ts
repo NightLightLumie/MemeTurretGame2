@@ -16,11 +16,13 @@ export class Rocket extends Missile {
     private cluster: boolean = false;
     private tdist: number = 140;
     private offset: Phaser.Math.Vector2;
+    private onhit: number = 0;
     constructor(scene: GameScene, x: number, y: number, name: string, angle: number, owner: Weapon, vscale: number = 1){
         super(scene,x,y,name,angle, vscale);
         this.scene = scene;
         this.owner = owner;
         this.damage = this.owner.damage;
+        this.onhit = this.owner.onHit;
         this.offset = new Phaser.Math.Vector2(this.tdist*Math.cos(this.vangle+Math.PI),this.tdist*Math.sin(this.vangle+Math.PI));
         console.log("offset: " + this.offset.x + " " + this.offset.y);
         this.initiateParams();
@@ -106,7 +108,11 @@ export class Rocket extends Missile {
                 this.trail.stop();
             }
             this.scene.playSound("meme_explosion",0.5);
-            this.scene.gunExplosion([{amt: this.damage, type: "gun", tags: ["gun", "rocket", "projectile", "aoe"]}],this.x,this.y,this.blast,this.owner.arpen,this.owner.slay);
+            let dmgs = [{amt: this.damage, type: "gun", tags: ["gun", "rocket", "projectile", "aoe"]}];
+            if(this.onhit > 0){
+                dmgs.push({amt: this.damage, type: "gun", tags: ["gun", "rocket", "projectile", "aoe", "onhit"]})
+            }
+            this.scene.gunExplosion(dmgs,this.x,this.y,this.blast,this.owner.arpen,this.owner.slay);
             this.scene.addHitEffect(new BasicEffect(this.scene,"exp",this.x,this.y,24,25,false,2,Math.random()*360,[flipx*this.eScale,flipy*this.eScale]));
         }
     }

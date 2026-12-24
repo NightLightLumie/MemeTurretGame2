@@ -166,6 +166,14 @@ export class Bullet extends Phaser.GameObjects.Container{
         this.linkedBullets.push(b);
     }
 
+    addTags(tg: string[]){
+        this.tags.concat(tg);
+    }
+
+    setTags(tg: string[]){
+        this.tags = tg;
+    }
+
     forceCrit(){
         if(this.crit <= 1){
             this.crit = this.owner.crit[1];

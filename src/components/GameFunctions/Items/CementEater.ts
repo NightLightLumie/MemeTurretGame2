@@ -6,6 +6,7 @@ import { SpellProjectile } from "@/components/WeaponFunctions/SpellProjectile";
 
 export class CementEater extends Item{
     public cement: number = 3;
+    public maxCement: number = 3;
     public mitigation: number = 0.5;
 
     constructor(scene: GameScene, p: Player, name: string, slot: number){
@@ -25,7 +26,7 @@ export class CementEater extends Item{
             this.level++;
             this.mitigation += 0.03;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 750;
+            this.maxCD -= 1000;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");

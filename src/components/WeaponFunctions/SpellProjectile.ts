@@ -21,6 +21,7 @@ export class SpellProjectile extends Missile{
     protected hitScale: number[] = [1,1];
     protected gunBonus: number = 0;
     protected damageType: string = "spell";
+    protected duration: number = -1;
     protected tags: string[] = ["spell", "projectile"];
 
 
@@ -33,8 +34,9 @@ export class SpellProjectile extends Missile{
         this.stored = [];
         this.effectName = "spellhitpink";
         this.boom = false;
-        this.initiateParams();
         this.gunBonus = (this.scene.player.getConversionDamage());
+        this.initiateParams();
+
     }
 
     initiateParams(){
@@ -82,12 +84,23 @@ export class SpellProjectile extends Missile{
                 this.boom = false; 
                 break;
             } case "arrow": {
-                let k = (Math.random()*800);
-                this.v[0] *= 2800+k;
-                this.v[1] *= 2800+k;
+                let k = (Math.random()*600);
+                this.v[0] *= 3200+k;
+                this.v[1] *= 3200+k;
                 this.damage = this.ref.fetchItemData()[0];
                 this.radius = 20;
                 this.pierce = 2;
+                this.effectName = "spellhitshadow";
+                this.boom = false; 
+                break;
+            } case "oddarrow": {
+                let k = (Math.random()*600);
+                this.v[0] *= 2600+k;
+                this.v[1] *= 2600+k;
+                this.damage = this.ref.fetchItemData()[0];
+                this.radius = 20;
+                this.pierce = 2;
+                this.tags = ["gun", "projectile"];
                 this.effectName = "spellhitshadow";
                 this.boom = false; 
                 break;
@@ -152,6 +165,20 @@ export class SpellProjectile extends Missile{
                 break;
             } default: {
                 break;
+            }
+        }
+    }
+
+    setRadius(n: number){
+        this.radius = n;
+    }
+
+    update(t: number, d: number){
+        super.update(t,d);
+        if(this.duration > 0){
+            this.duration -= d;
+            if(this.duration <= 0){
+                this.deleteFlag = true;
             }
         }
     }

@@ -102,6 +102,19 @@ export class ItemButton extends Button {
             let cx = this.scene.player.findItem(this.key);
             if(!(cx.key == "default")){
                 cx.levelUp();
+
+                if((cx.key == "Void Dragon's Blessing") || (cx.key == "Ultravibration")){
+                    if(!this.scene.masterData.hasAchievement("% HP Damage is OP")){
+                        let v1 = this.scene.player.findItem("Void Dragon's Blessing");
+                        let u1 = this.scene.player.findItem("Ultravibration");
+                        if((v1.key != "default") && (u1.key != "default")){
+                            if((v1.level >= v1.maxLevel) && (u1.level >= u1.maxLevel)){
+                                this.scene.masterData.achieve("% HP Damage is OP");
+                            }
+                        }
+                    }
+                }
+
             } else {
                 console.log("Tried to upgrade item not present in inventory.");
             }
@@ -130,6 +143,13 @@ export class ItemButton extends Button {
                         this.scene.player.health += (0.5*this.scene.player.maxHP);
                         if(this.scene.player.health > this.scene.player.maxHP){
                             this.scene.player.health = this.scene.player.maxHP;
+                        }
+
+                        this.scene.runStats.medkits += 1;
+                        if(this.scene.runStats.medkits >= 10){
+                            if(!this.scene.masterData.hasAchievement("Just a Flesh Wound")){
+                                this.scene.achScreen.queueAchievement(this.scene.masterData.achieve("Just a Flesh Wound"));
+                            }
                         }
                         break;
                     } default: {
@@ -205,6 +225,20 @@ export class ItemButton extends Button {
                     } default: {
                         console.log("Tried to add item which does not exist: " + this.key);
                         break;
+                    }
+                }
+
+                if(this.scene.player.items.length >= 8){
+                    if(!this.scene.masterData.hasAchievement("Questionable Choice")){
+                        let val = true;
+                        this.scene.player.items.forEach((ii) => {
+                            if(this.scene.masterData.spellItems.includes(ii.key)){
+                                val = false;
+                            }
+                        })
+                        if(val){
+                            this.scene.achScreen.queueAchievement(this.scene.masterData.achieve("Questionable Choice"));
+                        }
                     }
                 }
                 return;

@@ -13,6 +13,7 @@ export class Fireball extends Item {
         this.fired = [];
         this.owner.on("startReload", this.logReloadData, this);
         this.owner.on("finishReload", this.clearReloadData, this);
+        this.owner.on("fastLoad", this.shootFireballs, this);
         this.tileType = "item_rd";
     }
 

@@ -1,5 +1,5 @@
 import { GameScene } from "@/scenes/GameScene";
-import { WeaponParams } from "./WeaponOperator";
+import { DotParams, WeaponParams } from "./WeaponOperator";
 import { Augment } from "../DataTypes";
 import { Notifiable } from "./Receiver";
 import { BaseScene } from "@/scenes/BaseScene";
@@ -104,6 +104,25 @@ implements Notifiable {
     private buffResetConditions: string[] = [];
     private myOwner: Notifiable | null;
 
+    public dotStats: DotParams = {
+        key: "default",
+        initTicks: 1,
+        maxTicks: 1,
+        
+        initDamage: 1,
+        maxDamage: 1,
+    
+        tickTime: 1,
+    
+        tickInc: 1,
+        damageInc: 1,
+        
+        tags: ["gun", "dot"],
+        sound: "oof",
+        pen: [0,0],
+        slay: 1,
+    };
+
     constructor(scene: BaseScene, wp: WeaponParams, augments: Augment[] = []){
         super();
         this.scene = scene;
@@ -127,13 +146,13 @@ implements Notifiable {
         this.buffList = [];
         this.augVars = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
         this.augModifier = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-        this.loadAugment();
-        //console.log("augments: " + this.augVars);
-
-        this.loadGunValues();
-        this.loadPassives();
         this.bursts = [];
         this.burstData = wp.burst;
+        this.loadAugment();
+        //console.log("augments: " + this.augVars);
+        this.loadGunValues();
+        this.loadPassives();
+
 
     }
 
@@ -179,6 +198,9 @@ implements Notifiable {
         this.type = this.wp.type;
         this.damage = this.wp.dmg*(1+(0.1*this.augVars[1]));
         this.rof = (this.wp.rof*(1+(0.1*this.augVars[2])));
+        if(this.burstData[0] > 1){
+            this.burstData[1] *= (1+(0.1*this.augVars[2]));
+        }
         this.maxCD = 1000/this.rof;
         this.pierce = this.wp.pen*(1+(0.1*this.augVars[9]));
         this.pcd = this.wp.pcd;
@@ -203,6 +225,14 @@ implements Notifiable {
         this.speed = (1-this.wp.weight)+(0.05*this.augVars[16]);
         this.dh += 0.1*this.augVars[13];
         this.slay += 0.1*this.augVars[17];
+        if(this.wp.dot.length > 0){
+            this.dotStats = structuredClone(this.wp.dot[0]);
+            this.dotStats.maxDamage *= (1+(0.1*this.augVars[5]));
+            this.dotStats.initDamage *= (1+(0.1*this.augVars[5]));
+            this.dotStats.damageInc *= (1+(0.1*this.augVars[5]));
+            this.dotStats.pen = this.arpen;
+            this.dotStats.slay = this.slay;
+        }
         this.specialStat = this.augVars[18];
         if(this.specialStat > 0){
             this.parseSpecialStat();
@@ -252,7 +282,7 @@ implements Notifiable {
         switch(name){
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
             case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {} case "Force Multiplier": {}
-            case "Bodega Blast": {} case "Prepackaged": {
+            case "Bodega Blast": {} case "Prepackaged": {} case "Slow Burn": case "Piercing Flame": {
                 this.parseBasePassives(name);
                 break;
             } case "Timeless": {
@@ -354,6 +384,15 @@ implements Notifiable {
             } case "Bodega Blast": {
                 this.blast += 150;
                 this.damage *= (1+(this.blast*0.0005));
+                break;
+            } case "Slow Burn": {
+                this.rof = (this.wp.rof*(1+(0.05*this.augVars[2])));
+                this.damage = this.wp.dmg*(1+(0.15*this.augVars[1]));
+                this.damage += 200;
+                break;
+            } case "Piercing Flame": {
+                this.burstData = [2, 1000/100];
+                this.burstData[1] *= (1+(0.1*this.augVars[2]));
                 break;
             } default: {
                 break;
@@ -704,6 +743,7 @@ implements Notifiable {
             this.lastAmmoReloaded = this.maxAmmo-this.curAmmo;
             if(this.scene instanceof GameScene){
                 this.scene.player.emit("startReload");
+                this.loadTime = Math.trunc(this.loadTime*(1/(1+this.scene.player.reloadHaste)));
             }
             if(this.buffResetConditions.includes("reload")){
                 this.purgeBuffs();
@@ -755,6 +795,9 @@ implements Notifiable {
         }
         if(this.loadTime > 0) {
             this.loadTime = this.maxLoad;
+            if(this.scene instanceof GameScene){
+                this.loadTime = Math.trunc(this.loadTime*(1/(1+this.scene.player.reloadHaste)));
+            }
         }
         this.handleSwapAway();
     }

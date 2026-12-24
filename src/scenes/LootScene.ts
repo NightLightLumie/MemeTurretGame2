@@ -6,6 +6,7 @@ import { WeaponEntry } from "@/components/DataTypes";
 import { Music } from "@/components/Music";
 import { Effect } from "@/components/Graphics/Effect";
 import { SimpleParticle } from "@/components/Graphics/SimpleParticle";
+import { AnnouncePanel } from "@/components/Graphics/AnnouncePanel";
 
 export class LootScene extends BaseScene{
 
@@ -30,6 +31,7 @@ export class LootScene extends BaseScene{
     private flashTimer: number[] = [0,0];
     private effectLayer: Phaser.GameObjects.Container;
     private effectList: Effect[];
+    public achScreen: AnnouncePanel;
 
 	constructor() {
 		super({ key: "LootScene" });
@@ -91,9 +93,12 @@ export class LootScene extends BaseScene{
         this.flashTimer = [];
         this.blinkRect = this.add.rectangle(960, 540, this.W*1.25, this.H*1.25, 0);
         this.blinkRect.setOrigin(0.5,0.5);
-        this.blinkRect.setDepth(999999999);
+        this.blinkRect.setDepth(999);
         this.blinkRect.setVisible(false);
         this.blinkRect.setAlpha(1);
+        this.achScreen = new AnnouncePanel(this,960,540,1);
+        this.add.existing(this.achScreen);
+        this.achScreen.setDepth(1200);
         this.stageMusic = new Music(this,"m_up",{volume:0.4});
 		this.stageMusic.play();
     }
@@ -157,6 +162,10 @@ export class LootScene extends BaseScene{
                     break;
                 } case 9999: {
                     r = this.masterData.generateSuperMaxGun(this.curBox.selectedGun);
+
+                    if(!this.masterData.hasAchievement("Skinner Box")){
+                        this.achScreen.queueAchievement(this.masterData.achieve("Skinner Box"));
+                    }
                     break;
                 } default: {
                     r = this.masterData.generateGun(this.curBox.selectedGun);
@@ -215,6 +224,8 @@ export class LootScene extends BaseScene{
         if(this.skip){
             return;
         }
+
+        this.achScreen.update(time,delta);
 
         if(this.flashTimer[0] > 0){
             this.flashTimer[0] -= delta;

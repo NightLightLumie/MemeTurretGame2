@@ -31,6 +31,7 @@ export class Fidgeter extends Item{
     }
 
     shootShuriken(){
+        this.owner.bankedCasts++;
         this.scene.addPlayerProjectile(new Shuriken(this.scene, this.scene.player.x, this.scene.player.y, "shuriken", 0, this.owner.getActiveWeapon(), this, 1));
     }
 
@@ -39,6 +40,7 @@ export class Fidgeter extends Item{
         let ct = Math.trunc(this.storedHits/dn);
 
         for(let n = 0; n < ct; n++){
+            this.owner.bankedCasts++;
             this.shootShuriken();
         }
         this.storedHits -= (ct*dn);

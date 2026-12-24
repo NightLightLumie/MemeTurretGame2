@@ -15,7 +15,7 @@ export class ReactiveBarrier extends Item{
     }
 
     fetchItemData(): number[] {
-        return[this.multiplier*(1+this.owner.bonusSpellDamage), 0];
+        return[this.multiplier*(1+this.owner.bonusSpellDamage), this.scene.player.getConversionDamage()];
     }
 
     levelUp(){
@@ -23,7 +23,7 @@ export class ReactiveBarrier extends Item{
             this.level++;
             this.multiplier += 1;
             this.cooldown = this.cooldown/this.maxCD;
-            this.maxCD -= 3000;
+            this.maxCD -= 5000;
             this.cooldown *= this.maxCD;
         } else {
             console.log("Item already at max level.");

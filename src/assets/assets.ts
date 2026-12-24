@@ -122,6 +122,25 @@ const images: Image[] = [
 	image('ui/augboxwhite', 'augboxwhite'),
 	image('ui/reticle', 'reticle'),
 	image('ui/a1_panel', 'a1_panel'),
+	image('ui/a2_panel', 'a2_panel'),
+	image('ui/a3_panel', 'a3_panel'),
+	image('ui/a4_panel', 'a4_panel'),
+	image('ui/a5_panel', 'a5_panel'),
+	image('ui/a6_panel', 'a6_panel'),
+	image('ui/a7_panel', 'a7_panel'),
+	image('ui/a8_panel', 'a8_panel'),
+	image('ui/a9_panel', 'a9_panel'),
+	image('ui/a10_panel', 'a10_panel'),
+	image('ui/a11_panel', 'a11_panel'),
+	image('ui/a12_panel', 'a12_panel'),
+	image('ui/a13_panel', 'a13_panel'),
+	image('ui/a14_panel', 'a14_panel'),
+	image('ui/a15_panel', 'a15_panel'),
+	image('ui/a16_panel', 'a16_panel'),
+	image('ui/a17_panel', 'a17_panel'),
+	image('ui/a18_panel', 'a18_panel'),
+	image('ui/a19_panel', 'a19_panel'),
+	image('ui/a20_panel', 'a20_panel'),
 
 	//item shop
 	image('ui/itemframeback', 'itemframeback'),
@@ -147,6 +166,7 @@ const images: Image[] = [
 	image('characters/pbullet', 'pbullet'),
 	image('characters/pbullet_r', 'pbullet_r'),
 	image('characters/pbullet_b_big', 'pbullet_b_big'),
+	image('characters/pbullet_r_med', 'pbullet_r_med'),
 	image('characters/super', 'super'),
 
 	// Weapons
@@ -167,6 +187,7 @@ const images: Image[] = [
 	image('weapons/gun_14', 'gun_14'),
 	image('weapons/gun_15', 'gun_15'),
 	image('weapons/gun_16', 'gun_16'),
+	image('weapons/gun_17', 'gun_17'),
 	image('weapons/gun_placeholder', 'gun_placeholder'),
 
 	image('weapons/aug_0', 'aug_0'),
@@ -199,6 +220,7 @@ const images: Image[] = [
 	image('spells/barrierboom', 'barrierboom'),
 	image('spells/starshot', 'starshot'),
 	image('spells/arrow', 'arrow'),
+	image('spells/oddarrow', 'oddarrow'),
 	image('spells/bigrune', 'bigrune'),
 	image('spells/arcanemissile', 'arcaneshot'),
 	image('spells/greenparticle', 'greenparticle'),
@@ -349,7 +371,7 @@ const audios: Audio[] = [
 	sound('weapons/gun_14', 'gun_14', 0.5),
 	sound('weapons/gun_15', 'gun_15', 0.5),
 	sound('weapons/gun_16', 'gun_16', 0.5),
-
+	sound('weapons/gun_17', 'gun_17', 0.5),
 	sound('weapons/multishrap', 'multishrap', 0.5),
 	sound('weapons/miniblast', 'miniblast', 0.5),
 	sound('weapons/equip', 'equip', 0.5),
@@ -378,6 +400,7 @@ const audios: Audio[] = [
 	sound('tree/totalfail', 'totalfail', 0.5),
 	sound('tree/pourlava', 'pourlava', 0.5),
 	sound('tree/burn', 'burn', 0.5),
+	sound('tree/smallburn', 'smallburn', 0.5),
 	sound('tree/stab', 'stab', 0.5),
 	sound('tree/sharp', 'sharp', 0.5),
 	sound('tree/focussash', 'focussash', 0.5),
@@ -403,7 +426,7 @@ const audios: Audio[] = [
 	sound('tree/ufobullet_fire', 'ufobullet_fire', 0.5),
 	sound('tree/darksouls', 'darksouls', 0.5),
 	sound('tree/achieve', 'achieve', 0.5),
-
+	sound('tree/bigachieve', 'bigachieve', 0.5),
 	sound('ui/open_0', 'open_0', 0.5),
 	sound('ui/open_1', 'open_1', 0.5),
 

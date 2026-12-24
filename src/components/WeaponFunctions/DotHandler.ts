@@ -1,8 +1,11 @@
 import { DamageInstance } from "@/scenes/GameScene";
 import { Target } from "../Target";
+import { DotParams } from "./WeaponOperator";
+import { BasicEffect } from "../Graphics/BasicEffect";
+import { randomSign } from "../TurretMath";
 
 export class DotInstance {
-    public key: string;
+    public key: string = "default";
     public gID: number;
     public tags: string[];
     private wID: number;
@@ -17,13 +20,42 @@ export class DotInstance {
     private curTickDmg: number = 0;
     private curDmg: number = 0;
     private owner: Target;
-    private deleteFlag: boolean = false;
+    public deleteFlag: boolean = false;
 
-    constructor(owner: Target){
+    private pen: number[] = [0,0]
+    private slay: number = 0;
+    private sfile: string;
+
+    constructor(owner: Target, parameters: DotParams){
         this.owner = owner;
+        this.timer = 10;
+
+        this.key = parameters.key;
+        this.ticks = parameters.initTicks;
+        this.maxTicks = parameters.maxTicks;
+        this.tickTime = parameters.tickTime;
+        this.tickInc = parameters.tickInc;
+
+        this.curDmg = parameters.initDamage;
+        this.maxDmg = parameters.maxDamage;
+        this.dmgInc = parameters.damageInc;
+
+        this.tags = parameters.tags;
+
+        this.curTickDmg = this.curDmg/this.ticks;
+
+        this.pen = parameters.pen;
+        this.slay = parameters.slay;
+        this.sfile = parameters.sound;
     }
 
-    increment(){
+    increment(dt: DotParams){
+        if(this.maxDmg != dt.maxDamage){
+            this.maxDmg = dt.maxDamage;
+        }
+        if(this.maxTicks != dt.maxTicks){
+            this.maxDmg = dt.maxTicks;
+        }
         this.curDmg += this.dmgInc;
         this.ticks += this.tickInc;
         if(this.maxTicks > 0){
@@ -46,6 +78,7 @@ export class DotInstance {
                 this.timer += this.tickTime;
                 if((this.ticks > 0) && (this.curDmg > 0)){
                     this.dealDamage();
+                    this.readjustDamage();
                 } else {
                     this.deleteFlag = true;
                 }
@@ -57,14 +90,37 @@ export class DotInstance {
         }
     }
 
+    readjustDamage(){
+        this.ticks -= 1;
+        if(this.ticks <= 0){
+            this.deleteFlag = true;
+            this.curTickDmg = 0;
+            this.curDmg = 0;
+        } else {
+            this.curDmg -= this.curTickDmg;
+            this.curTickDmg = this.curDmg/this.ticks;
+        }
+
+    }
+
     dealDamage(){
         if(this.owner != null){
             let dmg: DamageInstance = {
                 amt: this.curTickDmg,
-                type: "gun",
-                tags: ["gun","dot"]
+                type: this.tags[0],
+                tags: structuredClone(this.tags),
             };
-            this.owner.takeTypedDamage(dmg, [20,20]);
+            let rscale = randomSign()*(0.4+(Math.random()*0.5));
+            let adj = (this.owner.radius/100);
+            if(adj < 0.75){
+                adj = 0.75;
+            }
+            rscale *= adj;
+            if(this.owner.takeTypedDamage(dmg, [20,20], this.pen, this.slay)){
+                this.owner.scene.addHitEffect(new BasicEffect(this.owner.scene,"spellhitorange",this.owner.x-(0.25*this.owner.radius)+(Math.random()*(0.25*this.owner.radius)),
+                    this.owner.y-(0.25*this.owner.radius)+(Math.random()*(0.25*this.owner.radius)),3,100,false,0,Math.random()*360,[randomSign()*rscale,randomSign()*rscale]));
+                this.owner.scene.playSound(this.sfile, 0.4);
+            }
         }
     }
 

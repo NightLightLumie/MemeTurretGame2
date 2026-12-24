@@ -20,6 +20,7 @@ export class StatItem extends Item{
                 break;
             } case "Zoomies": {
                 this.owner.upgradeSpeed(0.2);
+                this.owner.reloadHaste += 0.1;
                 break;
             } case "Fortify": {
                 this.owner.dmgRes += 0.15;
@@ -78,10 +79,11 @@ export class StatItem extends Item{
                 this.owner.dodge += 0.01;
                 break;
             } case "Zoomies": {
-                this.owner.upgradeSpeed(0.05);
+                this.owner.upgradeSpeed(0.06);
+                this.owner.reloadHaste += 0.03;
                 break;
             } case "Fortify": {
-                this.owner.dmgRes += 0.015;
+                this.owner.dmgRes += 0.02;
                 break;
             } case "Light Dragon's Blessing": {
                 this.owner.dmgRes += 0.07;
@@ -100,7 +102,7 @@ export class StatItem extends Item{
                 this.owner.execute += 0.01;
                 break;
             } case "Sticky Bomb": {
-                this.owner.sticky += 10;
+                this.owner.sticky += 20;
                 break;
             } case "Cast Gun": {
                 this.owner.conversion[0] += 10;
@@ -110,7 +112,7 @@ export class StatItem extends Item{
                 this.owner.eRegenPoint += 0.025;
                 break;
             } case "Binding Shots": {
-                this.owner.inhibitor += 0.015;
+                this.owner.inhibitor += 0.02;
                 break;
             } case "Aspect of the Worm": {
                 this.owner.staticRegen += 0.0002;

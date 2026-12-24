@@ -303,10 +303,50 @@ export class AugmentUI extends Phaser.GameObjects.Container{
 
     finalizeAugments(){
         this.scene.masterData.replaceAugs(this.tempGun.gID, this.tempGun.augs);
+
+        if((this.tempGun.augs.length >= 4)){
+            if(!this.scene.masterData.hasAchievement("Power Creep")){
+                let aa = true;
+                let pp = true;
+                this.tempGun.augs.forEach((ag) => {
+                    if(ag.maxlv < 13){
+                        aa = false;
+                    }
+                });
+                this.tempGun.passives.forEach((ps) => {
+                    if(!ps.activated){
+                        pp = false;
+                    }
+                });
+                if(aa && pp){
+                    this.scene.achPanel.queueAchievement(this.scene.masterData.achieve("Power Creep"));
+                }
+            }
+        }
     }
 
     finalizePassives(){
         this.scene.masterData.replacePassives(this.tempGun.gID, this.tempGun.passives);
+
+        if((this.tempGun.augs.length >= 4)){
+            if(!this.scene.masterData.hasAchievement("Power Creep")){
+                let aa = true;
+                let pp = true;
+                this.tempGun.augs.forEach((ag) => {
+                    if(ag.maxlv < 13){
+                        aa = false;
+                    }
+                });
+                this.tempGun.passives.forEach((ps) => {
+                    if(!ps.activated){
+                        pp = false;
+                    }
+                });
+                if(aa && pp){
+                    this.scene.achPanel.queueAchievement(this.scene.masterData.achieve("Power Creep"));
+                }
+            }
+        }
     }
 
     refreshBars(){

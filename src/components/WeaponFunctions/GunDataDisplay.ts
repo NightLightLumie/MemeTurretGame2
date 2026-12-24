@@ -142,7 +142,12 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             dtg += ("On-Hit: " + smartRound(wp.onHit));
         }
         this.dmg.setText(dtg);
-        this.rof.setText("Cycle Rate: " + smartRound(wp.rof) + " / sec");
+        let drf = "Cycle Rate: " + smartRound(wp.rof);
+        if(wp.burstData[0] > 1){
+            drf += " x " + wp.burstData[0];
+        }
+        drf += " / sec";
+        this.rof.setText(drf);
 
         let ctt = ("Capacity: " + wp.maxAmmo);
         let spd = 0;
@@ -170,7 +175,12 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         let deg = "";
         if(e.type == 10) {}
         this.acc.setText("Accuracy Cone: " + smartRound(wp.acc) + " deg");
-        this.dhit.setText("Direct Hit Chance: " + smartRound(100*wp.dh) + "%");
+        let dttxt = "Direct Hit: " + smartRound(100*wp.dh) + "%";
+        if(wp.dotStats.key != "default"){
+            dttxt += "  ";
+            dttxt += "DoT: " + smartRound(wp.dotStats.initDamage) +" / " + smartRound((wp.dotStats.initTicks*wp.dotStats.tickTime)/1000) + " sec";
+        }
+        this.dhit.setText(dttxt);
         this.crit.setText("Crit Chance/Damage: " + smartRound(100*wp.crit[0]) + "% / " + smartRound(100*wp.crit[1]) + "%");
         this.arpen.setText("Armor Penetration: " + (wp.arpen[0]) + " / " + smartRound(100*wp.arpen[1]) + "%");
         if(tmp.passives.length > 0){

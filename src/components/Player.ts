@@ -123,10 +123,13 @@ implements Notifiable {
 	public staticRegen: number = 0;
 	public inhibitor: number = 0;
 	public dodge: number = 0;
+	public reloadHaste: number = 0;
 	public itemBuffStacks: {type: string, amt: number}[] = [
 		{type: "Spinach", amt: 0}, {type: "Hi-Power Rounds", amt: 0},
 		{type: "Huge Rod", amt: 0}
 	];
+
+	private checkShield: boolean = true;
 
 	//loadout 
 	public loadout: [Weapon,Weapon,Weapon];
@@ -264,10 +267,7 @@ implements Notifiable {
 		this.curGunAngle = 0;
 
 		this.danmaku = false;
-		
-		/*
-		this.items.push(new GunFu(this.scene,this,"Gun-Fu", 0));
-		this.items.push(new StatItem(this.scene,this,"Cast Gun", 1));
+		/*this.items.push(new StatItem(this.scene,this,"Cast Gun", 1));
 		this.items.push(new RuneCircle(this.scene,this,"Rune Circle", 2));
 		this.items.push(new SimpleCDItem(this.scene,this,"Cancel Death", 3));
 		this.items.push(new StatItem(this.scene,this,"Sticky Bomb", 4));
@@ -275,7 +275,11 @@ implements Notifiable {
 		*/
 		this.itDisp.redrawItems();
 		this.calcNextLevel();
+		this.lives=this.baseLives;
 
+		if(this.scene.masterData.hasAchievement("Beehive Barrier")){
+			this.checkShield = false;
+		}
 	}
 
 	setDefaultLoadout(){
@@ -353,7 +357,11 @@ implements Notifiable {
 			if(rb.setCooldown()){
 				this.reactive = false;
 				let lx: DamageInstance[] = [];
-				lx.push({amt: rb.fetchItemData()[0]*n, type: "spell", tags: ["spell", "aoe"]});
+				let dmgp = rb.fetchItemData();
+				lx.push({amt: dmgp[0]*n, type: "spell", tags: ["spell", "aoe", "applysticky"]});
+				if(dmgp[1] > 0){
+					lx.push({amt: dmgp[1], type: "gun", tags: ["gun", "aoe", "onhit"]});
+				}
 				/*
 				if(this.conversion > 0){
 					lx.push({amt: this.getActiveWeapon().damage*(1+this.bonusGunDamage)*this.conversion, type: "gun", tags: ["gun", "aoe", "onhit"]});
@@ -391,6 +399,12 @@ implements Notifiable {
 		}
 		const a1 = Math.random()*Math.PI;
 		this.scene.addHitText(new DamageText(this.scene,this.x+(60*Math.cos(a1)),this.y+(60*Math.sin(a1)),"-"+this.smartRound(n), "playerdmg", dsc));
+		this.scene.runStats.damageTaken += n;
+		if(this.scene.runStats.damageTaken > 20000){
+			if(!this.scene.masterData.hasAchievement("Punish Me")){
+				this.scene.achScreen.queueAchievement(this.scene.masterData.achieve("Punish Me"));
+			}
+		}
 
 		if((this.tShields.length > 0) || (this.pShield[0] > 0)){
 			this.takeShieldDamage(n);
@@ -753,7 +767,16 @@ implements Notifiable {
 		const squish = 1.0 + 0.02 * Math.sin((6 * time) / 1000);
 		const hsquish = (1-this.shrink) + (0.02 * Math.sin((18 * time) / 1000));
 		this.sprite.setScale(squish, 1.0);
-		this.hbox.setScale(1-this.shrink,hsquish,);
+		this.hbox.setScale(1-this.shrink,hsquish);
+
+		if(this.checkShield){
+			if(this.gatherShields() > this.maxHP){
+				if(!this.scene.masterData.hasAchievement("Beehive Barrier")){
+					this.scene.achScreen.queueAchievement(this.scene.masterData.achieve("Beehive Barrier"));
+					this.checkShield = false;
+				}
+			}
+		}
 
 	}
 
@@ -841,8 +864,8 @@ implements Notifiable {
 			return 0;
 		}
 		let percent = this.conversion[1]*this.getActiveWeapon().damage;
-		if(percent > 500) {
-			percent = 500;
+		if(percent > 350) {
+			percent = 350;
 		}
 		if(adjust){
 			percent *= (1+this.bonusGunDamage);
@@ -871,6 +894,7 @@ implements Notifiable {
 	}
 
 	scrollForward(){
+		this.scene.runStats.gunSwaps = 1;
 		this.loadout[this.activeWeapon].reset();
 		//console.log("Bursts: " + this.loadout[this.activeWeapon].bursts);
 		this.activeWeapon++;
@@ -887,6 +911,7 @@ implements Notifiable {
 	}
 
 	scrollBackward(){
+		this.scene.runStats.gunSwaps = 1;
 		this.loadout[this.activeWeapon].reset();
 		//console.log("Bursts: " + this.loadout[this.activeWeapon].bursts);
 		this.activeWeapon--;

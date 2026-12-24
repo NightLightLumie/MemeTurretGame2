@@ -9,6 +9,7 @@ import { Effect } from "@/components/Graphics/Effect";
 import { DamageText } from "@/components/Graphics/DamageText";
 import { WidgetButton } from "@/components/Buttons/WidgetButton";
 import { Music } from "@/components/Music";
+import { AnnouncePanel } from "@/components/Graphics/AnnouncePanel";
 
 export class UpgradeScene extends BaseScene {
 	private background: Phaser.GameObjects.Image;
@@ -58,6 +59,7 @@ export class UpgradeScene extends BaseScene {
 
 	public locked: boolean = false;
 	private stageMusic: Phaser.Sound.WebAudioSound;
+	public achPanel: AnnouncePanel;
 
 
 	constructor() {
@@ -81,6 +83,10 @@ export class UpgradeScene extends BaseScene {
 
 		this.stageMusic = new Music(this,"m_loot",{volume:0.4});
 		this.stageMusic.play();
+
+		this.achPanel = new AnnouncePanel(this,960,540,1);
+		this.add.existing(this.achPanel);
+		this.achPanel.setDepth(999);
 
 		this.gfx = [];
 		this.gfxLayer = new Phaser.GameObjects.Container(this,0,0);
@@ -153,6 +159,11 @@ export class UpgradeScene extends BaseScene {
 		this.augUI.setDepth(99);
 
 		this.fade(false, 200, 0x000000);
+		if(this.masterData.widgets > 999){
+			if(!this.masterData.hasAchievement("Atlas of Catalan")){
+				this.achPanel.queueAchievement(this.masterData.achieve("Atlas of Catalan"));
+			}
+		}
 	}
 
 	resetVariables(){
@@ -168,6 +179,7 @@ export class UpgradeScene extends BaseScene {
 
 	update(time: number, delta: number) {
 		const pointer = this.input.activePointer;
+		this.achPanel.update(time, delta);
 		this.dragGun.x = pointer.x;
 		this.dragGun.y = pointer.y;
 		this.flashlines.setAlpha(0.125+0.125*(1+Math.sin(time/500)));
@@ -296,6 +308,12 @@ export class UpgradeScene extends BaseScene {
 		this.augUI.swapGun(this.buttonList[ns].gID);
 		if(this.buttonList[ns].gID < -999999999){
 			this.sellButton.hide();
+		}
+
+		if(this.masterData.widgets > 999){
+			if(!this.masterData.hasAchievement("Atlas of Catalan")){
+				this.achPanel.queueAchievement(this.masterData.achieve("Atlas of Catalan"));
+			}
 		}
 	}
 

@@ -714,6 +714,12 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
         if(n >= 50){
             this.scene.sound.play("megafail", {volume: 0.75});
             this.scene.sound.play("totalfail", {volume: 1});
+            if(n > 100){
+                this.scene.sound.play("darksouls", {volume:0.5});
+                if(!this.scene.masterData.hasAchievement("Otterly Cursed")){
+                    this.scene.achPanel.queueAchievement(this.scene.masterData.achieve("Otterly Cursed"));
+                }
+            }
         } else {
             this.scene.sound.play("vineboom", {volume: 0.25});
             this.scene.sound.play("bigfail", {volume: 0.75});

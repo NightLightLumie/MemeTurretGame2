@@ -890,7 +890,7 @@ export class GameScene extends BaseScene {
 			this.dropSuperMaxBox();
 			return;
 		} else {
-			switch(this.masterData.makeBox()){
+			switch(this.masterData.makeBox(this.difficulty)){
 				case 0: {
 					this.dropNormalBox();
 					return;

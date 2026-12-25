@@ -259,7 +259,7 @@ export class GlobalVariables {
          acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: 1, onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Wholesale", desc: "+60% total damage",activated:false}]}],
         [7, {type:7,name:"Ottertail",class:"smg", dmg: 235, spd: 22000, rof: 11, spcd: [500, 1000, 25, 10000], shots: 1, pen: 1, pcd: -999, clip: 42, load: 1.75, width: 1, rad: 1,
-         acc: 7.5, arpen: [5,0.20], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.15, rarity: 6, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
+         acc: 7.5, arpen: [5,0.20], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.15, rarity: 7, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
         passives: [{name: "Romp", desc: "Hits from this weapon apply a stack of Romp. At 7 stacks, trigger to deal ", activated: true},
             {name: "Screwdriver", desc: "Alt-fire to shoot a rapid burst of 7 accurate shots.", activated: true},
             {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp.", activated: false}
@@ -269,7 +269,7 @@ export class GlobalVariables {
          passives: [{name: "Quality and Quantity", desc: "+22 flat on-hit damage", activated: false}]}],
 
         [9, {type:9,name:"Two-Fanged Wolf",class:"lmg", dmg: 192.5, spd: 20000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 2, pen: 2, pcd: -999, clip: 70, load: 1.65, width: 1, rad: 1,
-         acc: 1.5, arpen: [5,0.15], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.2, rarity: 5, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 1.5, arpen: [5,0.15], crit: [0.001,2.75], ele: 1, onhit: 0, weight: 0.2, rarity: 6, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Snaggletooth", desc: "50% chance to fire a third, inaccurate shot with 35% increased critical strike chance.", activated: true},
             {name: "Pack Tactics", desc: "All shots will critically strike if any shot rolls a critical strike.", activated: true},
             {name: "Domination", desc: "Third shot fire chance and critical strike chance increased by 35% each.", activated: false},
@@ -315,6 +315,11 @@ export class GlobalVariables {
             augs: [0,1,1,0, 1,1,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Slow Burn", desc: "Firerate upgrades are half as effective, but damage upgrades are 50% more effective. +200 flat damage.", activated: true},
             {name: "Piercing Flame", desc: "Fires in a 2-round burst. Bullets completely pierce burning targets.", activated: false}]}],
+        [18, {type:18,name:"NTR-3000",class:"smg", dmg: 155, spd: 20000, rof: 10, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1.25, pcd: -999, clip: 40, load: 3, width: 1, rad: 1,
+         acc: 7, arpen: [0,0], crit: [0.001,1.75], ele: 1, onhit: 0, weight: 0.125, rarity: 5, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,0, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, 
+         passives: [{name: "Lamia", desc: "Each firerate upgrade also grants 0.05 flat pierce.", activated: true}, 
+            {name: "Ananta Ammo", desc: "Bullets deal flat on-hit damage equal to 100% of your magazine size.", activated: false}, 
+            {name: "Deconstruction", desc: "Disables all other passives. Damage, fire rate, pierce, reload speed and magazine size are doubled.", activated: false}]}],
         /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
         acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 41, weight: 0.15, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 

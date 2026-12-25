@@ -1,0 +1,108 @@
+Companies
+Tymu IsReal-Tech Select (z-tech)???
+
+WC.WS?
+NIKEA (HVM)
+NeoTech Revolutionary (RIA)
+Tatsumaki-Jagaimo Industries (CM)
+Feral Complex (Rancor)
+Lawson
+Drakalmagest (HIKS)
+
+Weapon Types:
+Pistol, SMG, 
+
+
+FC
+Pack of Rats: Pistol
+	
+Vulperator: Shotgun
+ - alternates between a wide 2-bullet spread and narrow 2-bullet spread
+	Passive: Cookie Thief – Heal 5 hp per kill
+	Passive: Anvil – Direct hits are converted to direct crits 
+	Special Shot: Penetration Blast – Fires a single shot with triple the pierce and the damage of all 	the pellets in a magazine.
+	
+Two-Fanged Wolf: SMG
+	Passive: Snaggletooth – 25% chance to fire a third shot
+	Passive: One for All – If any shot crits, all shots crit
+	Passive: Domination - +30% third shot fire chance and crit chance
+	Special Shot: None
+
+Ottertail: SMG
+	Passive: Romp – Hits inflict stack markers. At 7 stacks, proc Romp for 10x the weapon’s base damage.
+	Passive: Otter Space: Hits inflict 2 stacks of Romp.
+	Special Shot: Screwdriver – Fire a rapid burst of 7 shots.
+
+Luxxrazer: Blaster
+	Passive: Dragonling – DoT will explode after 3 seconds, dealing all remaining damage plus a portion of the target’s max HP
+	Passive: Convert Fire Resistance – Ignores half of damage reduction from fire resistance. Deal 1% increased damage to enemies per 1% fire resistance. Does not work against fire immunity. 
+	Special Shot: Fire and Dice – Explodes all enemies in a cone before you, already burning enemies spawn a random amount of cross explosions
+***Notes: Convert Fire Res stacks with ignore resistance augments, so you burn targets at 100% resist more than targets at 0%. Without the augment you deal ~12.5% more at 50% resist.
+
+
+WS-Crossfade SE:
+TJI v33 ‘Zazamushi’: Shotgun
+	Special Shot: Swarmshot – Consumes all ammo to fire a slug shot that explodes into pellets equivalent to the consumed shots. Pellets have +1 pierce.
+	Passive: Hibachi – Killing 3 enemies with the special shot instantly refills the magazine.
+	Passive: Numberless – +4 magazine size
+
+TJI-R11 ‘’Rawhide Koba’’: Rifle
+	Passive: Triple Tap – Third shot is a guaranteed direct critical hit
+	Special Shot: Chaser Shot – Fires 2 follow-up shots, copying the previous shot’s characteristics
+	Passive: Focus – Each hit of Chaser Shot does 50% increased damage from the previous hit
+
+WS-Lontra: Pistol
+	Passive: Hi-Point – Pierce increased by 1. Damage increased by 15%.
+	Special Shot: None
+
+WS-Broadhead: Sniper
+	Passive: Steady Scope – Critical strike chance increased by 50%.
+	Special Shot: None
+
+WS-Windmill: SMG
+	Passive: Full Tilt – Increase magazine size by 25% and rate of fire by 10%. Gain an additional 10% rate of fire for 3 seconds after landing a hit, stacking up to 4 times.
+	Special Shot: None
+
+
+NTR-42: Pistol
+	Passive:  - +12 flat on-hit damage.
+
+NTR-67: LMG
+	
+
+NTR-99-MAXINT
+	Passive: 
+
+ANTIK: Shotgun
+	Passive: Timeless – Reload speed increased by 500%.
+	Special Shot: None
+
+BJURON: Rifle
+	Passive: Clearance – Hits have a 40% chance to inflict damage twice
+	Special Shot: None
+
+LOSSNEN: Rocket Launcher
+	Passive: Wholesale – Damage increased by 40%
+
+ELDIG: Rifle
+	Passive: Combined Fire – Hits on burning targets gain 50% direct hit rate.
+
+
+
+
+
+Leviathan’s Lament: Blaster
+	Passive: Overwhelm – Bolts completely penetrate enemies when dealing a killing blow.
+	Passive: Thunderous Blast – Bolts that do not deal a killing blow stop on the first enemy and burst into a devastating plasma burst after 1 second.
+	Passive: Collapsing Shot – Plasma bursts entirely ignore resistances.
+
+Eltanin: Sniper (railgun)
+	Passive: Starfire – Hits inflict a permanent damage over time effect dealing 1% max HP per second. Critical strikes increase the damage by 10%, stacking up to 10 times.
+	Passive: Alpha Draconis – Enemies are executed under 10% HP. Stacks with other executes.
+	Passive: Empty Space – Starfire reduces regeneration effects by 95%.
+
+Azuraeus: Rifle
+	Passive: Blastblight – Hits explode for the same damage again.
+	Passive: Radical no.212 – Bullets have a 25% chance to split into three.
+	Passive: Blueshift – Gain double direct hit damage multiplier and +100% direct hit chance.
+	**Special augment spawns cluster explosions

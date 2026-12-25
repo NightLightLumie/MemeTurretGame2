@@ -67,12 +67,38 @@ Items
 
 Companies
 WC Weapons Supply (wc.ws) - Dark colors, bronze, dusty/rugged looking, nonsensical names - straightforward and bad.
+    Mechanic - very good passives, cheap.
+
 NIKEA - IKEA themed, beige and dark blue with yellow highlights, IKEA product names in all caps - straighforward and functional.
+    Mechanic - Nothing too specific. Average-ly good.
+
 Jagaimo-Tatsumaki Engineering (JT) - White and silver, sleek looking. Rifles and snipers mostly. 
-NeoTech Revolutionary (NTR) - Glitzy, green/yellow hues. Mostly high RoF weapons, shotguns.
-Voracity-- ** Has been replaced with Feral Complex (FC) - Furry, lilac/pink/purple. Mostly weapons with weird perks.
+    Mechanic - Passivies usually interact with crits and pierce.
+
+NeoTech Revolutionary (NTR) - Glitzy, zinogre colored stuff. Mostly high RoF weapons, shotguns.
+    Mechanic - Usually gives you some way to be a bullet hose/spray a ton on-hits
+
+Voracity-- ** Has been replaced with Feral Complex (FC) - Furry, lilac/pink/purple. Mostly weapons with weird perks. 
+    Mechanic - Usually has a large amount of damage shuttle into burns or passive effects.
+
 Lawson Securities - Yellow/orange industrial looking guns with blue/red signage. Explosive weapons and LMGs.
-Drakalmagest - Edgy black and red/blue/starry highlights, "space guns". Mostly snipers/blasters/launchers.
+    Mechanic - Nothing very specific, but makes lots of explosives. 
+
+Drakalmagest - Edgy black and red/blue/starry highlights, "space guns". Mostly snipers/blasters/launchers. 
+    Mechanic - Usually has very high DPS and/or stacks executes.
+
+
+
+Correlates
+WC.WS (Z-arm tech)
+NIKEA (HVM)
+NeoTech Revolutionary (RIA)
+Tatsumaki-Jagaimo Industries (CM)
+Feral Complex (Rancor)
+Lawson (Teknoboom)
+Drakalmagest (HIKS)
+
+
 
 New Brand Names:
 WC.Weapons Supply
@@ -102,6 +128,7 @@ RINGSKAR
 
 Rifles:
 BJURON
+ELDIG
 TJI-Rawhide KOBA*
 
 LMGs:
@@ -118,10 +145,6 @@ LOSSNEN
 
 Blasters:
 Luxxrazer*
-
-
-
-
 
 Weapon types:
 Sidearms

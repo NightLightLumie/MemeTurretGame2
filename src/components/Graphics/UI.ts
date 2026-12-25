@@ -125,7 +125,12 @@ export class UI extends Phaser.GameObjects.Container {
 		this.x = this.scene.player.x + 1920 - 420;
 		this.y = this.scene.player.y + 1080 - 180;
 		this.text.setText("Score: " + this.scene.score +" €");
-		this.waveTxt.setText("Wave: " + this.scene.curWave);
+		if(this.scene.curWave <= 10){
+			this.waveTxt.setText("Wave: " + this.scene.curWave);
+		} else {
+			this.waveTxt.setText("Wave: ???");	
+		}
+
 		this.lootTxt.setText("Lootboxes: " + this.scene.tempBoxes.length);
 		this.updateHP();
 	}

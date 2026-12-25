@@ -37,7 +37,7 @@ export interface DotParams{
 //element: 0 = phys, 1 = fire, 2 = thunder, 3 = poison/acid, 4 = ice, 5 = plasma
 export interface WeaponParams{
     type: number; name: string; class: string; dmg: number; spd:number; rof: number; spcd: number[]; shots: number; pen: number, pcd: number; clip: number; load: number; width: number; rad: number;
-    acc: number; arpen: number[]; crit: number[]; ele: number; onhit: number; weight: number; rarity: number; burst: number[]; dot: DotParams[]; 
+    acc: number; arpen: number[]; crit: number[]; ele: string; btype: [string,number,number], onhit: number; weight: number; rarity: number; burst: number[]; dot: DotParams[]; 
     augs: number[]; customaug: Augment; passives: PassiveAbility[];
 }
 
@@ -52,7 +52,7 @@ export class WeaponOperator{
 //status damage, armor penetration, direct shot chance, ???recoil, onhit damage,
 
     public defaultParam: WeaponParams = {type:0,name:"Lutra",class:"pistol", dmg: 1, spd: 10000, rof: 5, spcd: [-1, 1000, 10], shots: 1, pen: 1, pcd: -999, clip: 18, load: 1.5, width: 1, rad: 1, acc: 0,
-     arpen: [0,0], crit: [0,1], ele: 1, onhit: 0, weight: 0, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0], customaug: {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: []};
+     arpen: [0,0], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0], customaug: {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: []};
     //public database: Map<number,WeaponParams> = new Map;
 
 
@@ -362,7 +362,8 @@ export class WeaponOperator{
            } case 13: { //NTR-67 PS
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
-               this.p.scene.addBullet(new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w));
+               let b = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w);
+               this.p.scene.addBullet(b);
                break;
            } case 15: { // NTR-141 ser.H
                 let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
@@ -446,11 +447,12 @@ export class WeaponOperator{
                }
                this.p.scene.sound.play("gun_10",{volume: 0.7});
                break;
-           } case 17: {
+           } case 18: { // NTR-3000
+           } case 17: { // ELDIG
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
                let pb = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w);
-               pb.setSprite("pbullet_r_med", [64,52]);
+               pb.setSprite(w.bstring, w.bsize);
                this.p.scene.addBullet(pb);
                break;
            } default: {

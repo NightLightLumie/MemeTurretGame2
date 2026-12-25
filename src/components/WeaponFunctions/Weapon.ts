@@ -94,6 +94,10 @@ implements Notifiable {
     public spAccel: number = 1;
     public slay: number = 1;
 
+    public dtype: string = "physical";
+    public bstring: string = "pbullet";
+    public bsize: number[] = [64,32];
+
     public myBuffs: BuffState;
     public baseBuffState: BuffState;
     public buffList: Buff[];
@@ -196,6 +200,9 @@ implements Notifiable {
 
     loadGunValues(){
         this.type = this.wp.type;
+        this.dtype = this.wp.ele;
+        this.bstring = this.wp.btype[0];
+        this.bsize = [this.wp.btype[1], this.wp.btype[2]];
         this.damage = this.wp.dmg*(1+(0.1*this.augVars[1]));
         this.rof = (this.wp.rof*(1+(0.1*this.augVars[2])));
         if(this.burstData[0] > 1){
@@ -282,7 +289,8 @@ implements Notifiable {
         switch(name){
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
             case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {} case "Force Multiplier": {}
-            case "Bodega Blast": {} case "Prepackaged": {} case "Slow Burn": case "Piercing Flame": {
+            case "Bodega Blast": {} case "Prepackaged": {} case "Slow Burn": case "Piercing Flame": {} case "Lamia": {} case "Ananta Ammo": {}
+            case "Deconstruction" :{
                 this.parseBasePassives(name);
                 break;
             } case "Timeless": {
@@ -393,6 +401,27 @@ implements Notifiable {
             } case "Piercing Flame": {
                 this.burstData = [2, 1000/100];
                 this.burstData[1] *= (1+(0.1*this.augVars[2]));
+                break;
+            } case "Lamia": {
+                this.pierce += this.augVars[2]*0.05;
+                break;
+            } case "Ananta Ammo": {
+                this.onHit += this.maxAmmo;
+                break;
+            } case "Deconstruction": {
+                this.damage = 2*this.wp.dmg*(1+(0.1*this.augVars[1]));
+                this.pierce = 2*this.wp.pen*(1+(0.1*this.augVars[9]));
+                this.rof = (2*this.wp.rof*(1+(0.1*this.augVars[2])));
+                if(this.burstData[0] > 1){
+                    this.burstData[1] *= (1+(0.1*this.augVars[2]));
+                }
+                this.maxCD = 1000/this.rof;
+                this.maxAmmo = Math.trunc(Math.round(2*this.wp.clip*((1+(0.1*this.augVars[3])))));
+                this.curAmmo = this.maxAmmo;
+                this.onHit = (this.wp.onhit*(1+(0.1*this.augVars[7])))+(3*this.augVars[7]);
+                this.maxLoad = (1/(1+(0.1*this.augVars[4])))*0.5*this.wp.load*1000;
+                this.bstring = "pbullet_teal_med";
+                this.bsize = [64,52];
                 break;
             } default: {
                 break;

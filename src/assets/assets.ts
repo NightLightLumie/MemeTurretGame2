@@ -182,6 +182,8 @@ const images: Image[] = [
 	image('characters/pbullet_r', 'pbullet_r'),
 	image('characters/pbullet_b_big', 'pbullet_b_big'),
 	image('characters/pbullet_r_med', 'pbullet_r_med'),
+	image('characters/pbullet_teal', 'pbullet_teal'),
+	image('characters/pbullet_teal_med', 'pbullet_teal_med'),
 	image('characters/super', 'super'),
 
 	// Weapons
@@ -203,6 +205,7 @@ const images: Image[] = [
 	image('weapons/gun_15', 'gun_15'),
 	image('weapons/gun_16', 'gun_16'),
 	image('weapons/gun_17', 'gun_17'),
+	image('weapons/gun_18', 'gun_18'),
 	image('weapons/gun_placeholder', 'gun_placeholder'),
 
 	image('weapons/aug_0', 'aug_0'),
@@ -387,6 +390,7 @@ const audios: Audio[] = [
 	sound('weapons/gun_15', 'gun_15', 0.5),
 	sound('weapons/gun_16', 'gun_16', 0.5),
 	sound('weapons/gun_17', 'gun_17', 0.5),
+	sound('weapons/gun_18', 'gun_18', 0.5),
 	sound('weapons/multishrap', 'multishrap', 0.5),
 	sound('weapons/miniblast', 'miniblast', 0.5),
 	sound('weapons/equip', 'equip', 0.5),

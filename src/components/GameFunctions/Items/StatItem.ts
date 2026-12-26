@@ -56,7 +56,7 @@ export class StatItem extends Item{
                 this.owner.inhibitor += 0.2;
                 break;
             } case "Aspect of the Worm": {
-                this.owner.staticRegen += 0.002;
+                this.owner.staticRegen += 0.01;
                 break;
             } default: {
                 console.log("Cannot find item with name: " + this.key);
@@ -115,7 +115,7 @@ export class StatItem extends Item{
                 this.owner.inhibitor += 0.02;
                 break;
             } case "Aspect of the Worm": {
-                this.owner.staticRegen += 0.0002;
+                this.owner.staticRegen += 0.001;
                 break;
             } default: {
                 console.log("Cannot find item with name: " + this.key);

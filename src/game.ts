@@ -7,6 +7,7 @@ import OutlinePipelinePlugin from "phaser3-rex-plugins/plugins/outlinepipeline-p
 import { UpgradeScene } from "./scenes/UpgradeScene";
 import { CutsceneScene } from "./scenes/CutsceneScene";
 import { TutorialScene } from "./scenes/TutorialScene";
+import { ModeSelectScene } from "./scenes/ModeSelectScene";
 
 const config: Phaser.Types.Core.GameConfig = {
 	type: Phaser.WEBGL,
@@ -17,7 +18,7 @@ const config: Phaser.Types.Core.GameConfig = {
 	scale: {
 		mode: Phaser.Scale.FIT,
 	},
-	scene: [PreloadScene, TitleScene, CutsceneScene, GameScene, UpgradeScene, LootScene, TutorialScene],
+	scene: [PreloadScene, TitleScene, CutsceneScene, GameScene, UpgradeScene, LootScene, TutorialScene, ModeSelectScene],
 
 	plugins: {
 		global: [

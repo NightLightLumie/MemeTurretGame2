@@ -113,6 +113,13 @@ const Data = {
 		start: 0,
 		end: 6150094 / 44100,
 	},
+	m_weaponscreen: {
+		offset: 0,
+		bpm: 144,
+		loop: true,
+		start: 0,
+		end: 2418688 / 44100,
+	},
 	m_tutorial: {
 		offset: 0,
 		bpm: 144,

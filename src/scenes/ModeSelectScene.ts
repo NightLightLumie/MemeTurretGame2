@@ -1,6 +1,7 @@
 import { BaseScene } from "@/scenes/BaseScene";
 import { Music } from "@/components/Music";
 import { GlobalVariables } from "@/components/GlobalVariables";
+import { ModeSelectButton } from "@/components/Graphics/ModeSelectButton";
 
 export class ModeSelectScene extends BaseScene {
 	public bkg: Phaser.GameObjects.Image;
@@ -17,15 +18,24 @@ export class ModeSelectScene extends BaseScene {
 	private stageMusic: Phaser.Sound.WebAudioSound;
 	private fadeMusic: number[];
 
+	private storym: ModeSelectButton;
+	private endlessm: ModeSelectButton;
+
+	private lpos: number = 120;
+	private rpos: number = 1920-120;
+	private ypos: number = 540;
+
+	private showingAchievements: boolean = false;
+
+
 	constructor() {
-		super({ key: "CutsceneScene" });
+		super({ key: "ModeSelectScene" });
 	}
 
     init(data: { gameData: GlobalVariables; })
 	{
 		console.log('init, data');
 		this.masterData = data.gameData;
-        console.log(this.masterData.skipcutscenes);
 	}
 
 	create(): void {
@@ -39,15 +49,20 @@ export class ModeSelectScene extends BaseScene {
         this.skipping = false;
 		this.fadeMusic = [1000,1000,0,1];
 
-		this.bkg = this.add.image(0,0,"expo_" + this.index);
+		this.bkg = this.add.image(0,0,"modebkg");
 		this.bkg.setOrigin(0,0);
 		this.bkg.setScale(2,2);
 		this.fitToScreen(this.bkg);
 		this.bkg.setDepth(10);
 
-		this.arrow = this.add.image(1920-100,1080-80,"progressarrow");
+		this.arrow = this.add.image(1920-120,540,"progressarrow");
 		this.arrow.setVisible(false);
 		this.arrow.setDepth(15);
+
+		this.storym = new ModeSelectButton(this,240,240,"storylocked");
+		this.endlessm = new ModeSelectButton(this,540,240,"endless");
+		this.add.existing(this.storym);
+		this.add.existing(this.endlessm);
 
 		this.fscreen = new Phaser.GameObjects.Rectangle(this,960,540,1960,1120,0x000000,1);
 		this.fscreen.setAlpha(0);
@@ -55,6 +70,8 @@ export class ModeSelectScene extends BaseScene {
 		this.fscreen.setVisible(false);
 		this.add.existing(this.fscreen);
 		this.fscreen.setDepth(99);
+
+		this.showingAchievements = false; 
 
 		this.stageMusic = new Music(this,"m_mystery",{volume:0});
 		this.stageMusic.play();
@@ -69,11 +86,13 @@ export class ModeSelectScene extends BaseScene {
             this.bkg.setTexture("skipscreen");
         }
 
+		
 		this.input.addPointer(2);
 		let touchId: number = -1;
 		this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
 			this.next();
 		});
+
 		this.musicFade(1000,0,0.4);
 	}
 

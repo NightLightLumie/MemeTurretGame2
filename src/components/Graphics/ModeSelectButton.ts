@@ -12,12 +12,20 @@ export class ModeSelectButton extends Button{
                 this.spr = this.scene.add.sprite(0,0,"endlessmode");
                 this.txt = this.scene.add.sprite(0,0,"endlessmodetext");
                 break;
-            } default: {
+            } case "story": {
                 this.spr = this.scene.add.sprite(0,0,"storymode");
                 this.txt = this.scene.add.sprite(0,0,"storymodetext");
+                break;
+            } default: {
+                this.spr = this.scene.add.sprite(0,0,"storymodelocked");
+                this.txt = this.scene.add.sprite(0,0,"storymodetext");
+                break;
             }
         }
+        this.add(this.spr);
+        this.add(this.txt);
         this.spr.setOrigin(0.5,0.5);
+        this.txt.setScale(2,2);
         this.txt.setOrigin(0.25,0.5);
         this.bindInteractive(this.spr);
         this.spr.setInteractive();

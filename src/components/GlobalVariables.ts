@@ -87,8 +87,8 @@ export class GlobalVariables {
 
     public itemList: ItemParams[] = [
         {id: 0, name: "Cancel Death", spr: ["item_gr", "canceldeath"], curLevel:0, maxLevel:10, desc:"Press ''x'' immediately after being hit to negate fatal damage (250 ms window). If activated, become invulnerable for 5s. 60s cd. Activating too early grants 0.25s of invulnerability and places this ability on full cooldown.", upgradeDesc: "+50 ms window. -1.5s cd."},
-        {id: 1, name: "Mandrake", spr: ["item_gr", "mandrake"], curLevel:0, maxLevel:10, desc:"Defeating an enemy heals you for 1% of its max hp rounded down, up to a cap of 10 per enemy. 1s cd.", upgradeDesc: "-0.05s cd. +2 healing cap."},
-        {id: 2, name: "Aspect of the Worm", spr: ["item_gr", "wormaspect"], curLevel:0, maxLevel:10, desc:"Heal for 0.2% max HP per second.", upgradeDesc: "+0.2% max HP regen per second."},
+        {id: 1, name: "Mandrake", spr: ["item_gr", "mandrake"], curLevel:0, maxLevel:10, desc:"Defeating an enemy heals you for 1% of its max hp rounded down, up to a cap of 10 per enemy. 1s cd.", upgradeDesc: "-0.05s cd. +1.5 healing cap."},
+        {id: 2, name: "Aspect of the Worm", spr: ["item_gr", "wormaspect"], curLevel:0, maxLevel:10, desc:"Heal for 1% max HP per second.", upgradeDesc: "+0.01% max HP regen per second."},
         {id: 3, name: "Ultrasonic Shield", spr: ["item_gr", "ultrasonicbarrier"], curLevel:0, maxLevel:10, desc:"Gain a slowly recharging shield equal to 25% of your max HP. The shield regenerates at a rate equal to 1% max HP per second. Benefits from spell power boosts. Regen is disabled for 3s on taking damage.", upgradeDesc: "+3.5% max HP shielding. +0.3% max HP shield regen rate."},
         {id: 4, name: "Reactive Barrier", spr: ["item_gr", "reactivebarrier"], curLevel:0, maxLevel:10, desc:"Negates one hit every 60s, retaliating for 5x the damage negated in a moderate radius around you.", upgradeDesc: "+1x damage multiplier. -5s cd. "},
         {id: 5, name: "Yin-Yang Orb", spr: ["item_gr", "yinyangorb"], curLevel:0, maxLevel:10, desc:"Shrink your hitbox against projectiles by 25%. Projectiles that hit you have a 10% chance to be negated.", upgradeDesc: "Shrink hitbox by an additional 5%. +1% negation chance."},
@@ -122,27 +122,27 @@ export class GlobalVariables {
 
     ];
 
-    public achievements: [string,string,boolean][] = [
-        ["Challenger Deep", "a1_panel", false], // get to wave 10
-        ["Suzaku", "a2_panel", false], // revive with phoenix's tail 13 times
-        ["Atlas of Catalan", "a3_panel", false], // carry over 999 widgets
-        ["Beehive Barrier", "a4_panel", false], // shield over 100% max HP
-        ["Otterly Cursed", "a5_panel", false], // explode more than 100 widgets in one attempt
-        ["Just a Flesh Wound", "a6_panel", false], // buy 10 or more medkits in a single run
-        ["% HP Damage is OP", "a7_panel", false], // max level void dragon's blessing and ultravibrator
-        ["Touhou Reflexes", "a8_panel", false], // cancel death 3 times in a row
-        ["Having a Bad Time", "a9_panel", false], // die on the first wave
-        ["Questionable Choice", "a10_panel", false], // buy echolocator without any damage spells
-        ["Baby Steps", "a11_panel", false], // see a new wave for the first time
-        ["Unionized", "a12_panel", false], // defeat a boss for the first time
-        ["Zoltraak", "a13_panel", false], // crit 1000 times with Basic Attack Magic
-        ["Skeptic", "a14_panel", false], // kill 100 UFOs in a single run
-        ["Power Creep", "a15_panel", false], // unlock all of a gun's passive and augment slots
-        ["Skinner Box", "a16_panel", false], // open a super mega loot box
-        ["Punish Me", "a17_panel", false], // take 20000 damage in a single run
-        ["Minimalist", "a18_panel", false], // defeat a boss without carrying any items
-        ["Broken Keyboard", "a19_panel", false], // defeat a boss without switching guns
-        ["Biblical Greed", "a20_panel", false], // exit a run with over 20 lootboxes
+    public achievements: [string,string,boolean,string,string][] = [
+        ["Challenger Deep", "a1_panel", false, "Rewarded for being stalwart enough to see the end.", "A dedication for someone strong enough to brave the the hellish depths. Did you find it satisfying?"], // get to wave 10
+        ["Baby Steps", "a11_panel", false, "Rewarded for breaking ground on your journey.", "A journey of a thousand waves begins with...?"], // see a new wave for the first time
+        ["Having a Bad Time", "a9_panel", false, "Rewarded for tasting the dirt of utter defeat.", "It's a beautiful day outside. Birds are singing, flowers are blooming..."], // die on the first wave
+        ["Unionized", "a12_panel", false, "Rewarded for overcoming a bigger obstacle.", "Are villainous bosses better or worse than normal ones?"], // defeat a boss for the first time
+        ["Skeptic", "a14_panel", false, "Rewarded for becoming a scourge of the skies.", "Obviously, UFOs don't exist. These are just disguised debris, but they don't have any life or bomb pieces this time..."], // kill 100 UFOs in a single run
+        ["Atlas of Catalan", "a3_panel", false, "Rewarded for working towards your true goal (and fantastic wealth).", "Surely this is enough to advance the story...?"], // carry over 999 widgets
+        ["Skinner Box", "a16_panel", false, "Rewarded for indulging in a precious bounty.", "The most dangerous part of the game. Hopefully your temptations were rewarded."], // open a super mega loot box
+        ["Power Creep", "a15_panel", false, "Rewarded for holding an instrument of destruction.", "Well, the enemies also power creep you back so it's only fair right?"], // unlock all of a gun's passive and augment slots
+        ["Beehive Barrier", "a4_panel", false, "Rewarded for a defense that would never break, even if the world were turned upside down.", "If only it also reduced incoming damage to 10, then you'd be...?"], // shield over 100% max HP
+        ["Otterly Cursed", "a5_panel", false, "Rewarded for incredibly bad luck.", "This is one of those times you say things like ''wealth can't buy happiness''."], // explode more than 100 widgets in one attempt
+        ["Just a Flesh Wound", "a6_panel", false, "Rewarded for patching up many injuries.", "After all, your health comes first (even at the cost of levels)."], // buy 10 or more medkits in a single run
+        ["% HP Damage is OP", "a7_panel", false, "Rewarded for gaining the power to slay even the healthiest enemies.", "The culmination of 300 years of balancing."], // max level void dragon's blessing and ultravibrator
+        ["Touhou Reflexes", "a8_panel", false, "Rewarded for a show of impressive reflexes in the face of danger.", "You've seen some danmaku before, haven't you...?"], // cancel death 3 times in a row
+        ["Questionable Choice", "a10_panel", false, "Rewarded for embracing an unintentional item set.", "Who reads all this text anyway?"], // buy echolocator without any damage spells
+        ["Suzaku", "a2_panel", false, "Rewarded for expertise in the art of revival.", "Word out there is that phoenixes are pretty hot."], // revive with phoenix's tail 13 times
+        ["Zoltraak", "a13_panel", false, "Rewarded for mastery of basic spells.", "Basic attacks are enough for the goons of this era."], // crit 1000 times with Basic Attack Magic
+        ["Punish Me", "a17_panel", false, "Rewarded for one who has eaten countless hits to the face.", "I suppose it -does- look somewhat like a tank..."], // take 20000 damage in a single run
+        ["Minimalist", "a18_panel", false, "Rewarded for making do with absolutely nothing.", "Oh, someone has been cursed with boredom."], // defeat a boss without carrying any items
+        ["Broken Keyboard", "a19_panel", false, "Rewarded for a warrior who only needs one weapon.", "No, but really, why would you do this...?"], // defeat a boss without switching guns
+        ["Biblical Greed", "a20_panel", false, "Rewarded for taking home an immense amount of plunder.", "Greed may not be good, but it's not so bad either."], // exit a run with over 20 lootboxes
     ]
 
     public augmentWeights: number[][] = [
@@ -808,13 +808,13 @@ export class GlobalVariables {
         }
     }
 
-    getAchievementStatus(key: string): [string, string, boolean]{
+    getAchievementStatus(key: string): [string, string, boolean, string, string]{
         for(let n = 0; n < this.achievements.length; n++){
             if(this.achievements[n][0] == key){
                 return structuredClone(this.achievements[n]);
             }
         }
-        return ["default", "coin", true];
+        return ["default", "coin", true, "", ""];
     }
 
     hasAchievement(key: string){

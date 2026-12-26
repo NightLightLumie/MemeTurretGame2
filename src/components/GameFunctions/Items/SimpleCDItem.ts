@@ -53,7 +53,7 @@ export class SimpleCDItem extends Item{
                 this.value -= 0.025;
                 break;
             } case "Mandrake": {
-                this.owner.leech[1] += 2;
+                this.owner.leech[1] += 1.5;
                 this.upgradeCD(50);
                 break;
             } default: {

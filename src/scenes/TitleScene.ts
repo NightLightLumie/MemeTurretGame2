@@ -455,7 +455,7 @@ export class TitleScene extends BaseScene {
 //					this.masterData.loadGame();
 					this.musicTitle.stop();
 					console.log(this.masterData.skipcutscenes);
-					this.scene.start("ModeSelectScene", {gameData: this.masterData});
+					this.scene.start("CutsceneScene", {gameData: this.masterData});
 				});
 			});
 		}

@@ -81,7 +81,7 @@ export class UpgradeScene extends BaseScene {
 		this.background.setScale(1);
 		this.background.setDepth(0);
 
-		this.stageMusic = new Music(this,"m_loot",{volume:0.4});
+		this.stageMusic = new Music(this,"m_weaponscreen",{volume:0.4});
 		this.stageMusic.play();
 
 		this.achPanel = new AnnouncePanel(this,960,540,1);
@@ -745,7 +745,7 @@ export class UpgradeScene extends BaseScene {
 		this.sound.stopAll();
 		this.masterData.saveGame();
 		this.finalizeWeaponSelection();	
-		this.scene.start("GameScene", {gameData: this.masterData});
+		this.scene.start("ModeSelectScene", {gameData: this.masterData});
 	}
 	
 }

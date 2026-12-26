@@ -8,7 +8,7 @@ export class SimpleParticle extends Effect {
     private timer: number[];
     private spin: number;
     private v: number[];
-    constructor(scene: BaseScene, x: number, y: number, size: number = 200, sc: number[] = [1,1], alp: number[] = [1,1], color: number = 0xFFFFFF, time: number = 2000, spin: number = 360, v: number[] = [0,-800], sprsc: number[] = [1,1]){
+    constructor(scene: BaseScene, x: number, y: number, size: number = 200, sc: number[] = [1,1], alp: number[] = [1,1], color: number = 0xFFFFFF, time: number = 2000, spin: number = 360, v: number[] = [0,-800], sprsc: number[] = [1,1], skew: number[] = [1,1]){
         super(scene,x,y);
         this.spr = this.scene.add.rectangle(0,0,size,size,color,alp[0]);
         this.scaling = sc;

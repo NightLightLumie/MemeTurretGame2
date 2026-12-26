@@ -19,8 +19,8 @@ export class LootScene extends BaseScene{
     private tOff: number = 0;
     private bkg: Phaser.GameObjects.Image;
     private state: string = "waiting";
-    private waitTime: number[] = [1000,1000];
-    private genTime: number[];
+    private waitTime: [number,number] = [1000,1000];
+    private genTime: [number,number];
     private displayBars: AugmentDisplayBar[];
     private xps: number = 960;
     private yps: number = 840;
@@ -28,7 +28,7 @@ export class LootScene extends BaseScene{
     private skip: boolean = false;
     private blinkRect: Phaser.GameObjects.Rectangle;
     private stageMusic: Phaser.Sound.WebAudioSound;
-    private flashTimer: number[] = [0,0];
+    private flashTimer: [number,number] = [0,0];
     private effectLayer: Phaser.GameObjects.Container;
     private effectList: Effect[];
     public achScreen: AnnouncePanel;
@@ -90,7 +90,7 @@ export class LootScene extends BaseScene{
         if(this.blinkRect){
             this.blinkRect?.destroy();
         }
-        this.flashTimer = [];
+        this.flashTimer = [0,0];
         this.blinkRect = this.add.rectangle(960, 540, this.W*1.25, this.H*1.25, 0);
         this.blinkRect.setOrigin(0.5,0.5);
         this.blinkRect.setDepth(999);

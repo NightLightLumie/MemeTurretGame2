@@ -342,7 +342,7 @@ export class GlobalVariables {
         ["Long Bolts", 0.075],
         ["Clearance", 0.03],
         ["Shear", 0.075],
-        ["Otter Space", 0.015],
+        ["Otter Space", 0.0125],
         ["Quality and Quantity", 0.075],
         ["Domination", 0.02],
         ["Havoc", 0.03],
@@ -350,12 +350,14 @@ export class GlobalVariables {
         ["Hibachi", 0.03],
         ["Against the Flow", 0.02],
         ["Radical no.212", 0.015],
-        ["Blueshift", 0.0125],
+        ["Blueshift", 0.01],
         ["NTR Dogma", 0.03],
         ["Indecency", 0.02],
         ["Bodega Blast", 0.03],
         ["Prepackaged", 0.02],
         ["Piercing Flame", 0.02],
+        ["Ananta Ammo", 0.05],
+        ["Deconstruction", 0.0125],
     ]);
 
     public side: WeaponEntry;

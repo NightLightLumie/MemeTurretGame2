@@ -890,16 +890,16 @@ export class GameScene extends BaseScene {
 			this.dropSuperMaxBox();
 			return;
 		} else {
-			switch(this.masterData.makeBox(this.difficulty)){
-				case 0: {
-					this.dropNormalBox();
-					return;
-				} case 999: {
+			let n = this.masterData.makeBox(this.difficulty);
+			switch(n){
+				case 999: {
 					this.dropMaxBox();
 					return;
 				} case 9999: {
 					this.dropSuperMaxBox();
 					return;
+				} default: {
+					this.dropNormalBox(n)
 				}
 			}
 		}
@@ -918,10 +918,13 @@ export class GameScene extends BaseScene {
 		this.addPlayerEffect(new TextEffect(this,this.player.x-100+(Math.random()*200),this.player.y-100+(Math.random()*200),"Found " + n + " widgets!!!", "aqua", 80, true, "white", 1500,50, 3, 0));
 	}
 
-	dropNormalBox(){
+	dropNormalBox(quality: number = 0){
+		if(quality > 5){
+			quality = 5
+		}
 		this.playSound("dropbox", 0.5);
 		this.addPlayerEffect(new TextEffect(this,this.player.x,this.player.y,"Loot Box Obtained!", "yellow", 60, true, "white", 1200,50, 2, 0));
-		this.tempBoxes.push(0);
+		this.tempBoxes.push(quality);
 	}
 
 	dropMaxBox(){

@@ -37,7 +37,7 @@ export class AchievementDisplayPanel extends Phaser.GameObjects.Container {
         this.achOver.setAlpha(0);
         this.achImage.setScale(1.5);
         this.achOver.setScale(1.5);
-        this.fadeTimer = [1000,1000];
+        this.fadeTimer = [500,500];
 
         this.panel = this.scene.add.rectangle(960-425,600,810+40,420);
         this.panel.setOrigin(0,0);
@@ -71,6 +71,10 @@ export class AchievementDisplayPanel extends Phaser.GameObjects.Container {
                 this.achOver.setAlpha(0.5*(this.fadeTimer[0]/this.fadeTimer[1])); 
             }
         }
+    }
+
+    refresh(){
+        this.achList = structuredClone(this.scene.masterData.achievements);
     }
 
     forward(){

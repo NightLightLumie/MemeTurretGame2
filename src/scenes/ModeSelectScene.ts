@@ -6,6 +6,7 @@ import { Button } from "@/components/WeaponFunctions/Button";
 import { AchievementDisplayPanel } from "@/components/Graphics/AchievementDisplayPanel";
 import { Effect } from "@/components/Graphics/Effect";
 import { SimpleParticle } from "@/components/Graphics/SimpleParticle";
+import { AnnouncePanel } from "@/components/Graphics/AnnouncePanel";
 
 export class ModeSelectScene extends BaseScene {
 	private bkg: Phaser.GameObjects.Image;
@@ -42,6 +43,8 @@ export class ModeSelectScene extends BaseScene {
 	private genTime: [number,number] = [1000,1000];
 	private effectLayer: Phaser.GameObjects.Container;
 	private title: Phaser.GameObjects.Text;
+
+	private achScreen: AnnouncePanel;
 
 	constructor() {
 		super({ key: "ModeSelectScene" });
@@ -116,6 +119,15 @@ export class ModeSelectScene extends BaseScene {
 		this.add.existing(this.storym);
 		this.add.existing(this.endlessm);
 
+		this.achScreen = new AnnouncePanel(this,960,540,1);
+		this.add.existing(this.achScreen);
+		this.achScreen.setDepth(30);
+
+		this.masterData.achievementQueue.forEach((acq) => {
+			this.achScreen.queueAchievement(this.masterData.achieve(acq));
+		});
+		this.acScreen.refresh();
+
 		this.fscreen = new Phaser.GameObjects.Rectangle(this,960,540,1960,1120,0x000000,1);
 		this.fscreen.setAlpha(0);
 		this.fscreen.setOrigin(0.5,0.5);
@@ -164,6 +176,8 @@ export class ModeSelectScene extends BaseScene {
 		} else {
 			this.arrow.setVisible(false);
 		}
+
+		this.achScreen.update(time,delta);
 
 		if(this.ending){
 			return;
@@ -220,6 +234,10 @@ export class ModeSelectScene extends BaseScene {
 			this.progressTimer[0] = this.progressTimer[1];
 			this.title.setVisible(true);
 		} else {
+			if(!this.masterData.hasAchievement("Vanity")){
+				this.achScreen.queueAchievement(this.masterData.achieve("Vanity"));
+				this.acScreen.refresh();
+			}
 			this.showingAchievements = true;
 			this.bkg.setTexture("modebkg_ach");
 			this.storym.hide();

@@ -161,7 +161,8 @@ const images: Image[] = [
 	image('ui/a20_panel', 'a20_panel'),
 	image('ui/a21_panel', 'a21_panel'),
 	image('ui/a22_panel', 'a22_panel'),
-
+	image('ui/a23_panel', 'a23_panel'),
+	
 	//item shop
 	image('ui/itemframeback', 'itemframeback'),
 	image('ui/itemshop', 'itemshop'),

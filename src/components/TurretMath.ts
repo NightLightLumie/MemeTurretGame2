@@ -89,6 +89,16 @@ export function randomSign(): number{
     }
 }
 
+export function maxFrom(n: number[]): number{
+    let m = Phaser.Math.MIN_SAFE_INTEGER;
+    n.forEach((nx) => {
+        if(nx > m) {
+            m = nx;
+        }
+    });
+    return m;
+}
+
 /*
 export function findSignedTurn(ang: number){ // returns signed, if + you need to turn in a positive direction
     if(((ang > 0) && (this.vangle > 0)) || ((ang <= 0) && (this.vangle <= 0))){

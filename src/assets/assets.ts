@@ -138,6 +138,7 @@ const images: Image[] = [
 	image('ui/passiveback', 'passiveback'),
 	image('ui/augboxwhite', 'augboxwhite'),
 	image('ui/reticle', 'reticle'),
+	image('ui/locked_achievement', 'locked_achievement'),
 	image('ui/a1_panel', 'a1_panel'),
 	image('ui/a2_panel', 'a2_panel'),
 	image('ui/a3_panel', 'a3_panel'),
@@ -158,6 +159,8 @@ const images: Image[] = [
 	image('ui/a18_panel', 'a18_panel'),
 	image('ui/a19_panel', 'a19_panel'),
 	image('ui/a20_panel', 'a20_panel'),
+	image('ui/a21_panel', 'a21_panel'),
+	image('ui/a22_panel', 'a22_panel'),
 
 	//item shop
 	image('ui/itemframeback', 'itemframeback'),

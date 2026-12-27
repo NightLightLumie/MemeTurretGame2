@@ -1,7 +1,8 @@
 import { WeaponParams } from "./WeaponFunctions/WeaponOperator";
 import { WeaponButton } from "./WeaponFunctions/WeaponButton";
-import { Armory } from "./WeaponFunctions/Armory";
-import { WeaponEntry, Augment, PassiveAbility, TempSave } from "./DataTypes";
+import { Armory, GUN_ID_MIN } from "./WeaponFunctions/Armory";
+import { WeaponEntry, Augment, PassiveAbility, TempSave, includesProperty, WeaponEntryList, NumberList, AchEntry, AchList } from "./DataTypes";
+import { maxFrom } from "./TurretMath";
 
 export interface ItemParams{
     id: number;
@@ -15,7 +16,7 @@ export interface ItemParams{
 
 export class GlobalVariables {
 
-    public version: string = "alpha_0.1.2";
+    public version: string = "alpha_0.1.3";
     public curGunID: number = -999999999;
     public inv: Armory;
     public maxAugOverLevel: number = 13;
@@ -27,6 +28,8 @@ export class GlobalVariables {
     public quickplay: boolean;
 
     public earnedAchievements: string[] = [];
+
+    public achievementQueue: string[] = [];
 
     public globalTotals: {
         kills: number;
@@ -124,25 +127,27 @@ export class GlobalVariables {
 
     public achievements: [string,string,boolean,string,string][] = [
         ["Challenger Deep", "a1_panel", false, "Rewarded for being stalwart enough to see the end.", "A dedication for someone strong enough to brave the the hellish depths. Did you find it satisfying?"], // get to wave 10
-        ["Baby Steps", "a11_panel", false, "Rewarded for breaking ground on your journey.", "A journey of a thousand waves begins with...?"], // see a new wave for the first time
-        ["Having a Bad Time", "a9_panel", false, "Rewarded for tasting the dirt of utter defeat.", "It's a beautiful day outside. Birds are singing, flowers are blooming..."], // die on the first wave
-        ["Unionized", "a12_panel", false, "Rewarded for overcoming a bigger obstacle.", "Are villainous bosses better or worse than normal ones?"], // defeat a boss for the first time
-        ["Skeptic", "a14_panel", false, "Rewarded for becoming a scourge of the skies.", "Obviously, UFOs don't exist. These are just disguised debris, but they don't have any life or bomb pieces this time..."], // kill 100 UFOs in a single run
-        ["Atlas of Catalan", "a3_panel", false, "Rewarded for working towards your true goal (and fantastic wealth).", "Surely this is enough to advance the story...?"], // carry over 999 widgets
-        ["Skinner Box", "a16_panel", false, "Rewarded for indulging in a precious bounty.", "The most dangerous part of the game. Hopefully your temptations were rewarded."], // open a super mega loot box
-        ["Power Creep", "a15_panel", false, "Rewarded for holding an instrument of destruction.", "Well, the enemies also power creep you back so it's only fair right?"], // unlock all of a gun's passive and augment slots
-        ["Beehive Barrier", "a4_panel", false, "Rewarded for a defense that would never break, even if the world were turned upside down.", "If only it also reduced incoming damage to 10, then you'd be...?"], // shield over 100% max HP
-        ["Otterly Cursed", "a5_panel", false, "Rewarded for incredibly bad luck.", "This is one of those times you say things like ''wealth can't buy happiness''."], // explode more than 100 widgets in one attempt
-        ["Just a Flesh Wound", "a6_panel", false, "Rewarded for patching up many injuries.", "After all, your health comes first (even at the cost of levels)."], // buy 10 or more medkits in a single run
-        ["% HP Damage is OP", "a7_panel", false, "Rewarded for gaining the power to slay even the healthiest enemies.", "The culmination of 300 years of balancing."], // max level void dragon's blessing and ultravibrator
-        ["Touhou Reflexes", "a8_panel", false, "Rewarded for a show of impressive reflexes in the face of danger.", "You've seen some danmaku before, haven't you...?"], // cancel death 3 times in a row
-        ["Questionable Choice", "a10_panel", false, "Rewarded for embracing an unintentional item set.", "Who reads all this text anyway?"], // buy echolocator without any damage spells
-        ["Suzaku", "a2_panel", false, "Rewarded for expertise in the art of revival.", "Word out there is that phoenixes are pretty hot."], // revive with phoenix's tail 13 times
-        ["Zoltraak", "a13_panel", false, "Rewarded for mastery of basic spells.", "Basic attacks are enough for the goons of this era."], // crit 1000 times with Basic Attack Magic
+        ["Baby Steps", "a2_panel", false, "Rewarded for breaking ground on your journey.", "Honestly, it's impressive to even play past the tutorial."], // see a new wave for the first time
+        ["Having a Bad Time", "a3_panel", false, "Rewarded for tasting the dirt of utter defeat.", "It's a beautiful day outside. Birds are singing, flowers are blooming..."], // die on the first wave
+        ["Unionized", "a4_panel", false, "Rewarded for overcoming a bigger obstacle.", "Bosses are a despised type of person these days, but are villainous bosses better or worse than normal ones? "], // defeat a boss for the first time
+        ["Skeptic", "a5_panel", false, "Rewarded for becoming a scourge of the skies.", "Obviously, UFOs don't exist. These are just disguised debris, but they don't have any life or bomb pieces this time..."], // kill 100 UFOs in a single run
+        ["Atlas of Catalan", "a6_panel", false, "Rewarded for working towards your true goal (and fantastic wealth).", "Surely this is enough to advance the story...? I wonder how many dragons and kobolds it took to make all of these."], // carry over 999 widgets
+        ["Skinner Box", "a7_panel", false, "Rewarded for indulging in a precious bounty.", "The most dangerous part of the game. Hopefully your temptations were rewarded. Don't gamble, kids."], // open a super mega loot box
+        ["Power Creep", "a8_panel", false, "Rewarded for holding an instrument of destruction.", "Well, the enemies also power creep you back so it's only fair right?"], // unlock all of a gun's passive and augment slots
+        ["Beehive Barrier", "a9_panel", false, "Rewarded for a defense that would never break, even if the world were turned upside down.", "Shields are pretty strong in this game, but if only it also reduced incoming damage to 10, then you'd be...?"], // shield over 100% max HP
+        ["Otterly Cursed", "a10_panel", false, "Rewarded for incredibly bad luck.", "Yes, it's actually pseudo-RNG, so you can just blame the algorithm if it makes you feel better."], // explode more than 100 widgets in one attempt
+        ["Just a Flesh Wound", "a11_panel", false, "Rewarded for patching up many injuries.", "After all, your health comes first (even at the cost of levels)."], // buy 10 or more medkits in a single run
+        ["% HP Damage is OP", "a12_panel", false, "Rewarded for gaining the power to slay even the healthiest enemies.", "The culmination of 300 years of balancing."], // max level void dragon's blessing and ultravibrator
+        ["Suzaku", "a13_panel", false, "Rewarded for expertise in the art of revival.", "Word out there is that phoenixes are pretty hot."], // revive with phoenix's tail 13 times
+        ["Questionable Choice", "a14_panel", false, "Rewarded for embracing an unintentional item set.", "Who reads all this text anyway? Just buy what looks the most fun."], // buy echolocator without any damage spells
+        ["Touhou Reflexes", "a15_panel", false, "Rewarded for a show of impressive reflexes in the face of danger.", "You've seen some danmaku before, haven't you...?"], // cancel death 3 times in a row
+        ["Zoltraak", "a16_panel", false, "Rewarded for mastery of basic spells.", "Basic attacks are enough for the goons of this era."], // crit 1000 times with Basic Attack Magic
         ["Punish Me", "a17_panel", false, "Rewarded for one who has eaten countless hits to the face.", "I suppose it -does- look somewhat like a tank..."], // take 20000 damage in a single run
-        ["Minimalist", "a18_panel", false, "Rewarded for making do with absolutely nothing.", "Oh, someone has been cursed with boredom."], // defeat a boss without carrying any items
-        ["Broken Keyboard", "a19_panel", false, "Rewarded for a warrior who only needs one weapon.", "No, but really, why would you do this...?"], // defeat a boss without switching guns
+        ["Minimalist", "a18_panel", false, "Rewarded for making do with absolutely nothing.", "Oh, you're that type of player. Remember to take a shower and hydrate."], // defeat a boss without carrying any items
+        ["Broken Keyboard", "a19_panel", false, "Rewarded for a warrior who only needs one weapon.", "No, but really, why would you do this...? Just go play the first game at this point."], // defeat a boss without switching guns
         ["Biblical Greed", "a20_panel", false, "Rewarded for taking home an immense amount of plunder.", "Greed may not be good, but it's not so bad either."], // exit a run with over 20 lootboxes
+        ["Repeat Customer", "a21_panel", false, "Rewarded to someone who has taken a shine to the game.", "Now, you have something to lose if it ever becomes back-incompatible. Just imagine, all those hours grinding, surely the dev would be careful, right...?"], // load the game
+        ["Time Traveler", "a22_panel", false, "Rewarded to someone who takes a leap into modernity.", "Gambling with your spent time is brave. Don't make a habit of it (but thanks for sticking around)!"], // load the game from an old version
     ]
 
     public augmentWeights: number[][] = [
@@ -726,6 +731,11 @@ export class GlobalVariables {
         let save: TempSave;
         let gl = structuredClone(this.inv.gunList);
         let sg = structuredClone(this.inv.soldGuns);
+        let df = structuredClone(this.inv.defaultGuns);
+        let ach: AchEntry[] = [];
+        this.achievements.forEach((ac) => {
+            ach.push({name: ac[0], unlocked: ac[2]});
+        })
         save = {
             version: this.version,
             curGunID: this.curGunID,
@@ -733,10 +743,12 @@ export class GlobalVariables {
             lootBoxes: structuredClone(this.lootBoxes),
             money: this.money,
             widgets: this.widgets,
+            defaultGunValues: Array.from(df.values()),
             gunListKeys: Array.from(gl.keys()),
             gunListValues: Array.from(gl.values()),
             soldGunKeys: Array.from(sg.keys()),
-            soldGunValues: Array.from(sg.values()), 
+            soldGunValues: Array.from(sg.values()),
+            achievements: ach, 
         }
 
         let savestring = JSON.stringify(save);
@@ -746,16 +758,17 @@ export class GlobalVariables {
     loadGame(){
         const mySave = localStorage.getItem("memeturretsave2");
         if(mySave != null){
+            const parsedata = JSON.parse(mySave);
             try {
-                const parsedata = JSON.parse(mySave);
                 const save = TempSave.parse(parsedata);
                 this.parseSave(save);
             } catch {
-                console.log("Attempted to load inadequate savedata.");
+                console.log("Save data is incompatible. Attempting to recover...");
                 try{
-                    localStorage.removeItem("memeturretsave2");
+                    this.parseUnsafeSave(parsedata);
                 } catch {
-                    console.log("Attempted to remove invalid data.");
+                    console.log("Could not recover data. Clearing invalid data.");
+                    this.clearBadData();
                 }
             }
         }
@@ -778,12 +791,8 @@ export class GlobalVariables {
 
     parseSave(data: TempSave){
         if(data.version != this.version){
-            console.log("Tried to load different save version.");
-            try{
-                localStorage.removeItem("memeturretsave2");
-            } catch {
-                console.log("Attempted to remove invalid data.");
-            }
+            console.log("Tried to load different save version. Attempting to recover...");
+            this.parseUnsafeSave(data);
             return;
         }
 
@@ -797,15 +806,343 @@ export class GlobalVariables {
 
         let sk = data.soldGunKeys;
         let sv = data.soldGunValues;
+        let dfv = data.defaultGunValues;
         this.inv.gunList = new Map();
         for(let ng = 0; ng < gk.length; ng++){
-            this.inv.gunList.set(gk[ng], gv[ng]);
-            
+            this.generateGunByEntry(gv[ng],gk[ng]);
         }
         this.inv.soldGuns = new Map();
         for(let ns = 0; ns < sk.length; ns++){
-            this.inv.gunList.set(sk[ns], sv[ns]);
+            this.generateSoldGunByEntry(sv[ns], sk[ns]);
         }
+        dfv.forEach((dff) => {
+            this.inv.alterDefaultGun(dff);
+        });
+        let acv = data.achievements;
+        this.loadAchievements(acv);
+        if(!this.hasAchievement("Repeat Customer")){
+            this.queueAchievement("Repeat Customer");
+        }
+        this.checkForQueuedAchievement();
+
+    }
+
+    loadAchievements(list: AchEntry[]){
+        this.earnedAchievements = [];
+        list.forEach((lt) => {
+            if(lt.unlocked){
+                this.achieve(lt.name);
+            }
+        });
+    }
+
+    clearBadData(){
+        try{
+            localStorage.removeItem("memeturretsave2");
+            console.log("Deleting bad save data...");
+        } catch {
+            console.log("Attempted to remove invalid data.");
+        }
+    }
+
+    parseUnsafeSave(data: Object){
+        if(includesProperty(data,'version')){
+            if(typeof data.version === 'string'){
+                console.log("Attempting to recover save data... Old version: " + data.version);
+            } else {
+                console.log("Unrecoverable save data with invalid version entry.");
+                this.clearBadData();
+                return;
+            }
+        } else {
+            console.log("Unrecoverable save data with no version number.");
+            this.clearBadData();
+            return;
+        }
+
+        if(includesProperty(data,'boxCount')){
+            if(typeof data.boxCount === 'number'){
+                this.boxCount = data.boxCount;
+                console.log("Recovered loot box count: " + this.boxCount);
+            } else {
+                console.log("Current box count value invalid. Cannot load. ");
+            }
+        } else {
+            console.log("Cannot find current box count in data.");
+        }
+
+        if(includesProperty(data,'widgets')){
+            if(typeof data.widgets === 'number'){
+                this.widgets = data.widgets;
+                console.log("Recovered widgets:  " + this.widgets);
+            } else {
+                console.log("Widgets value invalid. Cannot load.");
+            }
+        } else {
+            console.log("Cannot find current widgets in data.");
+        }
+
+        if(includesProperty(data,'money')){
+            if(typeof data.money === 'number'){
+                this.money = data.money;
+                console.log("Recovered money: " + this.money);
+            } else {
+                console.log("Money value invalid. Cannot load.");
+            }
+        } else {
+            console.log("Cannot find current money in data.");
+        }
+        
+        if(includesProperty(data,'lootBoxes')){
+            try{ 
+                this.lootBoxes = NumberList.parse(data.lootBoxes); 
+                console.log("Recovered lootboxes: " + this.lootBoxes.toString());
+            }
+            catch {
+                console.log("Lootbox list invalid. Cannot load.")
+            }
+        } else {
+            console.log("Cannot find list of lootboxes in data.");
+        }
+
+        if(includesProperty(data,'achievements')){
+            let acl: AchEntry[] = [];
+            try{ 
+                acl = AchList.parse(data.achievements); 
+                console.log("Recovered achievements: " + acl.toString());
+            }
+            catch {
+                console.log("Achievement list invalid. Cannot load.")
+            }
+            this.loadAchievements(acl);
+        } else {
+            console.log("Cannot find list of achievements in data.");
+        }
+
+        let c1 = false;
+        let gk: number[] = [];
+        let gv: WeaponEntryList = [];
+        if(includesProperty(data,'gunListKeys')){
+            try{ 
+                gk = NumberList.parse(data.gunListKeys); 
+                console.log("Recovered gun list keys: " + gk.toString());
+            }
+            catch{ 
+                console.log("Gun key entries corrupted, cannot load.");
+            }
+        } else {
+            console.log("Cannot find keys for gun entries. Will try to generate...");
+        }
+        if(includesProperty(data,'gunListValues')){
+            try{ 
+                c1 = true;
+                gv = WeaponEntryList.parse(data.gunListValues);
+                console.log("Recovered gun entry data " + gv.toString());
+            }
+            catch{ 
+                console.log("Gun list entries corrupted, cannot load.");
+                c1 = false;
+            }
+        } else {
+            console.log("Cannot find list of gun entries. Gun list cannot be loaded.");
+        }
+        let max1 = GUN_ID_MIN;
+        if(c1){
+            if(gv.length > 0){
+                this.inv.gunList = new Map();
+                console.log("Loading recovered gun entry data...");
+                max1 = this.recoverGuns(gv, gk);
+            }
+        }
+
+        let c2 = false;
+        let sk: number[] = [];
+        let sv: WeaponEntryList = [];
+        if(includesProperty(data,'soldGunKeys')){
+            try{ 
+                sk = NumberList.parse(data.soldGunKeys); 
+                console.log("Recovered sold gun keys: " + sk.toString());
+            }
+            catch{ 
+                console.log("Sold gun key entries corrupted, cannot load.");
+            }
+        } else {
+            console.log("Cannot find keys for sold gun entries. Will try to generate...");
+        }
+        if(includesProperty(data,'soldGunValues')){
+            try{ 
+                c2 = true;
+                sv = WeaponEntryList.parse(data.soldGunValues); 
+                console.log("Recovered sold gun entry data: " + sv.toString());
+            }
+            catch{ 
+                console.log("Sold gun list entries corrupted, cannot load.");
+                c2 = false;
+            }
+        } else {
+            console.log("Cannot find list of sold gun entries. Sold gun list cannot be loaded.");
+        }
+        let max2 = GUN_ID_MIN;
+        if(c2){
+            if(sv.length > 0){
+                this.inv.soldGuns = new Map();
+                console.log("Loading recovered sold gun data...");
+                max2 = this.recoverSoldGuns(gv, gk);
+            }
+        }
+
+        let c3 = false;
+        let dfa: WeaponEntryList = [];
+        if(includesProperty(data,'defaultGunValues')){
+            try{ 
+                dfa = WeaponEntryList.parse(data.defaultGunValues);
+                c3 = true;
+                console.log("Recovered default gun data: " + dfa.toString());
+            }
+            catch{ 
+                console.log("Default gun entries corrupted, cannot load.");
+                c3 = false;
+            }
+        } else {
+            console.log("Cannot find keys for default gun entries.");
+        }
+        let max3 = GUN_ID_MIN;
+        if(c3){
+            if(dfa.length > 0){
+                console.log("Loading recovered default gun data...");
+                max3 = this.recoverDefaultGuns(dfa);
+            }
+        }
+
+        if(includesProperty(data, 'curGunID')){
+            if(typeof data.curGunID === 'number'){
+                this.curGunID = data.curGunID;
+                console.log("Found current gun ID: " + this.curGunID);
+            } else {
+                console.log("Cannot find current gun entry index. Will try to generate...");
+                this.curGunID = maxFrom([max1, max2, max3]);
+            }
+        } else {
+            console.log("Cannot find current gun entry index. Will try to generate...");
+            this.curGunID = maxFrom([max1, max2, max3]);
+        }
+        if(!this.hasAchievement("Repeat Customer")){
+            this.queueAchievement("Repeat Customer");
+        }
+        if(!this.hasAchievement("Time Traveler")){
+            this.queueAchievement("Time Traveler");
+        }
+        this.checkForQueuedAchievement();
+    }
+
+    checkForQueuedAchievement(){
+        if(this.widgets > 999){
+			if(!this.hasAchievement("Atlas of Catalan")){
+				this.queueAchievement("Atlas of Catalan");
+			}
+		}
+
+        let check = Array.from(this.inv.gunList.values());
+        let found = false;
+        for(let n = 0; n < check.length; n++){
+            let augcheck = true;
+            let psvcheck = true;
+            if(check[n].augs.length >= 4){
+                check[n].augs.forEach((ag) => {
+                    if(ag.maxlv < 13) {
+                        augcheck = false;
+                    }
+                });
+            } else {
+                augcheck = false;
+            }
+            check[n].passives.forEach((psv) => {
+                if(!psv.activated) {
+                    psvcheck = false;
+                }
+            });
+            if(augcheck && psvcheck){
+                found = true;
+            }
+        }
+        if(found){
+			if(!this.hasAchievement("Power Creep")){
+				this.queueAchievement("Power Creep");
+			}
+        }
+    }
+
+    recoverGuns(entries: WeaponEntryList, keys: NumberList): number {
+        let max: number = GUN_ID_MIN;
+        let compare: number = GUN_ID_MIN;
+        if(keys.length != entries.length){
+            entries.forEach((e) => {
+                compare = this.generateGunByEntry(e,e.gID);
+                if(compare > max){
+                    max = compare;
+                }
+            }); // don't trust the key list
+        } else {
+            for(let n = 0; n < entries.length; n++){
+                this.generateGunByEntry(entries[n],keys[n]);
+                compare = keys[n];
+                if(compare > max){
+                    max = compare;
+                }
+            }
+        }
+        return max;
+    }
+
+    recoverSoldGuns(entries: WeaponEntryList, keys: NumberList): number {
+        let max: number = GUN_ID_MIN;
+        let compare: number = GUN_ID_MIN;
+        if(keys.length != entries.length){
+            entries.forEach((e) => {
+                compare = this.generateSoldGunByEntry(e,e.gID);
+                if(compare > max){
+                    max = compare;
+                }
+            }); // don't trust the key list
+        } else {
+            for(let n = 0; n < entries.length; n++){
+                this.generateSoldGunByEntry(entries[n],keys[n]);
+                compare = keys[n];
+                if(compare > max){
+                    max = compare;
+                }
+            }
+        }
+        return max;
+    }
+
+    recoverDefaultGuns(entries: WeaponEntryList){
+        let max: number = GUN_ID_MIN;
+        let compare: number = GUN_ID_MIN;
+        entries.forEach((e) => {
+            if(this.inv.alterDefaultGun(e)){
+                compare = e.gID;
+                if(compare > max){
+                    max = compare;
+                }
+            }
+        });
+        return max;
+    }
+
+
+    generateGunByEntry(we: WeaponEntry, gid: number): number{
+        let r = this.getNewParams(we.wID);
+        let ap: Augment[] = structuredClone(we.augs);
+        r.passives = structuredClone(we.passives);
+        return this.inv.storeNewGun(r,ap,gid);
+    }
+
+    generateSoldGunByEntry(we: WeaponEntry, gid: number): number{
+        let r = this.getNewParams(we.wID);
+        let ap: Augment[] = structuredClone(we.augs);
+        r.passives = structuredClone(we.passives);
+        return this.inv.storeSoldGun(r,ap,gid);
     }
 
     getAchievementStatus(key: string): [string, string, boolean, string, string]{
@@ -852,6 +1189,10 @@ export class GlobalVariables {
                 this.achievements[n][2] = b;
             }
         }
+    }
+
+    queueAchievement(n: string){
+        this.achievementQueue.push(n);
     }
 
     fixAugDescription(w: WeaponEntry){

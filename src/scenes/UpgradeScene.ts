@@ -158,12 +158,12 @@ export class UpgradeScene extends BaseScene {
 		this.augUI = new AugmentUI(this,0,0,this.buttonList[0].gID);
 		this.augUI.setDepth(99);
 
+		this.masterData.achievementQueue.forEach((ac) => {
+			this.achPanel.queueAchievement(this.masterData.achieve(ac));
+		});
+		this.masterData.achievementQueue = [];
+
 		this.fade(false, 200, 0x000000);
-		if(this.masterData.widgets > 999){
-			if(!this.masterData.hasAchievement("Atlas of Catalan")){
-				this.achPanel.queueAchievement(this.masterData.achieve("Atlas of Catalan"));
-			}
-		}
 	}
 
 	resetVariables(){

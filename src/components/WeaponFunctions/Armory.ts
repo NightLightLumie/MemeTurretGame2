@@ -8,6 +8,8 @@ export interface LootEntry{
 
 }
 
+export const GUN_ID_MIN = -999999999;
+
 export class Armory {
     public wlist: WeaponSlot[]; // do not push
     public gunList: Map<number,WeaponEntry>;
@@ -104,6 +106,18 @@ export class Armory {
         return gun.gID;
     }
 
+    storeSoldGun(wp: WeaponParams, auglist: Augment[], id: number): number{
+        let gun = {
+            gID: id,
+            wID: wp.type,
+            augs: structuredClone(auglist),
+            passives: structuredClone(wp.passives),
+        } satisfies WeaponEntry;
+        this.addSoldGun(gun.gID,gun);
+        //console.log("Stored additional gun: " + JSON.stringify(gun));
+        return gun.gID;
+    }
+
     generateSpecialAugment(wp: number, lv: number, mxlv: number, lvcap: number): Augment{
         if(this.reference.gunList.has(wp)){
             let xr = this.reference.gunList.get(wp);
@@ -126,6 +140,10 @@ export class Armory {
     addGun(i: number, w: WeaponEntry){
         this.gunList.set(i, w);
     }
+
+    addSoldGun(i: number, w: WeaponEntry){
+        this.soldGuns.set(i, w);
+    }
     
     updateAug(id: number, index: number, ref: Augment){
         if(this.gunList.has(id)) {
@@ -137,6 +155,21 @@ export class Armory {
             console.log("INVALID GUN FETCH ID: " + id);
             return;
         }
+    }
+
+    alterDefaultGun(w: WeaponEntry): boolean{
+        let found = false;
+        this.defaultGuns.forEach((df) => {
+            if(df.gID == w.gID){
+                df.augs = structuredClone(w.augs);
+                df.passives = structuredClone(w.passives);
+                found = true;
+            }
+        });
+        if(!found){
+            console.log("Could not match gun: " + w.gID + " to list of default guns.")
+        }
+        return found;
     }
 
     replaceAugs(id: number, ref: Augment[]){

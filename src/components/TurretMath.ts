@@ -1,32 +1,21 @@
-export function getAngleToward(obj: Phaser.GameObjects.Container | number[], target: Phaser.GameObjects.Container | number[]): number{
-    let p1 = [0,0];
-    let p2 = [0,0];
+//a smarter person would just use {x: number, y: number} as the input but i already wrote it and am too lazy to change it
+export function positionFromObject(obj: Phaser.GameObjects.Container | [number,number]): [number,number] {
     if(obj instanceof Phaser.GameObjects.Container){
-        p1 = [obj.x, obj.y];
+        return [obj.x, obj.y];
     } else {
-        p1 = obj;
+        return obj;
     }
-    if(target instanceof Phaser.GameObjects.Container){
-        p2 = [target.x, target.y];
-    } else {
-        p2 = target;
-    }
+}
+
+export function getAngleToward(obj: Phaser.GameObjects.Container | [number,number], target: Phaser.GameObjects.Container | [number,number]): number{
+    let p1 = positionFromObject(obj);
+    let p2 = positionFromObject(target);
     return Math.atan2((p2[1]-p1[1]),(p2[0]-p1[0]));
 }
 
-export function getDistance(obj: Phaser.GameObjects.Container | number[], target: Phaser.GameObjects.Container | number[]): number{
-    let p1 = [0,0];
-    let p2 = [0,0];
-    if(obj instanceof Phaser.GameObjects.Container){
-        p1 = [obj.x, obj.y];
-    } else {
-        p1 = obj;
-    }
-    if(target instanceof Phaser.GameObjects.Container){
-        p2 = [target.x, target.y];
-    } else {
-        p2 = target;
-    }
+export function getDistance(obj: Phaser.GameObjects.Container | [number,number], target: Phaser.GameObjects.Container | [number,number]): number{
+    let p1 = positionFromObject(obj);
+    let p2 = positionFromObject(target);
     return Math.sqrt(Math.pow(p2[0]-p1[0],2)+Math.pow(p2[1]-p1[1],2));
 }
 
@@ -98,6 +87,38 @@ export function maxFrom(n: number[]): number{
     });
     return m;
 }
+
+export function generateLightningPath(begin: Phaser.GameObjects.Container | [number,number], end: Phaser.GameObjects.Container | [number, number],
+    split: number, lateralVariance: number): [number,number][]{
+        let spos: [number, number] = positionFromObject(begin);
+        let epos: [number, number] = positionFromObject(end);
+        let a: number = getAngleToward(begin,end);
+        let dist: number = getDistance(begin,end);
+        let sdir: number = randomSign();
+        let count: number = Math.trunc(dist/split);
+        let space: number = dist/count;
+        //console.log("Generating " + count + " points with " + dist + " distance, and " + split + " spacing, adjusted to " + space);
+        let points: [number, number][] = [spos];
+        if(count <= 1){
+            points.push(epos);
+            return points;
+        } else {
+            for(let n = 0; n < (count-1); n++){
+                let newpoint: [number,number] = [spos[0]+((n+1)*space*Math.cos(a)), spos[1]+((n+1)*space*Math.sin(a))]; // make point at 1 space away from beginning
+                let distadj = randomSign()*Math.random()*space*0.75; // randomly shift points forward or back
+                newpoint[0] += distadj*Math.cos(a);
+                newpoint[1] += distadj*Math.sin(a);
+                let offs = Math.random()*sdir*lateralVariance; // randomly shift points perpendicularly
+                newpoint[0] += offs*Math.cos(a+(Math.PI/2));
+                newpoint[1] += offs*Math.sin(a+(Math.PI/2));
+                points.push(newpoint);
+                sdir *= -1;
+            }
+            points.push(epos);
+            return points;
+        }
+        //generate points
+    }
 
 /*
 export function findSignedTurn(ang: number){ // returns signed, if + you need to turn in a positive direction

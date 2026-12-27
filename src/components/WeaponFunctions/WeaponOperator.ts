@@ -35,6 +35,7 @@ export interface DotParams{
 }
 
 //element: 0 = phys, 1 = fire, 2 = thunder, 3 = poison/acid, 4 = ice, 5 = plasma
+// revamped: kinetic (neutral), thermal (2x to poison, ice), plasma (2x to ) 
 export interface WeaponParams{
     type: number; name: string; class: string; dmg: number; spd:number; rof: number; spcd: number[]; shots: number; pen: number, pcd: number; clip: number; load: number; width: number; rad: number;
     acc: number; arpen: number[]; crit: number[]; ele: string; btype: [string,number,number], onhit: number; weight: number; rarity: number; burst: number[]; dot: DotParams[]; 

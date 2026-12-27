@@ -15,6 +15,8 @@ import { ItemDisplay } from "./Graphics/ItemDisplay";
 import { DamageText } from "./Graphics/DamageText";
 import { Notifiable } from "./WeaponFunctions/Receiver";
 import { Fidgeter } from "./GameFunctions/Items/Fidgeter";
+import { LightningEffect } from "./Graphics/LightningEffect";
+import { randomSign } from "./TurretMath";
 
 const ACCELERATION = 350;
 const MAX_SPEED = 500;
@@ -144,6 +146,7 @@ implements Notifiable {
 	//public hp: number[] = [1000,1000];
 
 	public globalTickTimer: number[] = [250,250];
+	public nTimer: number[] = [2000,2000];
 
 	constructor(scene: GameScene, x: number, y: number) {
 		super(scene, x, y);
@@ -683,6 +686,16 @@ implements Notifiable {
 				this.globalTickTimer[0] += this.globalTickTimer[1];
 			}
 		}
+
+		/*
+		if(this.nTimer[0] > 0){
+			this.nTimer[0] -= delta;
+			if(this.nTimer[0] <= 0){
+				this.scene.addHitEffect(new LightningEffect(this.scene, this.x, this.y, [this.x+(randomSign()*(250+Math.random()*500)), this.y+(randomSign()*(250+Math.random()*500))]));
+				this.nTimer[0] = this.nTimer[1];
+			}
+		}
+		*/
 
 		if(this.curIFrames > 0){
 			this.curIFrames -= delta;

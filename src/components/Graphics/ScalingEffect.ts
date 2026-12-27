@@ -8,12 +8,13 @@ export class ScalingEffect extends Effect{
     private time: number;
     private maxTime: number;
     private spin: number;
-    private sc: number[];
-    private alp: number[];
+    private sc: [number, number];
+    private alp: [number, number];
     private scv: number;
     private alpv: number;
     private follow: boolean;
-    constructor(scene: GameScene, x: number, y: number, spr: string, time: number, angle: number, spin: number = 0, scale: number[] = [1,1], alpha: number[] = [1,1], options: string = ""){
+    private velocity: [number,number] = [0,0];
+    constructor(scene: GameScene, x: number, y: number, spr: string, time: number, angle: number, spin: number = 0, scale: [number, number] = [1,1], alpha: [number, number] = [1,1], options: string = ""){
         super(scene, x, y);
         this.scene = scene;
         this.sprite = this.scene.add.sprite(0,0,spr);
@@ -29,6 +30,10 @@ export class ScalingEffect extends Effect{
         this.sprite.setAlpha(this.alp[0]);
         this.sprite.setScale(this.sc[0]);
         this.parseOptions(options);
+    }
+
+    setVelocity(n: [number,number]){
+        this.velocity = n;
     }
 
     parseOptions(str: string){
@@ -56,6 +61,12 @@ export class ScalingEffect extends Effect{
             this.time = this.maxTime;
             this.deleteFlag = true;
         }
+
+        if((this.velocity[0] != 0) || (this.velocity[1] != 0)){
+            this.x += this.velocity[0] * d/1000;
+            this.y += this.velocity[1] * d/1000;
+        }
+
         this.angle += this.spin*(d/1000);
         this.sprite.setScale(this.sc[0]+((this.sc[1]-this.sc[0])*(this.time/this.maxTime))  );
         //this.sprite.setScale(this.sc[0]+(this.scv*d));

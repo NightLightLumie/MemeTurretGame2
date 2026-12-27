@@ -139,7 +139,7 @@ export class GlobalVariables {
         ["Just a Flesh Wound", "a11_panel", false, "Rewarded for patching up many injuries.", "After all, your health comes first (even at the cost of levels)."], // buy 10 or more medkits in a single run
         ["% HP Damage is OP", "a12_panel", false, "Rewarded for gaining the power to slay even the healthiest enemies.", "The culmination of 300 years of balancing."], // max level void dragon's blessing and ultravibrator
         ["Suzaku", "a13_panel", false, "Rewarded for expertise in the art of revival.", "Word out there is that phoenixes are pretty hot."], // revive with phoenix's tail 13 times
-        ["Questionable Choice", "a14_panel", false, "Rewarded for embracing an unintentional item set.", "Who reads all this text anyway? Just buy what looks the most fun."], // buy echolocator without any damage spells
+        ["Questionable Choice", "a14_panel", false, "Rewarded for embracing an unconventional item set.", "Who reads all this text anyway? Just buy what looks the most fun."], // buy echolocator without any damage spells
         ["Touhou Reflexes", "a15_panel", false, "Rewarded for a show of impressive reflexes in the face of danger.", "You've seen some danmaku before, haven't you...?"], // cancel death 3 times in a row
         ["Zoltraak", "a16_panel", false, "Rewarded for mastery of basic spells.", "Basic attacks are enough for the goons of this era."], // crit 1000 times with Basic Attack Magic
         ["Punish Me", "a17_panel", false, "Rewarded for one who has eaten countless hits to the face.", "I suppose it -does- look somewhat like a tank..."], // take 20000 damage in a single run

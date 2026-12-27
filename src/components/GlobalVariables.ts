@@ -147,7 +147,7 @@ export class GlobalVariables {
         ["Broken Keyboard", "a19_panel", false, "Rewarded for a warrior who only needs one weapon.", "No, but really, why would you do this...? Just go play the first game at this point."], // defeat a boss without switching guns
         ["Biblical Greed", "a20_panel", false, "Rewarded for taking home an immense amount of plunder.", "Greed may not be good, but it's not so bad either."], // exit a run with over 20 lootboxes
         ["Repeat Customer", "a21_panel", false, "Rewarded to someone who has taken a shine to the game.", "Now, you have something to lose if it ever becomes back-incompatible. Just imagine, all those hours grinding, surely the dev would be careful, right...?"], // load the game
-        ["Time Traveler", "a22_panel", false, "Rewarded to someone who takes a leap into modernity.", "Gambling with your spent time is brave. Don't make a habit of it (but thanks for sticking around)!"], // load the game from an old version
+        ["Time Traveler", "a22_panel", false, "Rewarded to someone who takes a leap into modernity.", "Gambling with your save file is brave. Don't make a habit of it (but thanks for sticking around)! At least it's not sacrificing the save data for a complete stranger, surely no one would do that..."], // load the game from an old version
     ]
 
     public augmentWeights: number[][] = [

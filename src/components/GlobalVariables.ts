@@ -370,6 +370,7 @@ export class GlobalVariables {
         ["Piercing Flame", 0.02],
         ["Ananta Ammo", 0.05],
         ["Deconstruction", 0.0125],
+        ["Yatai", 0.03],
     ]);
 
     public side: WeaponEntry;

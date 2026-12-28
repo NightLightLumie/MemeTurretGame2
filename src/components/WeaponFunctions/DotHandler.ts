@@ -22,7 +22,7 @@ export class DotInstance {
     private owner: Target;
     public deleteFlag: boolean = false;
 
-    private pen: number[] = [0,0]
+    private pen: [number, number] = [0,0]
     private slay: number = 0;
     private sfile: string;
 

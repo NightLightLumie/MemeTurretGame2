@@ -62,7 +62,7 @@ export class Bullet extends Phaser.GameObjects.Container{
     public pID: number = 0;
     private owner: Weapon;
 
-    public sprSc: number[] = [64,32];
+    public sprSc: [number, number] = [64,32];
 
     public scene: GameScene;
     public linkedBullets: Bullet[] = [];
@@ -77,7 +77,7 @@ export class Bullet extends Phaser.GameObjects.Container{
     private burst: boolean = false;
     private bonusDmg: number = 0;
     private bonusOnhit: number = 0;
-    private arpen: number[] = [0,0];
+    private arpen: [number, number] = [0,0];
     private slay: number = 1;
     public tags: string[];
     public logged: boolean = false;
@@ -158,7 +158,7 @@ export class Bullet extends Phaser.GameObjects.Container{
         }
     }
 
-    setSprite(s: string, spritesize: number[] = [64,32]){
+    setSprite(s: string, spritesize: [number, number] = [64,32]){
         this.spr.setTexture(s);
         this.sprSc = spritesize;
     }

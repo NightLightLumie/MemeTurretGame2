@@ -59,7 +59,7 @@ export class Carrier extends Target{
         this.initializeAngle();
         this.add(this.spr);
         this.add(this.sprTop);
-        this.hp = 35000;
+        this.hp = 50000;
         this.ofss = Math.random()*2*Math.PI; //random offset for oscillating motion
         this.tID = this.scene.getTargetID();
         this.radius = 235;
@@ -87,9 +87,9 @@ export class Carrier extends Target{
         this.unstackFactor = 5*(Math.abs(this.v));
         this.isBoss = true;
         this.damageScale = 0.5;
-        this.armor = [10,10];
+        this.armor = [10,25];
         if(this.difficulty >= 45){
-            this.armor = [25,40];
+            this.armor = [25,50];
         }
         if(this.difficulty > 50){
             this.armor[1] += (this.difficulty-50)*3;

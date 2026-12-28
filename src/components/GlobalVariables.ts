@@ -266,10 +266,10 @@ export class GlobalVariables {
          acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Wholesale", desc: "+60% total damage",activated:false}]}],
         [7, {type:7,name:"Ottertail",class:"smg", dmg: 235, spd: 22000, rof: 11, spcd: [500, 1000, 25, 10000], shots: 1, pen: 1, pcd: -999, clip: 42, load: 1.75, width: 1, rad: 1,
-         acc: 7.5, arpen: [5,0.20], crit: [0.001,1.75], ele: "plasma", btype: ["pbullet_teal", 64, 32], onhit: 0, weight: 0.15, rarity: 7, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
+         acc: 7.5, arpen: [5,0.20], crit: [0.001,1.75], ele: "plasma", btype: ["pbullet_teal_sm", 64, 40], onhit: 0, weight: 0.15, rarity: 7, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
         passives: [{name: "Romp", desc: "Hits from this weapon apply a stack of Romp. At 7 stacks, trigger to deal ", activated: true},
             {name: "Screwdriver", desc: "Alt-fire to shoot a rapid burst of 7 accurate shots.", activated: true},
-            {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp.", activated: false}
+            {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp. Triggering Romp restores 2 ammo to the magazine.", activated: false}
         ]}],
         [8, {type:8,name:"NTR-141",class:"pistol", dmg: 60, spd: 20000, rof: 16, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 21, load: 1, width: 1, rad: 1,
          acc: 2.5, arpen: [0,0], crit: [0.001,2.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.05, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 

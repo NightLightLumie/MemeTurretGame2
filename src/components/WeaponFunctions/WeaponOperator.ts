@@ -30,7 +30,7 @@ export interface DotParams{
 
     tags: string[];
     sound: string;
-    pen: number[];
+    pen: [number, number];
     slay: number;
 }
 
@@ -38,7 +38,7 @@ export interface DotParams{
 // revamped: kinetic (neutral), thermal (2x to poison, ice), plasma (2x to ) 
 export interface WeaponParams{
     type: number; name: string; class: string; dmg: number; spd:number; rof: number; spcd: number[]; shots: number; pen: number, pcd: number; clip: number; load: number; width: number; rad: number;
-    acc: number; arpen: number[]; crit: number[]; ele: string; btype: [string,number,number], onhit: number; weight: number; rarity: number; burst: number[]; dot: DotParams[]; 
+    acc: number; arpen: [number, number]; crit: [number, number]; ele: string; btype: [string,number,number], onhit: number; weight: number; rarity: number; burst: [number, number]; dot: DotParams[]; 
     augs: number[]; customaug: Augment; passives: PassiveAbility[];
 }
 
@@ -389,7 +389,9 @@ export class WeaponOperator{
                } else {
                     this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
                }
-               this.p.scene.addBullet(new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage*mult,w.pierce, w));
+               let b = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage*mult,w.pierce, w);
+               b.setSprite(w.bstring, w.bsize);
+               this.p.scene.addBullet(b);
                break; 
            } case 12: {} case 2: { //ANTIK, Zazamushi
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
@@ -464,10 +466,16 @@ export class WeaponOperator{
                         mm.curhits += w.pvalue[0];
                         mm.bop = true;
                         mm.drawsize+=0.15*w.pvalue[0];
+                        if(mm.curhits >= 7){
+                            if((!b.logged) && (w.pvalue[0] >= 2)){
+                                w.curAmmo += 2;
+                                b.logged = true;
+                            }
+                        }
                     }
                 } else {
-                    t.addStack(wp, {type: wp, damage: (wr.dmg*10)*(1+(0.25*w.specialStat))*t.getSlayFactor(w.slay), curhits: w.pvalue[0], maxhits: 7, image: this.p.scene.add.image(0,0,"stackcircle"),drawsize: 0.8+(0.15*(w.pvalue[0]-1)), bop: true,
-                    alpha: 1, sound: "stackexplode", explode:"hit_spark"});
+                    t.addStack(wp, {type: wp, damage: (wr.dmg*10)*(1+(0.25*w.specialStat)), curhits: w.pvalue[0], maxhits: 7, image: this.p.scene.add.image(0,0,"stackcircle"),drawsize: 0.8+(0.15*(w.pvalue[0]-1)), bop: true,
+                    alpha: 1, sound: "stackexplode", explode:"hit_spark", arpen: w.arpen, slay: w.slay});
                     //console.log("ADD STACK: ");
                     //console.log(t.stackLog);
                 }

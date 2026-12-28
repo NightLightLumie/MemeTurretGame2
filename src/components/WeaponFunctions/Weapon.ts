@@ -63,19 +63,19 @@ implements Notifiable {
     public augVars: number[];
     public augModifier: number[];
 
-    public arpen: number[] = [0,0];
+    public arpen: [number, number] = [0,0];
     public acc: number = 0;
 
     public specialStat: number = 0;
 
-    public crit: number[] = [0,0];
+    public crit: [number, number] = [0,0];
     public hitTracker: number[] = [0,0];
     public killTracker: number[] = [0,0];
     public conv: number = 0;
     public pvalue: number[] = [0,0,0,0,0,0];
     public width: number = 0;
     public blast: number = 0;
-    public burstData: number[] = [1,1];
+    public burstData: [number, number] = [1,1];
 
     public rof: number = 0;
 
@@ -96,7 +96,7 @@ implements Notifiable {
 
     public dtype: string = "physical";
     public bstring: string = "pbullet";
-    public bsize: number[] = [64,32];
+    public bsize: [number, number] = [64,32];
 
     public myBuffs: BuffState;
     public baseBuffState: BuffState;
@@ -423,8 +423,8 @@ implements Notifiable {
                 this.curAmmo = this.maxAmmo;
                 this.onHit = (this.wp.onhit*(1+(0.1*this.augVars[7])))+(3*this.augVars[7]);
                 this.maxLoad = (1/(1+(0.1*this.augVars[4])))*0.5*this.wp.load*1000;
-                this.bstring = "pbullet_teal_med";
-                this.bsize = [64,52];
+                this.bstring = "pbullet_teal_sm";
+                this.bsize = [64,40];
                 break;
             } case "Horumon": {
                 this.crit[0] += 0.2;

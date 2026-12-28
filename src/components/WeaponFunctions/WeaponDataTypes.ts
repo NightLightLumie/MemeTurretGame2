@@ -36,6 +36,8 @@ export interface DmgStack{
     curhits: number;
     maxhits: number;
     image: Phaser.GameObjects.Image;
+    arpen: [number,number];
+    slay: number;
     drawsize: number;
     bop: boolean;
     alpha: number;

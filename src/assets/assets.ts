@@ -189,6 +189,7 @@ const images: Image[] = [
 	image('characters/pbullet_b_big', 'pbullet_b_big'),
 	image('characters/pbullet_r_med', 'pbullet_r_med'),
 	image('characters/pbullet_teal', 'pbullet_teal'),
+	image('characters/pbullet_teal_sm', 'pbullet_teal_sm'),
 	image('characters/pbullet_teal_med', 'pbullet_teal_med'),
 	image('characters/super', 'super'),
 

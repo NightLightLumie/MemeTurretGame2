@@ -29,8 +29,10 @@ export class MiniThug extends Thug{
         this.ghosting = true;
         this.invuln = true;
         this.aCD = [0,350];
+        this.armor = [5,75];
+
         if(this.difficulty >= 40){
-            this.armor = [50,50];
+            this.armor = [25,150];
         }
     }
 

@@ -191,7 +191,7 @@ export class Target extends Phaser.GameObjects.Container{
             if(value.curhits >= value.maxhits) {
                 tmpr = value.curhits-value.maxhits;
                 value.image.setAlpha(1);
-                this.takeTypedDamage({amt: value.damage*(1+this.scene.player.bonusGunDamage), type: "stack", tags: ["gun", "stack", "truedamage"]},[20,20]);
+                this.takeTypedDamage({amt: value.damage*(1+this.scene.player.bonusGunDamage), type: "stack", tags: ["gun", "stack", "truedamage"]},[20,20], value.arpen, value.slay);
                 //console.log("boom");
                 this.scene.sound.play(value.sound,{volume: 1});
                 this.scene.addHitEffect(new BasicEffect(this.scene,"hit_spark",this.x,this.y,3,100,false,0,Math.random()*360, [randomSign(),randomSign()]));

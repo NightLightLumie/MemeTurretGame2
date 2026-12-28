@@ -96,10 +96,20 @@ Leviathan’s Lament: Blaster
 	Passive: Thunderous Blast – Bolts that do not deal a killing blow stop on the first enemy and burst into a devastating plasma burst after 1 second.
 	Passive: Collapsing Shot – Plasma bursts entirely ignore resistances.
 
+
+
 Eltanin: Sniper (railgun)
 	Passive: Starfire – Hits inflict a permanent damage over time effect dealing 1% max HP per second. Critical strikes increase the damage by 10%, stacking up to 10 times.
-	Passive: Alpha Draconis – Enemies are executed under 10% HP. Stacks with other executes.
+	Passive: Gamma Draconis – Enemies are executed under 15% HP. Stacks with other executes.
 	Passive: Empty Space – Starfire reduces regeneration effects by 95%.
+
+Asterism: Laser
+    Passive: Cosmic Ray Generator - Beam deals true damage and completely pierces enemies.
+    Passive: 
+    Passive: Thuban Tenebrae - Stacks up an execute on hit at 0.5% per second of continuous fire. 
+
+Eagle Sign: Blaster
+    Passive: 
 
 Azuraeus: Rifle
 	Passive: Blastblight – Hits explode for the same damage again.

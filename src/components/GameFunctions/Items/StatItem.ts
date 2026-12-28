@@ -30,7 +30,7 @@ export class StatItem extends Item{
                 this.owner.dmgCap = 0.25;
                 break;
             } case "Vaccine": {
-                this.owner.maxIFrames += 200;
+                this.owner.maxIFrames += 150;
                 break;
             } case "Disproportionation": {
                 this.owner.deferDamage += 0.2;
@@ -86,11 +86,11 @@ export class StatItem extends Item{
                 this.owner.dmgRes += 0.02;
                 break;
             } case "Light Dragon's Blessing": {
-                this.owner.dmgRes += 0.07;
+                this.owner.dmgRes += 0.08;
                 this.owner.dmgCap -= 0.0125;
                 break;
             } case "Vaccine": {
-                this.owner.maxIFrames += 40;
+                this.owner.maxIFrames += 20;
                 break;
             } case "Disproportionation": {
                 this.owner.deferDamage += 0.06;

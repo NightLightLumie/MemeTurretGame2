@@ -254,13 +254,13 @@ export class GlobalVariables {
          acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Timeless", desc: "+3 pellets and +1 flat rate of fire",activated:false}]}],
         [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 785, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2.5, width: 1, rad: 1,
-         acc: 0, arpen: [0,0], crit: [0.001,3], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.35, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0, arpen: [0,0], crit: [0.001,3], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Long Bolts", desc: "+40% crit chance",activated:false}]}],
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
          acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Clearance", desc: "Hits from this weapon have a 40% chance to deal damage twice.", activated: false}]}],
         [5, {type:5,name:"WS-Cropper",class:"lmg", dmg: 215, spd: 28000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 75, load: 2.75, rad: 1,
-         width: 1, acc: 7, arpen: [3,0], crit: [0.001,2.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.25, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         width: 1, acc: 7, arpen: [3,0], crit: [0.001,2.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.275, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Shear", desc: "+2 flat rate of fire, +1 flat pierce.",activated:false}]}],
         [6, {type:6,name:"LOSSNEN",class:"rocket", dmg: 1655, spd: 4500, rof: 1, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 2, load: 2.5, width: 1, rad: 320,
          acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
@@ -291,7 +291,7 @@ export class GlobalVariables {
          passives: [{name: "Beyond Tilt", desc: "Alt-fire to gain 40% fire rate for 6s.", activated: true}, {name: "Nimble", desc: "Base reload time decreased by 40%.", activated: false}]}
         ],
         [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.05, width: 1, rad: 1,
-        acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.2, rarity: 4, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
+        acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.2, rarity: 3, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
         passives: [{name: "Penetrating Blast", desc: "Alt-fire to consume all current ammo and fire a slug shot that explodes into an equivalent amount of shrapnel. Shrapnel has 1 bonus pierce and instantly refills the magazine after 5 kills.", activated: true}, 
             {name: "Hibachi", desc: "+4 flat clip size.", activated: false}]}
         ],
@@ -312,13 +312,13 @@ export class GlobalVariables {
             {name: "NTR Dogma", desc: "Firerate upgrades are twice as effective.", activated: false}, 
             {name: "Indecency", desc: "Gain +0.02 flat pierce per enemy killed, up to +2 total. Resets on weapon switch.", activated: false}]}],
         [16, {type:16,name:"Lawson 108",class:"rocket", dmg: 2265, spd: 6000, rof: 0.8, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 6, load: 1.75, width: 1, rad: 360,
-         acc: 0.065, arpen: [25,0.15], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.4, rarity: 4, burst:[1,1], dot: [], augs: [0,1,0,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0.065, arpen: [25,0.15], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.4, rarity: 5, burst:[1,1], dot: [], augs: [0,1,0,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Force Multiplier", desc: "Direct hit upgrades are three times as effective.",activated:true},
             {name: "Bodega Blast", desc: "+150 flat blast radius. Gain +0.05% damage per 1 blast radius.",activated:false},
             {name: "Prepackaged", desc: "+10% damage resistance while deployed.",activated:false}]}],
-        [17, {type:17,name:"ELDIG",class:"assault", dmg: 315, spd: 15000, rof: 3.25, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 32, load: 1.8, width: 1, rad: 1,
-         acc: 3.25, arpen: [5,0], crit: [0.001,1.75], ele: "fire", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.175, rarity: 3, burst:[1,1], dot: [{
-            key: "ELDIG", initTicks: 3*4, maxTicks: 6*4, initDamage: 180*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 180*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], 
+        [17, {type:17,name:"ELDIG",class:"assault", dmg: 425, spd: 15000, rof: 3.25, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 32, load: 1.8, width: 1, rad: 1,
+         acc: 3.25, arpen: [5,0], crit: [0.001,1.75], ele: "fire", btype: ["pbulletr_med", 64, 52], onhit: 0, weight: 0.225, rarity: 4, burst:[1,1], dot: [{
+            key: "ELDIG", initTicks: 3*4, maxTicks: 6*4, initDamage: 165*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 165*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], 
             augs: [0,1,1,0, 1,1,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Slow Burn", desc: "Firerate upgrades are half as effective, but damage upgrades are 50% more effective. +200 flat damage.", activated: true},
             {name: "Piercing Flame", desc: "Fires in a 2-round burst. Bullets completely pierce burning targets.", activated: false}]}],
@@ -327,6 +327,11 @@ export class GlobalVariables {
          passives: [{name: "Lamia", desc: "Each firerate upgrade also grants 0.05 flat pierce.", activated: true}, 
             {name: "Ananta Ammo", desc: "Bullets deal flat on-hit damage equal to 100% of your magazine size.", activated: false}, 
             {name: "Deconstruction", desc: "Disables all other passives. Damage, fire rate, pierce, reload speed and magazine size are doubled.", activated: false}]}],
+        [19, {type:19,name:"TJi v8 'Kushiyaki'",class:"sniper", dmg: 790, spd: 24000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 4.5, pcd: -999, clip: 12, load: 2.35, width: 1, rad: 1,
+         acc: 1, arpen: [0,0], crit: [0.001,3], ele: "fire", btype: ["pbullet_r_med", 64, 52], onhit: 0, weight: 0.275, rarity: 3, burst:[1,1], dot: [{
+            key: "TJi v8 'Kushiyaki'", initTicks: 3*4, maxTicks: 3*4, initDamage: 80*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 80*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], augs: [0,1,0,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, 
+         passives: [{name: "Horumon", desc: "+20% crit chance. Crit damage augments also increase base damage by 1% per level.", activated: true}, 
+            {name: "Yatai", desc: "Crits return 1 ammo to the magazine on hit, activates once per bullet.", activated: false}]}],
         /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
         acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 41, weight: 0.15, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 

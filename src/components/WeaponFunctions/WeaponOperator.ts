@@ -355,15 +355,13 @@ export class WeaponOperator{
                this.p.scene.addBullet(new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w));
                break;
            } case 1: { //windmill
-           } case 3: { //broadhead
-           } case 8: { //NTR-141
-           } case 5: { //windmill
-           } case 11: { //windmill SE
-           } case 4: { //bjuron
-           } case 13: { //NTR-67 PS
+           } case 3: {} case 8: {} case 5: { //broadhead, NTR-141, WS-Cropper
+           } case 11: {} case 4: {} case 13: { //windmill-SE, BJURON, NTR-67 PS
+           } case 17: {} case 18: {} case 19: { //ELDIG, NTR-3000, Kushiyaki
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
                let b = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w);
+               b.setSprite(w.bstring, w.bsize);
                this.p.scene.addBullet(b);
                break;
            } case 15: { // NTR-141 ser.H
@@ -393,8 +391,7 @@ export class WeaponOperator{
                }
                this.p.scene.addBullet(new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage*mult,w.pierce, w));
                break; 
-           } case 12: {
-           } case 2: { //ANTIK, Zazamushi
+           } case 12: {} case 2: { //ANTIK, Zazamushi
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                this.p.scene.sound.play("gun_"+w.type,{volume: 0.7});
                for(let r = 0; r < w.shots; r++) {
@@ -447,14 +444,6 @@ export class WeaponOperator{
                    this.p.scene.addBullet(new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce+(0.2*w.specialStat), w));
                }
                this.p.scene.sound.play("gun_10",{volume: 0.7});
-               break;
-           } case 18: { // NTR-3000
-           } case 17: { // ELDIG
-               let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
-               this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
-               let pb = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w);
-               pb.setSprite(w.bstring, w.bsize);
-               this.p.scene.addBullet(pb);
                break;
            } default: {
                break;
@@ -550,27 +539,44 @@ export class WeaponOperator{
                 }
                 break;
            } case 17: {
-                this.p.scene.addHitEffect(new BasicEffect(this.p.scene,"spellhitorange",bLoc[0],
-                bLoc[1],3,100,false,0,Math.random()*360,[0.75,0.75]));
+                this.p.scene.addHitEffect(new BasicEffect(this.p.scene,"spellhitorange",bLoc[0], bLoc[1],3,100,false,0,Math.random()*360,[0.75,0.75]));
                 if(t.deleteFlag == true){
                     return;
                 }
-                if(w.dotStats.key != "default"){
-                    let dst = structuredClone(w.dotStats);
-                    dst.maxDamage *= b.globalDamageScale;
-                    dst.damageInc *= b.globalDamageScale;
-                    dst.initDamage *= b.globalDamageScale;
-                    if(t.addDot(dst)[1]){
-                        if(w.hasPassive("Piercing Flame", true)){
-                            b.pierce += 1;
-                        }
+                if(this.addDot(w, t, b)){
+                    if(w.hasPassive("Piercing Flame", true)){
+                        b.pierce += 1;
                     }
                 }
+                break;
+           } case 19: {
+                this.p.scene.addHitEffect(new BasicEffect(this.p.scene,"spellhitorange",bLoc[0], bLoc[1],3,100,false,0,Math.random()*360,[0.75,0.75]));
+                if(b.crit > 1){
+                    if(w.hasPassive("Yatai", true) && (!b.logged)){
+                        w.curAmmo += 1;
+                        b.logged = true;
+                    }
+                }
+                if(t.deleteFlag == true){
+                    return;
+                }
+                this.addDot(w, t, b);
                 break;
            } default: {
                 break;
             }
         }
+    }
 
+    addDot(w: Weapon, t: Target, b: Bullet): boolean {
+        if(w.dotStats.key != "default"){
+            let dst = structuredClone(w.dotStats);
+            dst.maxDamage *= b.globalDamageScale;
+            dst.damageInc *= b.globalDamageScale;
+            dst.initDamage *= b.globalDamageScale;
+            return(t.addDot(dst)[1]);
+        } else {
+            return false
+        }
     }
 }

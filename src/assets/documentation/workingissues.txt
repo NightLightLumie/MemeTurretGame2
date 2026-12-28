@@ -4,3 +4,14 @@
 *** 1 and 2 are mostly fixed
 
 1. Fix problem with sounds playing multiple times and being extremely loud.
+
+
+2. Fix damage types:
+Currently - 
+Physical - 1.1 x to shields
+Fire/Thermal 2x to ice resist
+Poison/Chemical 2x to thunder resist
+Thunder 2x to poison resist
+Ice?? 2x to fire resist
+
+Plasma? Lasers? 1.1x to armor

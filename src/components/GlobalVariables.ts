@@ -254,7 +254,7 @@ export class GlobalVariables {
          acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Timeless", desc: "+3 pellets and +1 flat rate of fire",activated:false}]}],
         [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 785, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2.5, width: 1, rad: 1,
-         acc: 0, arpen: [0,0], crit: [0.001,3], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0, arpen: [5,0], crit: [0.001,3], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Long Bolts", desc: "+40% crit chance",activated:false}]}],
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
          acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
@@ -317,7 +317,7 @@ export class GlobalVariables {
             {name: "Bodega Blast", desc: "+150 flat blast radius. Gain +0.05% damage per 1 blast radius.",activated:false},
             {name: "Prepackaged", desc: "+10% damage resistance while deployed.",activated:false}]}],
         [17, {type:17,name:"ELDIG",class:"assault", dmg: 425, spd: 15000, rof: 3.25, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 32, load: 1.8, width: 1, rad: 1,
-         acc: 3.25, arpen: [5,0], crit: [0.001,1.75], ele: "fire", btype: ["pbulletr_med", 64, 52], onhit: 0, weight: 0.225, rarity: 4, burst:[1,1], dot: [{
+         acc: 3.25, arpen: [5,0], crit: [0.001,1.75], ele: "fire", btype: ["pbullet_r_med", 64, 52], onhit: 0, weight: 0.225, rarity: 4, burst:[1,1], dot: [{
             key: "ELDIG", initTicks: 3*4, maxTicks: 6*4, initDamage: 165*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 165*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], 
             augs: [0,1,1,0, 1,1,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Slow Burn", desc: "Firerate upgrades are half as effective, but damage upgrades are 50% more effective. +200 flat damage.", activated: true},
@@ -328,7 +328,7 @@ export class GlobalVariables {
             {name: "Ananta Ammo", desc: "Bullets deal flat on-hit damage equal to 100% of your magazine size.", activated: false}, 
             {name: "Deconstruction", desc: "Disables all other passives. Damage, fire rate, pierce, reload speed and magazine size are doubled.", activated: false}]}],
         [19, {type:19,name:"TJi v8 'Kushiyaki'",class:"sniper", dmg: 790, spd: 24000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 4.5, pcd: -999, clip: 12, load: 2.35, width: 1, rad: 1,
-         acc: 1, arpen: [0,0], crit: [0.001,3], ele: "fire", btype: ["pbullet_r_med", 64, 52], onhit: 0, weight: 0.275, rarity: 3, burst:[1,1], dot: [{
+         acc: 1, arpen: [10,0.05], crit: [0.001,3], ele: "fire", btype: ["pbullet_r_med", 64, 52], onhit: 0, weight: 0.275, rarity: 3, burst:[1,1], dot: [{
             key: "TJi v8 'Kushiyaki'", initTicks: 3*4, maxTicks: 3*4, initDamage: 80*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 80*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], augs: [0,1,0,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Horumon", desc: "+20% crit chance. Crit damage augments also increase base damage by 1% per level.", activated: true}, 
             {name: "Yatai", desc: "Crits return 1 ammo to the magazine on hit, activates once per bullet.", activated: false}]}],

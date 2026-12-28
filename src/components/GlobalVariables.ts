@@ -711,15 +711,15 @@ export class GlobalVariables {
     }
 
     makeBox(difficulty: number): number{
-        let e = 0+Math.trunc(difficulty/10);
+        let e = 0+Math.round(difficulty/10);
         if(e > 5){
             e = 5;
         }
         this.boxCount++;
-        if((this.boxCount % 20) == 0){
+        if((this.boxCount % 25) == 0){
             e = 999;
         }
-        if(this.boxCount == 100){
+        if(this.boxCount == 75){
             e = 9999;
             this.boxCount = 0;
         }

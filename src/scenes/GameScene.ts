@@ -341,7 +341,7 @@ export class GameScene extends BaseScene {
 		this.expScale = 2;
 		this.dbTimer = [250,250];
 		this.queuedMusic = "m_lv1";
-		this.musicVolume = 0.8;
+		this.musicVolume = 0.7;
 		this.curWave = 0;
 		this.tempBoxes = [];
 		this.superPause = false;

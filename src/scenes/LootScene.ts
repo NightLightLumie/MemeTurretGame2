@@ -109,15 +109,15 @@ export class LootScene extends BaseScene{
             this.lootTable = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17];
         }
         if(q == 9999){
-            this.lootTable = [7,7,7,9,9,9,12,12,12,14];
+            this.lootTable = [7,7,7,9,9,9,18,18,18,14];
         }
         let pr = 0;
-        let ir = 4;
+        let ir = 3;
         let wp = this.masterData.getGun(0);
         for(let i = 0; i < this.masterData.gunList.size; i++){
             wp = this.masterData.getGun(i);
             pr = wp.rarity-q;
-            if(pr <= 3){
+            if(pr <= 2){
                 pr = Math.abs(pr);
                 ir -= pr;
                 if(ir <= 0){
@@ -127,7 +127,7 @@ export class LootScene extends BaseScene{
                     this.lootTable.push(wp.type);
                 }
             }
-            ir = 4;
+            ir = 3;
             pr = 0;
         }
         return this.lootTable;

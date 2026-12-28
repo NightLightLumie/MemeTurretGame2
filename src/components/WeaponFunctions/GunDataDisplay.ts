@@ -7,6 +7,8 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
     public scene:UpgradeScene;
 
     private ndisp: Phaser.GameObjects.Text;
+    private class: Phaser.GameObjects.Text;
+    private dtype: Phaser.GameObjects.Text;
     private dmg: Phaser.GameObjects.Text;
     private rof: Phaser.GameObjects.Text;
     private cap: Phaser.GameObjects.Text;
@@ -20,7 +22,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
     private pstitle: Phaser.GameObjects.Text;
     private psdesc: Phaser.GameObjects.Text;
 
-    private sp: number = 30;
+    private sp: number = 24;
 
     private wrap: number = 472;
 
@@ -29,74 +31,86 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         this.scene=scene;
 
         this.ndisp = this.scene.addText({
-			x: 0, y: 0, size: 40, color: "#FFFFFF", text: "",
+			x: 0, y: 0, size: 36, color: "#FFFFFF", text: "",
 		});
         this.ndisp.setWordWrapWidth(this.wrap);
         this.add(this.ndisp);
 
+        this.class = this.scene.addText({
+			x: 0, y: 46+0*(this.sp), size: 18, color: "#FFFFFF", text: "",
+		});
+        this.class.setWordWrapWidth(this.wrap);
+        this.add(this.class);
+
+        this.dtype = this.scene.addText({
+			x: 0, y: 46+1*(this.sp), size: 18, color: "#FFFFFF", text: "",
+		});
+        this.dtype.setWordWrapWidth(this.wrap);
+        this.add(this.dtype);
+
         this.dmg = this.scene.addText({
-			x: 0, y: 70+0*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+2*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.dmg.setWordWrapWidth(this.wrap);
         this.add(this.dmg);
 
         this.rof = this.scene.addText({
-			x: 0, y: 70+1*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+3*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.rof.setWordWrapWidth(this.wrap);
         this.add(this.rof);
 
         this.cap = this.scene.addText({
-			x: 0, y: 70+2*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+4*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.cap.setWordWrapWidth(this.wrap);
         this.add(this.cap);
 
         this.reload = this.scene.addText({
-			x: 0, y: 70+3*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+5*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.reload.setWordWrapWidth(this.wrap);
         this.add(this.reload);
 
         this.pierce = this.scene.addText({
-			x: 0, y: 70+4*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+6*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.pierce.setWordWrapWidth(this.wrap);
         this.add(this.pierce);
 
         this.acc = this.scene.addText({
-			x: 0, y: 70+5*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+7*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.acc.setWordWrapWidth(this.wrap);
         this.add(this.acc);
 
         this.dhit = this.scene.addText({
-			x: 0, y: 70+6*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+8*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.dhit.setWordWrapWidth(this.wrap);
         this.add(this.dhit);
 
         this.crit = this.scene.addText({
-			x: 0, y: 70+7*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+9*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.crit.setWordWrapWidth(this.wrap);
         this.add(this.crit);
 
         this.arpen = this.scene.addText({
-			x: 0, y: 70+8*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 50+10*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.arpen.setWordWrapWidth(this.wrap);
         this.add(this.arpen);
 
 
         this.pstitle = this.scene.addText({
-			x: 0, y: 140+8*(this.sp), size: 28, color: "#FFFFFF", text: "",
+			x: 0, y: 100+10*(this.sp), size: 26, color: "#FFFFFF", text: "",
 		});
         this.pstitle.setWordWrapWidth(this.wrap);
         this.add(this.pstitle);
 
         this.psdesc = this.scene.addText({
-			x: 0, y: 200+8*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 150+10*(this.sp), size: 20, color: "#FFFFFF", text: "",
 		});
         this.psdesc.setWordWrapWidth(this.wrap);
         this.add(this.psdesc);
@@ -131,6 +145,8 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         let ag = this.scene.masterData.inv.augmentToArray(tmp.augs);
         let wp = new Weapon(this.scene,e,tmp.augs);
         this.ndisp.setText(e.name);
+        this.class.setText("Weapon Type: " + this.fullClassName(wp.wp.class));
+        this.dtype.setText("Damage Type:    " + this.fullTypeName(wp.wp.ele));
         let dtg = ""
         if(e.shots == 1){
             dtg = ("Damage: " + smartRound(wp.damage));
@@ -219,5 +235,51 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
             this.psdesc.setText("");
         }
         return tmp;
+    }
+
+    fullClassName(n: string): string{
+        switch(n){
+            case "pistol": {
+                return "Sidearm";
+            } case "smg": {
+                return "Submachine Gun";
+            } case "shotgun": {
+                return "Shotgun";
+            } case "sniper": {
+                return "Sniper Rifle";
+            } case "assault": {
+                return "Assault Rifle";
+            } case "lmg": {
+                return "Light Machine Gun";
+            } case "rocket": {
+                return "Rocket Launcher";
+            } case "jet": {
+                return "Beam Weapon";
+            } case "blaster":{
+                return "Blaster"
+            } default: {
+                return "Special Weapon"
+            }
+        }
+    }
+
+    fullTypeName(n: string): string {
+        switch(n){
+            case "kinetic": {
+                return "Kinetic";
+            } case "fire": {
+                return "Incendiary";
+            } case "plasma": {
+                return "Plasma";
+            } case "thunder": {
+                return "Shock";
+            } case "ice": {
+                return "Freeze";
+            } case "acid": {
+                return "Corrosion";
+            } default : {
+                return "Pure";
+            }
+        }
     }
 }

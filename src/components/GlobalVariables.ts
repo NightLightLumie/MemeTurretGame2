@@ -245,25 +245,25 @@ export class GlobalVariables {
     public gunList: Map<number,WeaponParams> = new Map([
         //starting weps
         [0, {type:0,name:"WS-Lontra",class:"pistol", dmg: 115, spd: 20000, rof: 5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: 20, clip: 18, load: 1.25, width: 1, rad: 1,
-         acc: 2, arpen: [0,0], crit: [0.001,2.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 2, arpen: [0,0], crit: [0.001,2.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Hi-Point", desc: "Base damage increased by 30%. Base pierce increased by 1.", activated: false}]}],
         [1, {type:1,name:"WS-Windmill",class:"smg", dmg: 95, spd: 20000, rof: 8, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1.5, pcd: -999, clip: 32, load: 1.25, width: 1, rad: 1,
-         acc: 6.5, arpen: [0,0], crit: [0.001,1.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.025, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 6.5, arpen: [0,0], crit: [0.001,1.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.025, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Full Tilt", desc: "Magazine size increased by 25% and rate-of-fire increased by 10%. Hits further increase the rate-of-fire by 4% each, up to 40%. Bonus resets on switch or reload.", activated: false}]}],
         [2, {type:2,name:"ANTIK",class:"shotgun", dmg: 115, spd: 20000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 6, pen: 1.5, pcd: -999, clip: 8, load: 2.5, width: 1, rad: 1,
-         acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Timeless", desc: "+3 pellets and +1 flat rate of fire",activated:false}]}],
         [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 785, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2.5, width: 1, rad: 1,
-         acc: 0, arpen: [5,0], crit: [0.001,3], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0, arpen: [5,0], crit: [0.001,3], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Long Bolts", desc: "+40% crit chance",activated:false}]}],
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
-         acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Clearance", desc: "Hits from this weapon have a 40% chance to deal damage twice.", activated: false}]}],
         [5, {type:5,name:"WS-Cropper",class:"lmg", dmg: 215, spd: 28000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 75, load: 2.75, rad: 1,
-         width: 1, acc: 7, arpen: [3,0], crit: [0.001,2.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.275, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         width: 1, acc: 7, arpen: [3,0], crit: [0.001,2.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.275, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Shear", desc: "+2 flat rate of fire, +1 flat pierce.",activated:false}]}],
         [6, {type:6,name:"LOSSNEN",class:"rocket", dmg: 1655, spd: 4500, rof: 1, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 2, load: 2.5, width: 1, rad: 320,
-         acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0.05, arpen: [20,0.15], crit: [0,1], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.3, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Wholesale", desc: "+60% total damage",activated:false}]}],
         [7, {type:7,name:"Ottertail",class:"smg", dmg: 235, spd: 22000, rof: 11, spcd: [500, 1000, 25, 10000], shots: 1, pen: 1, pcd: -999, clip: 42, load: 1.75, width: 1, rad: 1,
          acc: 7.5, arpen: [5,0.20], crit: [0.001,1.75], ele: "plasma", btype: ["pbullet_teal", 64, 32], onhit: 0, weight: 0.15, rarity: 7, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1], customaug: {name: "Rambunctious", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Increased damage when triggering Romp. +25% per upgrade."},
@@ -272,31 +272,31 @@ export class GlobalVariables {
             {name: "Otter Space", desc: "Each shot inflicts an additional stack of Romp.", activated: false}
         ]}],
         [8, {type:8,name:"NTR-141",class:"pistol", dmg: 60, spd: 20000, rof: 16, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 21, load: 1, width: 1, rad: 1,
-         acc: 2.5, arpen: [0,0], crit: [0.001,2.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.05, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 2.5, arpen: [0,0], crit: [0.001,2.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.05, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Quality and Quantity", desc: "+22 flat on-hit damage", activated: false}]}],
 
         [9, {type:9,name:"Two-Fanged Wolf",class:"lmg", dmg: 192.5, spd: 20000, rof: 7, spcd: [-1, 1000, 10, 10000], shots: 2, pen: 2, pcd: -999, clip: 70, load: 1.65, width: 1, rad: 1,
-         acc: 1.5, arpen: [5,0.15], crit: [0.001,2.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.2, rarity: 6, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 1.5, arpen: [5,0.15], crit: [0.001,2.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.2, rarity: 6, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Snaggletooth", desc: "50% chance to fire a third, inaccurate shot with 35% increased critical strike chance.", activated: true},
             {name: "Pack Tactics", desc: "All shots will critically strike if any shot rolls a critical strike.", activated: true},
             {name: "Domination", desc: "Third shot fire chance and critical strike chance increased by 35% each.", activated: false},
          ]}],
         [10, {type:10,name:"WS-Crossfade SE",class:"pistol", dmg: 90, spd: 20000, rof: 9, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 13, load: 1.15, width: 1, rad: 1,
-        acc: 8, arpen: [0,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 10, weight: 0.05, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,0,1,1, 1,1,0,0, 1,1,1], customaug: {name: "Split Shot", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Additional flat pierce and onhit damage. +0.2 / +2 per level."}, 
+        acc: 8, arpen: [0,0], crit: [0.001,1.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 10, weight: 0.05, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,0,1,1, 1,1,0,0, 1,1,1], customaug: {name: "Split Shot", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Additional flat pierce and onhit damage. +0.2 / +2 per level."}, 
         passives: [{name: "Flail", desc: "Randomly fire 1, 2 or 3 projectiles per shot.", activated: true},
             {name: "Havoc", desc: "Can also fire 4 projectiles per shot.", activated: false}
         ]}],
         [11, {type:11,name:"WS-Windmill SE",class:"smg", dmg: 98, spd: 20000, rof: 9, spcd: [500, 1000, 25, 15000], shots: 1, pen: 2.25, pcd: -999, clip: 40, load: 1.5, width: 1, rad: 1,
-         acc: 5.5, arpen: [0,0], crit: [0.001,1.75], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.025, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 5.5, arpen: [0,0], crit: [0.001,1.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.025, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Beyond Tilt", desc: "Alt-fire to gain 40% fire rate for 6s.", activated: true}, {name: "Nimble", desc: "Base reload time decreased by 40%.", activated: false}]}
         ],
         [12, {type:12,name:"TJi v33 'Zazamushi'",class:"shotgun", dmg: 162, spd: 15000, rof: 1.5, spcd: [300, 1000, 50, 5000], shots: 11, pen: 2, pcd: -999, clip: 3, load: 1.05, width: 1, rad: 1,
-        acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.2, rarity: 3, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
+        acc: 22.5, arpen: [2,0], crit: [0.001,1.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.2, rarity: 3, burst:[1,1], dot: [], augs: [0,1,0,0, 0,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Stinger", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain 3 on-hit damage per bonus pierce."}, 
         passives: [{name: "Penetrating Blast", desc: "Alt-fire to consume all current ammo and fire a slug shot that explodes into an equivalent amount of shrapnel. Shrapnel has 1 bonus pierce and instantly refills the magazine after 5 kills.", activated: true}, 
             {name: "Hibachi", desc: "+4 flat clip size.", activated: false}]}
         ],
         [13, {type:13,name:"NTR-67 PS",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
-        acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: "physical", btype: ["pbullet", 64, 32], onhit: 41, weight: 0.15, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+        acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 41, weight: 0.15, rarity: 3, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
         passives: [{name: "Teamchat", desc: "On-hit damage also benefits from base damage upgrades.", activated: true}, 
             {name: "Against the Flow", desc: "Hitting an enemy restores 25% of the magazine ammo (rounded down) per second for 2 seconds.", activated: false}]}
         ],
@@ -307,12 +307,12 @@ export class GlobalVariables {
             {name: "Blueshift", desc: "Direct hit damage multiplier doubled. Gain 100% direct hit chance.", activated: false}]}
         ],
         [15, {type:15,name:"NTR-141 ser.H",class:"smg", dmg: 60, spd: 20000, rof: 11.5, spcd: [500, 1000, 50, 10000], shots: 1, pen: 1, pcd: -999, clip: 24, load: 1, width: 1, rad: 1,
-         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: "physical", btype: ["pbullet", 64, 32], onhit: 36, weight: 0.06, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,1], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain clip size equal to 15% of your firerate (in shots/second). +15% conversion per upgrade."}, 
+         acc: 4.25, arpen: [0,0], crit: [0.001,2], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 36, weight: 0.06, rarity: 2, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 0,1,1,0, 1,1,1], customaug: {name: "Plasteel Magazine", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Gain clip size equal to 15% of your firerate (in shots/second). +15% conversion per upgrade."}, 
          passives: [{name: "Jealousy Burst", desc: "Alt-fire to gain 100% critical chance and 2 flat pierce for 5s.", activated: true}, 
             {name: "NTR Dogma", desc: "Firerate upgrades are twice as effective.", activated: false}, 
             {name: "Indecency", desc: "Gain +0.02 flat pierce per enemy killed, up to +2 total. Resets on weapon switch.", activated: false}]}],
         [16, {type:16,name:"Lawson 108",class:"rocket", dmg: 2265, spd: 6000, rof: 0.8, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 6, load: 1.75, width: 1, rad: 360,
-         acc: 0.065, arpen: [25,0.15], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.4, rarity: 5, burst:[1,1], dot: [], augs: [0,1,0,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0.065, arpen: [25,0.15], crit: [0,1], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.4, rarity: 5, burst:[1,1], dot: [], augs: [0,1,0,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Force Multiplier", desc: "Direct hit upgrades are three times as effective.",activated:true},
             {name: "Bodega Blast", desc: "+150 flat blast radius. Gain +0.05% damage per 1 blast radius.",activated:false},
             {name: "Prepackaged", desc: "+10% damage resistance while deployed.",activated:false}]}],

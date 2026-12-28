@@ -80,6 +80,7 @@ export class Bullet extends Phaser.GameObjects.Container{
     private arpen: number[] = [0,0];
     private slay: number = 1;
     public tags: string[];
+    public logged: boolean = false;
 
     public repeat: number = 0;
     public globalDamageScale: number = 0;
@@ -90,7 +91,7 @@ export class Bullet extends Phaser.GameObjects.Container{
     constructor(scene:GameScene,x:number,y:number, wp: number, v:number,a:number,dmg: number, pen: number, own: Weapon, cmds: BonusCommand[] = [], prm: number[] = []){
         super(scene,x,y);
         this.scene=scene;
-
+        this.logged = false;
         this.weaponID = wp;
         this.owner = own;
         this.pierce = pen+this.owner.myBuffs.pierce;

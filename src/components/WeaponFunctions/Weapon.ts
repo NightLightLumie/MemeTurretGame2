@@ -290,7 +290,7 @@ implements Notifiable {
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
             case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {} case "Force Multiplier": {}
             case "Bodega Blast": {} case "Prepackaged": {} case "Slow Burn": case "Piercing Flame": {} case "Lamia": {} case "Ananta Ammo": {}
-            case "Deconstruction" :{
+            case "Deconstruction": {} case "Horumon": {
                 this.parseBasePassives(name);
                 break;
             } case "Timeless": {
@@ -338,6 +338,9 @@ implements Notifiable {
             } case "Indecency": {
                 this.killTracker = [0,100];
                 this.buffResetConditions = ["switch"];
+                break;
+            } case "Yatai": {
+                this.pvalue[0] = 1;
                 break;
             } default: {
                 break;
@@ -422,6 +425,10 @@ implements Notifiable {
                 this.maxLoad = (1/(1+(0.1*this.augVars[4])))*0.5*this.wp.load*1000;
                 this.bstring = "pbullet_teal_med";
                 this.bsize = [64,52];
+                break;
+            } case "Horumon": {
+                this.crit[0] += 0.2;
+                this.damage *= (1+(0.01*this.augVars[12]));
                 break;
             } default: {
                 break;

@@ -212,6 +212,7 @@ const images: Image[] = [
 	image('weapons/gun_16', 'gun_16'),
 	image('weapons/gun_17', 'gun_17'),
 	image('weapons/gun_18', 'gun_18'),
+	image('weapons/gun_19', 'gun_19'),
 	image('weapons/gun_placeholder', 'gun_placeholder'),
 
 	image('weapons/aug_0', 'aug_0'),
@@ -406,6 +407,7 @@ const audios: Audio[] = [
 	sound('weapons/gun_16', 'gun_16', 0.5),
 	sound('weapons/gun_17', 'gun_17', 0.5),
 	sound('weapons/gun_18', 'gun_18', 0.5),
+	sound('weapons/gun_19', 'gun_19', 0.5),
 	sound('weapons/multishrap', 'multishrap', 0.5),
 	sound('weapons/miniblast', 'miniblast', 0.5),
 	sound('weapons/equip', 'equip', 0.5),

@@ -637,7 +637,8 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
 
     getAugCost(): number {
         let n = this.scene.masterData.getAugmentCost(this.owner.tempGun.augs[this.augindex].name);
-        let cost = Math.round(0.5*(this.owner.tempGun.augs[this.augindex].level*n[0])+(n[1]*Math.pow(1.25, this.owner.tempGun.augs[this.augindex].level)));
+        let adj = this.scene.masterData.getParams(this.owner.tempGun.wID).augcost;
+        let cost = Math.round(0.5*adj*(this.owner.tempGun.augs[this.augindex].level*n[0])+(adj*n[1]*Math.pow(1.25, this.owner.tempGun.augs[this.augindex].level)));
         return cost;
     }
 

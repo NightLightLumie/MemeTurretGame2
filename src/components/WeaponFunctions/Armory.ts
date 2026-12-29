@@ -1,7 +1,7 @@
 import { GlobalVariables } from "../GlobalVariables";
 import { Augment,PassiveAbility,WeaponEntry } from "../DataTypes";
 import { Weapon } from "./Weapon";
-import { WeaponParams } from "./WeaponOperator";
+import { WeaponParams } from "./WeaponDataTypes";
 import { WeaponSlot } from "./WeaponSlot";
 
 export interface LootEntry{

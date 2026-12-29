@@ -1,3 +1,5 @@
+import { Augment, PassiveAbility } from "../DataTypes";
+
 export interface BurstTracker {
     amt: number;
     curCD: number;
@@ -50,4 +52,29 @@ export interface HitEffectInfo{
     flen: number;
     maxFrames: number;
     sound: string;
+}
+
+export interface WeaponParams{
+    type: number; name: string; class: string; dmg: number; spd:number; rof: number; spcd: number[]; shots: number; pen: number, pcd: number; clip: number; load: number; width: number; rad: number;
+    acc: number; arpen: [number, number]; crit: [number, number]; ele: string; btype: [string,number,number], onhit: number; weight: number; rarity: number; burst: [number, number]; dot: DotParams[]; 
+    augs: number[]; augcost: number; customaug: Augment; passives: PassiveAbility[];
+}
+
+export interface DotParams{
+    key: string;
+    initTicks: number;
+    maxTicks: number;
+    
+    initDamage: number;
+    maxDamage: number;
+
+    tickTime: number;
+
+    tickInc: number;
+    damageInc: number;
+
+    tags: string[];
+    sound: string;
+    pen: [number, number];
+    slay: number;
 }

@@ -6,6 +6,8 @@ import { smartRound } from "../TurretMath";
 export class GunDataDisplay extends Phaser.GameObjects.Container{
     public scene:UpgradeScene;
 
+    public dicon: Phaser.GameObjects.Image;
+
     private ndisp: Phaser.GameObjects.Text;
     private class: Phaser.GameObjects.Text;
     private dtype: Phaser.GameObjects.Text;
@@ -47,7 +49,8 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
 		});
         this.dtype.setWordWrapWidth(this.wrap);
         this.add(this.dtype);
-
+        this.dicon = this.scene.add.image(0,0,"fire");
+        this.add(this.dicon);
         this.dmg = this.scene.addText({
 			x: 0, y: 50+2*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
@@ -146,7 +149,9 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         let wp = new Weapon(this.scene,e,tmp.augs);
         this.ndisp.setText(e.name);
         this.class.setText("Weapon Type: " + this.fullClassName(wp.wp.class));
-        this.dtype.setText("Damage Type:    " + this.fullTypeName(wp.wp.ele));
+        this.dtype.setText("Damage Type:     " + this.fullTypeName(wp.wp.ele));
+        this.dicon.setPosition(this.dtype.x +154+14, this.dtype.y+11);
+        this.dicon.setTexture(this.iconName(wp.wp.ele));
         let dtg = ""
         if(e.shots == 1){
             dtg = ("Damage: " + smartRound(wp.damage));
@@ -279,6 +284,27 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
                 return "Corrosion";
             } default : {
                 return "Pure";
+            }
+        }
+    }
+
+    iconName(n: string): string {
+        console.log("Type: " + n);
+        switch(n){
+            case "kinetic": {
+                return "kinetic";
+            } case "fire": {
+                return "fire";
+            } case "plasma": {
+                return "plasma";
+            } case "thunder": {
+                return "thunder";
+            } case "ice": {
+                return "ice";
+            } case "acid": {
+                return "chemical";
+            } default : {
+                return "specialdmg";
             }
         }
     }

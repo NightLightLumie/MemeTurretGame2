@@ -1,5 +1,5 @@
 import { GameScene } from "@/scenes/GameScene";
-import { DotParams, WeaponParams } from "./WeaponOperator";
+import { WeaponParams, DotParams} from "./WeaponDataTypes";
 import { Augment } from "../DataTypes";
 import { Notifiable } from "./Receiver";
 import { BaseScene } from "@/scenes/BaseScene";

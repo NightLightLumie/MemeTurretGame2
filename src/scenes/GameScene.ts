@@ -964,13 +964,13 @@ export class GameScene extends BaseScene {
 	getWidgetChance(name: string): number{
 		switch(name){
 			case "thug": {
-				return 0.05;
-			} case "ufo": {
-				return 0.2;
-			} case "gthug": {
 				return 0.01;
+			} case "ufo": {
+				return 0.025;
+			} case "gthug": {
+				return 0.025;
 			} case "greenufo": {
-				return 0.1;
+				return 0.05;
 			} case "carrier": {
 				return 1;
 			} default: {

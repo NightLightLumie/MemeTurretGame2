@@ -67,6 +67,7 @@ export class Ufo extends Target{
         this.setStackDisplay();
         this.setDifficulty(diff);
         this.value = Math.trunc(100*(1+(this.difficulty/10)));
+        this.money = Math.trunc(150*(1+(this.difficulty/10)));
         if(this.difficulty > 50){
             this.armor = [20,20];
             this.armor[1] += (this.difficulty-50)*2;

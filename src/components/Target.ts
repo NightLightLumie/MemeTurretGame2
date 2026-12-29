@@ -5,7 +5,7 @@ import { DamageText } from "./Graphics/DamageText";
 import { ScalingEffect } from "./Graphics/ScalingEffect";
 import { DotTracker } from "./WeaponFunctions/DotTracker";
 import { randomSign, smartRound } from "./TurretMath";
-import { DotParams } from "./WeaponFunctions/WeaponOperator";
+import { DotParams } from "./WeaponFunctions/WeaponDataTypes";
 import { DotInstance } from "./WeaponFunctions/DotHandler";
 
 export interface DamageBatch {
@@ -49,6 +49,7 @@ export class Target extends Phaser.GameObjects.Container{
     protected tdisp: Phaser.GameObjects.Container;
     protected armor: number[] = [0,0];
     protected value: number = 20;
+    protected money: number = 20;
     public damageScale: number = 1;
     public appliedExecute: number = 0;
     public debuffScale: number = 1;
@@ -560,7 +561,7 @@ export class Target extends Phaser.GameObjects.Container{
                 this.scene.player.leech[0] = (this.scene.player.leech[2]*this.maxHP);
             }
         }
-        this.scene.score += this.value*this.scene.expScale;
+        this.scene.score += this.money*this.scene.expScale;
         this.scene.player.addScore(this.value*this.scene.expScale);
         this.scene.logKill(this.myTags);
     }

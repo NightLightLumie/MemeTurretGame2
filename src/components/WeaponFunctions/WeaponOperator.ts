@@ -1,6 +1,7 @@
 import { Player } from "../Player"
 import { Target } from "../Target";
 import { Augment,PassiveAbility } from "../DataTypes";
+import { WeaponParams, DotParams } from "./WeaponDataTypes";
 import { Bullet } from "./Bullet";
 import { Rocket } from "./Rocket";
 import { Weapon } from "./Weapon";
@@ -15,37 +16,11 @@ export interface HitInfo {
     vt: Phaser.Math.Vector2;
 }
 
-export interface DotParams{
-    key: string;
-    initTicks: number;
-    maxTicks: number;
-    
-    initDamage: number;
-    maxDamage: number;
 
-    tickTime: number;
-
-    tickInc: number;
-    damageInc: number;
-
-    tags: string[];
-    sound: string;
-    pen: [number, number];
-    slay: number;
-}
 
 //element: 0 = phys, 1 = fire, 2 = thunder, 3 = poison/acid, 4 = ice, 5 = plasma
 // revamped: kinetic (neutral), thermal (2x to poison, ice), plasma (2x to ) 
-export interface WeaponParams{
-    type: number; name: string; class: string; dmg: number; spd:number; rof: number; spcd: number[]; shots: number; pen: number, pcd: number; clip: number; load: number; width: number; rad: number;
-    acc: number; arpen: [number, number]; crit: [number, number]; ele: string; btype: [string,number,number], onhit: number; weight: number; rarity: number; burst: [number, number]; dot: DotParams[]; 
-    augs: number[]; customaug: Augment; passives: PassiveAbility[];
-}
 
-export interface BurstParam{
-    amount: number;
-    rof: number;
-}
 
 export class WeaponOperator{
     public p: Player;
@@ -53,7 +28,7 @@ export class WeaponOperator{
 //status damage, armor penetration, direct shot chance, ???recoil, onhit damage,
 
     public defaultParam: WeaponParams = {type:0,name:"Lutra",class:"pistol", dmg: 1, spd: 10000, rof: 5, spcd: [-1, 1000, 10], shots: 1, pen: 1, pcd: -999, clip: 18, load: 1.5, width: 1, rad: 1, acc: 0,
-     arpen: [0,0], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0], customaug: {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: []};
+     arpen: [0,0], crit: [0,1], ele: "physical", btype: ["pbullet", 64, 32], onhit: 0, weight: 0, rarity: 1, burst:[1,1], dot: [], augcost: 0.25, augs: [0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0], customaug: {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: []};
     //public database: Map<number,WeaponParams> = new Map;
 
 

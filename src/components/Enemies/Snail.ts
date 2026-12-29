@@ -65,6 +65,7 @@ export class Snail extends Target{
         this.setStackDisplay();
         this.setDifficulty(diff);
         this.value = Math.trunc(100*(1+(this.difficulty/10)));
+        this.money = Math.trunc(150*(1+(this.difficulty/10)));
         //this.pID = this.scene.getProjID();
     }
 

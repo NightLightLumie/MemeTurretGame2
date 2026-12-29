@@ -1,6 +1,6 @@
 import { DamageInstance } from "@/scenes/GameScene";
 import { Target } from "../Target";
-import { DotParams } from "./WeaponOperator";
+import { DotParams } from "./WeaponDataTypes";
 import { BasicEffect } from "../Graphics/BasicEffect";
 import { randomSign } from "../TurretMath";
 

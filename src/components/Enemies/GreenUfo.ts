@@ -18,6 +18,7 @@ export class GreenUfo extends Ufo {
         this.spr.setScale(1.5,1.5);
         this.radius = Math.trunc(1.5*this.radius);
         this.value = Math.trunc(500*(1+(this.difficulty/10)));
+        this.money = Math.trunc(750*(1+(this.difficulty/10)));
         this.isElite = true;
         if(Math.random() < 0.5){
             this.atkState = 1;

@@ -1,7 +1,7 @@
 import { BaseScene } from "@/scenes/BaseScene";
 import { Button } from "./Button";
 import { UpgradeScene } from "@/scenes/UpgradeScene";
-import { WeaponParams } from "./WeaponOperator";
+import { WeaponParams } from "./WeaponDataTypes";
 
 export class WeaponButton extends Button {
     public scene: UpgradeScene;
@@ -179,7 +179,7 @@ export class WeaponButton extends Button {
             if(this.position == this.scene.curPos){
                 this.scene.select(this);
             }
-            this.scene.sound.play("shift",{volume: 0.25});
+            this.scene.sound.play("shift",{volume: 0.1});
         }
 
     }
@@ -214,7 +214,7 @@ export class WeaponButton extends Button {
             if(this.position == this.scene.curPos){
                 this.scene.select(this);
             }
-            this.scene.sound.play("shift",{volume: 0.25});
+            this.scene.sound.play("shift",{volume: 0.1});
         }
 
     }

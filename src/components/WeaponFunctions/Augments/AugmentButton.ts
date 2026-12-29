@@ -56,6 +56,7 @@ export class AugmentButton extends Button {
             return;
         }
         this.passivate();
+        this.scene.sound.play("aug_click", {volume: 0.75});
         this.openScreen();
 	}
 

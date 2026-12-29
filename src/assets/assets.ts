@@ -129,6 +129,13 @@ const images: Image[] = [
 	// UI
 	image('ui/hud', 'hud'),
 	image('ui/progressarrow', 'progressarrow'),
+	image('ui/kinetic', 'kinetic'),
+	image('ui/fire', 'fire'),
+	image('ui/chemical', 'chemical'),
+	image('ui/thunder', 'thunder'),
+	image('ui/ice', 'ice'),
+	image('ui/plasma', 'plasma'),
+	image('ui/specialdmg', 'specialdmg'),
 	image('ui/sp_icon', 'sp_icon'),
 	image('ui/panelred', 'panelred'),
 	image('ui/panelblu', 'panelblu'),
@@ -386,6 +393,7 @@ const audios: Audio[] = [
 	sound('ui/buyitem', 'buyitem', 0.5),
 	sound('ui/itemhover', 'itemhover', 0.5),
 	sound('ui/shoptime', 'shoptime', 0.5),
+	sound('ui/aug_click', 'aug_click', 0.5),
 
 	sound('weapons/gun_0', 'gun_0', 0.5),
 	sound('weapons/gun_1', 'gun_1', 0.5),

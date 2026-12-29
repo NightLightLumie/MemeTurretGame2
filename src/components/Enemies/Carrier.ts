@@ -83,7 +83,8 @@ export class Carrier extends Target{
 
         this.setStackDisplay();
         this.setDifficulty();
-        this.value = Math.trunc(3000*(1+(this.difficulty/10)));
+        this.value = Math.trunc(2500*(1+(this.difficulty/10)));
+        this.money = Math.trunc(25000*(1+(this.difficulty/10)));
         this.unstackFactor = 5*(Math.abs(this.v));
         this.isBoss = true;
         this.damageScale = 0.5;
@@ -271,7 +272,7 @@ export class Carrier extends Target{
                 }
 
             }
-            this.scene.dropWidgetPack(20+Math.trunc(this.difficulty/2));
+            this.scene.dropWidgetPack(40+Math.trunc(this.difficulty/2));
             this.processOnKill();
         }
         this.deleteFlag = true;

@@ -250,10 +250,10 @@ export class GlobalVariables {
         [1, {type:1,name:"WS-Windmill",class:"smg", dmg: 95, spd: 20000, rof: 8, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1.5, pcd: -999, clip: 32, load: 1.25, width: 1, rad: 1,
          acc: 6.5, arpen: [0,0], crit: [0.001,1.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.025, rarity: 1, burst:[1,1], dot: [], augcost: 0.5, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Full Tilt", desc: "Magazine size increased by 25% and rate-of-fire increased by 10%. Hits further increase the rate-of-fire by 4% each, up to 40%. Bonus resets on switch or reload.", activated: false}]}],
-        [2, {type:2,name:"ANTIK",class:"shotgun", dmg: 115, spd: 20000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 6, pen: 1.5, pcd: -999, clip: 8, load: 2.5, width: 1, rad: 1,
+        [2, {type:2,name:"ANTIK",class:"shotgun", dmg: 115, spd: 20000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 6, pen: 1.5, pcd: -999, clip: 6, load: 2.5, width: 1, rad: 1,
          acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augcost: 1.25, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Timeless", desc: "+2 pellets and +1 flat rate of fire",activated:false}]}],
-        [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 785, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2.5, width: 1, rad: 1,
+        [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 730, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2.65, width: 1, rad: 1,
          acc: 0, arpen: [5,0], crit: [0.001,3], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augcost: 0.75, augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Long Bolts", desc: "+40% crit chance",activated:false}]}],
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
@@ -327,7 +327,7 @@ export class GlobalVariables {
          passives: [{name: "Lamia", desc: "Each firerate upgrade also grants 0.05 flat pierce.", activated: true}, 
             {name: "Ananta Ammo", desc: "Bullets deal flat on-hit damage equal to 100% of your magazine size.", activated: false}, 
             {name: "Deconstruction", desc: "Disables all other passives. Damage, fire rate, pierce, reload speed and magazine size are doubled.", activated: false}]}],
-        [19, {type:19,name:"TJi v8 'Kushiyaki'",class:"sniper", dmg: 730, spd: 24000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 4.5, pcd: -999, clip: 12, load: 2.35, width: 1, rad: 1,
+        [19, {type:19,name:"TJi v8 'Kushiyaki'",class:"sniper", dmg: 780, spd: 24000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 4.5, pcd: -999, clip: 12, load: 2.65, width: 1, rad: 1,
          acc: 1, arpen: [10,0.05], crit: [0.001,3], ele: "fire", btype: ["pbullet_r_med", 64, 52], onhit: 0, weight: 0.275, rarity: 3, burst:[1,1], dot: [{
             key: "TJi v8 'Kushiyaki'", initTicks: 3*4, maxTicks: 3*4, initDamage: 80*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 80*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], augcost: 1.5, augs: [0,1,0,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Horumon", desc: "+20% crit chance. Crit damage augments also increase base damage by 1% per level.", activated: true}, 

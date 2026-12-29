@@ -1142,14 +1142,26 @@ export class GlobalVariables {
     generateGunByEntry(we: WeaponEntry, gid: number): number{
         let r = this.getNewParams(we.wID);
         let ap: Augment[] = structuredClone(we.augs);
-        r.passives = structuredClone(we.passives);
+        for(let n = 0; n < we.passives.length; n++){
+            r.passives.forEach((rp) => {
+                if(rp.name == we.passives[n].name){
+                    rp.activated = we.passives[n].activated;
+                }
+            });
+        }
         return this.inv.storeNewGun(r,ap,gid);
     }
 
     generateSoldGunByEntry(we: WeaponEntry, gid: number): number{
         let r = this.getNewParams(we.wID);
         let ap: Augment[] = structuredClone(we.augs);
-        r.passives = structuredClone(we.passives);
+        for(let n = 0; n < we.passives.length; n++){
+            r.passives.forEach((rp) => {
+                if(rp.name == we.passives[n].name){
+                    rp.activated = we.passives[n].activated;
+                }
+            });
+        }
         return this.inv.storeSoldGun(r,ap,gid);
     }
 

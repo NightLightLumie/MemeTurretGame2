@@ -36,7 +36,7 @@ export class FlakBurst extends Effect {
         }
         this.cd[0] = this.cd[1];
         let sc = 2*this.flakwidth/128;
-        this.scene.sound.play("flakthump", {volume:3});
+        this.scene.sound.play("flakthump", {volume:3.5-(0.15*this.initamt)});
         this.scene.addHitEffect(new BasicEffect(this.scene,"hit_purple",this.x, this.y, 3, 100, false, 0, Math.random()*360, [sc,sc]));
         this.scene.addPlayerProjectile(new LingerProjectile(this.scene,this.x,this.y, 200, this.flakwidth, this.dmg, "spell", ["spell", "projectile", "aoe", "flak"], this.gdmg));
         
@@ -65,7 +65,7 @@ export class FlakBurst extends Effect {
         let flipx = randomSign();
         let flipy = randomSign();
         let sc = (2*this.flakwidth)/256;
-        this.scene.sound.play("flakthump", {volume:3});
+        this.scene.sound.play("flakthump", {volume:3-(0.15*this.initamt)});
         this.scene.addHitEffect(new BasicEffect(this.scene,"flak_expl",xx, yy, 8, 50, false, 0, Math.random()*360, [flipx*sc,flipy*sc]));
         this.scene.addPlayerProjectile(new LingerProjectile(this.scene,xx,yy, 300, this.flakwidth, this.dmg, "gun", ["gun", "aoe", "flak"], 0));
         if(this.amt <= 0){

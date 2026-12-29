@@ -148,7 +148,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         let ag = this.scene.masterData.inv.augmentToArray(tmp.augs);
         let wp = new Weapon(this.scene,e,tmp.augs);
         this.ndisp.setText(e.name);
-        this.class.setText("Weapon Type: " + this.fullClassName(wp.wp.class));
+        this.class.setText("Weapon Class: " + this.fullClassName(wp.wp.class));
         this.dtype.setText("Damage Type:     " + this.fullTypeName(wp.wp.ele));
         this.dicon.setPosition(this.dtype.x +154+14, this.dtype.y+11);
         this.dicon.setTexture(this.iconName(wp.wp.ele));

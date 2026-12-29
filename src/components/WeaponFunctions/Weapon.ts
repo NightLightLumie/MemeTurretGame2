@@ -288,7 +288,7 @@ implements Notifiable {
     initiatePassive(name: string){
         switch(name){
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
-            case "Hi-Point": {} case "Nimble": {} case "Hibachi": case "Teamchat": case "NTR Dogma": {} case "Force Multiplier": {}
+            case "Hi-Point": {} case "Nimble": {} case "Hibachi": {} case "Blueshift": case "Teamchat": {} case "NTR Dogma": {} case "Force Multiplier": {}
             case "Bodega Blast": {} case "Prepackaged": {} case "Slow Burn": case "Piercing Flame": {} case "Lamia": {} case "Ananta Ammo": {}
             case "Deconstruction": {} case "Horumon": {
                 this.parseBasePassives(name);

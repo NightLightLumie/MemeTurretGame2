@@ -52,55 +52,55 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         this.dicon = this.scene.add.image(0,0,"fire");
         this.add(this.dicon);
         this.dmg = this.scene.addText({
-			x: 0, y: 50+2*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+2*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.dmg.setWordWrapWidth(this.wrap);
         this.add(this.dmg);
 
         this.rof = this.scene.addText({
-			x: 0, y: 50+3*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+3*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.rof.setWordWrapWidth(this.wrap);
         this.add(this.rof);
 
         this.cap = this.scene.addText({
-			x: 0, y: 50+4*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+4*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.cap.setWordWrapWidth(this.wrap);
         this.add(this.cap);
 
         this.reload = this.scene.addText({
-			x: 0, y: 50+5*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+5*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.reload.setWordWrapWidth(this.wrap);
         this.add(this.reload);
 
         this.pierce = this.scene.addText({
-			x: 0, y: 50+6*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+6*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.pierce.setWordWrapWidth(this.wrap);
         this.add(this.pierce);
 
         this.acc = this.scene.addText({
-			x: 0, y: 50+7*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+7*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.acc.setWordWrapWidth(this.wrap);
         this.add(this.acc);
 
         this.dhit = this.scene.addText({
-			x: 0, y: 50+8*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+8*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.dhit.setWordWrapWidth(this.wrap);
         this.add(this.dhit);
 
         this.crit = this.scene.addText({
-			x: 0, y: 50+9*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+9*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.crit.setWordWrapWidth(this.wrap);
         this.add(this.crit);
 
         this.arpen = this.scene.addText({
-			x: 0, y: 50+10*(this.sp), size: 18, color: "#FFFFFF", text: "",
+			x: 0, y: 56+10*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.arpen.setWordWrapWidth(this.wrap);
         this.add(this.arpen);
@@ -113,7 +113,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
         this.add(this.pstitle);
 
         this.psdesc = this.scene.addText({
-			x: 0, y: 150+10*(this.sp), size: 20, color: "#FFFFFF", text: "",
+			x: 0, y: 150+10*(this.sp), size: 18, color: "#FFFFFF", text: "",
 		});
         this.psdesc.setWordWrapWidth(this.wrap);
         this.add(this.psdesc);

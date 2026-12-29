@@ -296,7 +296,7 @@ implements Notifiable {
             } case "Timeless": {
                 this.rof += 1;
                 this.maxCD = 1000/this.rof;
-                this.shots += 3;
+                this.shots += 2;
                 break;
             } case "Full Tilt": {
                 this.maxAmmo = Math.trunc(Math.round(this.maxAmmo *= 1.25));
@@ -322,7 +322,7 @@ implements Notifiable {
                 this.pvalue[0] += 1;
                 break;
             } case "Clearance": {
-                this.repeats.push(0.4);
+                this.repeats.push(0.3);
                 break;
             } case "Flail": {
                 break;
@@ -355,7 +355,7 @@ implements Notifiable {
                 this.pierce += 1*(1+(0.1*this.augVars[9]));
                 break;
             } case "Quality and Quantity": {
-                this.onHit += 22;
+                this.onHit += 32;
                 break;
             } case "Shear": {
                 this.rof += 2;

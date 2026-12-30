@@ -8,6 +8,7 @@ import { SpellProjectile } from "@/components/WeaponFunctions/SpellProjectile";
 export class GunFu extends Item{
     private fired: number[];
     private rate: number = 0;
+    private baseValue: number = 50;
     constructor(scene: GameScene, p: Player, name: string, slot: number){
         super(scene, p, name, slot);
         this.fired = [];
@@ -25,7 +26,8 @@ export class GunFu extends Item{
         let n = this.owner.activeWeapon;
         if(!this.fired.includes(n)){
             this.fired.push(n);
-            this.shieldMe(this.rate*(1+this.owner.bonusSpellDamage)*this.owner.getActiveWeapon().lastAmmoReloaded);
+            let amt = 50+ Math.min(600, this.rate*this.owner.getActiveWeapon().lastAmmoReloaded);
+            this.shieldMe(amt*(1+this.owner.bonusSpellDamage));
             this.cooldown += this.maxCD;
             this.owner.bankedCasts++;
         }

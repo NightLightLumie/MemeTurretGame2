@@ -100,7 +100,7 @@ export class GlobalVariables {
         {id: 8, name: "Phoenix's Tail", spr: ["item_gr", "phoenixtail"], curLevel:0, maxLevel:0, desc:"Grants 3 extra lives. The last life grants 1% regen per second if under 25% HP.", upgradeDesc: "+2.5% emergency regeneration HP threshold."},
         {id: 9, name: "Light Dragon's Blessing", spr: ["item_gr", "lightdragon"], curLevel:0, maxLevel:10, desc:"Take +100% extra damage, but damage can't exceed 25% of your hp per hit.", upgradeDesc: "Extra damage taken reduced by 8%. HP damage cap decreased by 1.25%."},
         {id: 10, name: "Binding Shots", spr: ["item_gr", "bindingshots"], curLevel:0, maxLevel:10, desc:"Injured enemies deal 15% less damage.", upgradeDesc: "+2% additional damage reduction."},
-        {id: 11, name: "Gun-Fu", spr: ["item_gr", "gunfu"], curLevel:0, maxLevel:10, desc:"Gain a shield after reloading. The more ammo reloaded, the larger the shield, starting at 2 shield points per ammo. Benefits from spell power boosts. 30s cd.", upgradeDesc: "+0.2 shield per ammo. -1.75s cd."},
+        {id: 11, name: "Gun-Fu", spr: ["item_gr", "gunfu"], curLevel:0, maxLevel:10, desc:"Gain a shield after reloading. The more ammo reloaded, the larger the shield, starting at 50 + 2 shield points per ammo (max 650). Benefits from spell power boosts. 30s cd.", upgradeDesc: "+0.2 shield per ammo. -1.75s cd."},
         {id: 12, name: "Focus Sash", spr: ["item_gr", "focussash"], curLevel:0, maxLevel:10, desc:"The next lethal hit is negated if you are above 25% hp. Heal for 25% max HP and gain 1s invulnerability on activation. 180s cd.", upgradeDesc: "-2.5% hp required to be active. -6s cd."},
         {id: 13, name: "Eat Cement", spr: ["item_gr", "eatcement"], curLevel:0, maxLevel:10, desc:"Every 10 spell casts stores a stack, 15s cd. On hit, consume a stack to brace the attack and receive -50% damage.", upgradeDesc: "+3% damage mitigation. -1s cd."},
         {id: 14, name: "Vaccine", spr: ["item_gr", "vaccine"], curLevel:0, maxLevel:10, desc:"Grants invulnerability frames upon being hit by an enemy attack, 150 ms duration.", upgradeDesc: "+20 ms duration."},
@@ -251,10 +251,10 @@ export class GlobalVariables {
          acc: 6.5, arpen: [0,0], crit: [0.001,1.75], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.025, rarity: 1, burst:[1,1], dot: [], augcost: 0.5, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Full Tilt", desc: "Magazine size increased by 25% and rate-of-fire increased by 10%. Hits further increase the rate-of-fire by 4% each, up to 40%. Bonus resets on switch or reload.", activated: false}]}],
         [2, {type:2,name:"ANTIK",class:"shotgun", dmg: 115, spd: 20000, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 6, pen: 1.5, pcd: -999, clip: 6, load: 2.5, width: 1, rad: 1,
-         acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augcost: 1.25, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         acc: 17.5, arpen: [0,0], crit: [0.001,1.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augcost: 1, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Timeless", desc: "+2 pellets and +1 flat rate of fire",activated:false}]}],
         [3, {type:3,name:"WS-Broadhead",class:"sniper", dmg: 730, spd: 50000, rof: 1.75, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 3.25, pcd: -999, clip: 7, load: 2.65, width: 1, rad: 1,
-         acc: 0, arpen: [5,0], crit: [0.001,3], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augcost: 0.75, augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 0, arpen: [5,0], crit: [0.001,3], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.225, rarity: 1, burst:[1,1], dot: [], augcost: 1, augs: [0,1,1,1, 1,0,1,1, 0,1,0,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Long Bolts", desc: "+40% crit chance",activated:false}]}],
         [4, {type:4,name:"BJURÖN",class:"assault", dmg: 175, spd: 28000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 40, load: 2, width: 1, rad: 1,
          acc: 2.5, arpen: [2,0], crit: [0.001,2.5], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.125, rarity: 1, burst:[1,1], dot: [], augcost: 1, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
@@ -332,7 +332,11 @@ export class GlobalVariables {
             key: "TJi v8 'Kushiyaki'", initTicks: 3*4, maxTicks: 3*4, initDamage: 80*3, maxDamage: -1, tickTime: 250, tickInc: 1*4, damageInc: 80*3, tags: ["fire", "gun", "dot"], sound: "smallburn", pen: [0,0], slay: 1}], augcost: 1.5, augs: [0,1,0,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Horumon", desc: "+20% crit chance. Crit damage augments also increase base damage by 1% per level.", activated: true}, 
             {name: "Yatai", desc: "Crits return 1 ammo to the magazine on hit, activates once per bullet.", activated: false}]}],
-        /*
+        [20, {type:20,name:"FISKÖ",class:"lmg", dmg: 165, spd: 20000, rof: 8.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 120, load: 3, rad: 1,
+         width: 1, acc: 4.5, arpen: [0,0], crit: [0.001,2], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.325, rarity: 2, burst:[1,1], dot: [], augcost: 1.25, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
+         passives: [{name: "Catchment", desc: "After the first 60 shots, the remaining magazine does +60% damage and has +2 flat pierce.", activated:false}]}],
+
+/*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
         acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 41, weight: 0.15, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
         passives: [{name: "Teamchat", desc: "On-hit damage also benefits from base damage upgrades.", activated: true}, {name: "Against the Flow", desc: "Hitting an enemy restores 25% of the magazine ammo (rounded down) per second for 2 seconds.", activated: false}]}
@@ -359,18 +363,19 @@ export class GlobalVariables {
         ["Domination", 0.01],
         ["Havoc", 0.015],
         ["Nimble", 0.025],
-        ["Hibachi", 0.015],
+        ["Hibachi", 0.0125],
         ["Against the Flow", 0.01],
         ["Radical no.212", 0.0075],
         ["Blueshift", 0.005],
         ["NTR Dogma", 0.015],
         ["Indecency", 0.01],
-        ["Bodega Blast", 0.015],
+        ["Bodega Blast", 0.0125],
         ["Prepackaged", 0.01],
         ["Piercing Flame", 0.01],
         ["Ananta Ammo", 0.025],
         ["Deconstruction", 0.0075],
         ["Yatai", 0.015],
+        ["Catchment", 0.015],
     ]);
 
     public side: WeaponEntry;

@@ -342,6 +342,9 @@ implements Notifiable {
             } case "Yatai": {
                 this.pvalue[0] = 1;
                 break;
+            } case "Catchment": {
+                this.pvalue[0] = 1.6;
+                break;
             } default: {
                 break;
             }

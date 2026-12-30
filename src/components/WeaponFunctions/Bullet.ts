@@ -151,6 +151,9 @@ export class Bullet extends Phaser.GameObjects.Container{
             } case "bonusonhit": {
                 this.bonusOnhit += b.amt;
                 break;
+            } case "bonusdmg": {
+                this.dmg *= b.amt;
+                break;
             } default: {
                 this.tags.push(b.cmd);
                 break;

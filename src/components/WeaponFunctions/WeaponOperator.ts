@@ -2,7 +2,7 @@ import { Player } from "../Player"
 import { Target } from "../Target";
 import { Augment,PassiveAbility } from "../DataTypes";
 import { WeaponParams, DotParams } from "./WeaponDataTypes";
-import { Bullet } from "./Bullet";
+import { BonusCommand, Bullet } from "./Bullet";
 import { Rocket } from "./Rocket";
 import { Weapon } from "./Weapon";
 import { Buff, BurstTracker } from "./WeaponDataTypes";
@@ -422,7 +422,23 @@ export class WeaponOperator{
                }
                this.p.scene.sound.play("gun_10",{volume: 0.7});
                break;
-           } default: {
+           } case 20: { //FISKO
+               let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
+               this.p.scene.sound.play(("gun_"+w.type),{volume: 0.7});
+               let cmd: BonusCommand[] = [];
+               let pc: number = w.pierce;
+               if(w.hasPassive("Catchment", true)){
+                    if(w.curAmmo < (w.maxAmmo - 60)){
+                        cmd.push({cmd: "bonusdmg", amt: w.pvalue[0]});
+                        pc += 1;
+                    }
+               }
+
+               let b = new Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,pc, w, cmd);
+               b.setSprite(w.bstring, w.bsize);
+               this.p.scene.addBullet(b);
+               break;
+            } default: {
                break;
            }
        }

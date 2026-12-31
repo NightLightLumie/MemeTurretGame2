@@ -708,11 +708,25 @@ export class GlobalVariables {
 
     copyAug(id: number): Augment{
         if((id >= 0) && (id < this.augList.length)){
-            return this.inv.copyAug(this.augList[id]);
+            return structuredClone(this.augList[id]);
         } else {
             console.log("No augment with the specified id exists to copy: " + id);
             return {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""};
         }
+    }
+
+    copyAugByKey(key: string): Augment{
+        let agt = {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""};
+        this.augList.forEach((ag) => {
+            if(ag.name == key){
+                agt = structuredClone(ag);
+            }
+        });
+
+        if(agt.name == "default"){
+            console.log("No augment with the specified key exists to copy: " + key);
+        }
+        return agt;
     }
 
     makeBox(difficulty: number): number{
@@ -1143,10 +1157,18 @@ export class GlobalVariables {
         return max;
     }
 
-
     generateGunByEntry(we: WeaponEntry, gid: number): number{
         let r = this.getNewParams(we.wID);
-        let ap: Augment[] = structuredClone(we.augs);
+        let ap: Augment[] = [];
+        if(we.augs.length > 0){
+            we.augs.forEach((ag) => {
+                let cx = this.copyAugByKey(ag.name);
+                cx.level = ag.level;
+                cx.lvcap = ag.lvcap;
+                cx.maxlv = ag.maxlv;
+                ap.push(cx);
+            });
+        }
         for(let n = 0; n < we.passives.length; n++){
             r.passives.forEach((rp) => {
                 if(rp.name == we.passives[n].name){
@@ -1159,7 +1181,16 @@ export class GlobalVariables {
 
     generateSoldGunByEntry(we: WeaponEntry, gid: number): number{
         let r = this.getNewParams(we.wID);
-        let ap: Augment[] = structuredClone(we.augs);
+        let ap: Augment[] = [];
+        if(we.augs.length > 0){
+            we.augs.forEach((ag) => {
+                let cx = this.copyAugByKey(ag.name);
+                cx.level = ag.level;
+                cx.lvcap = ag.lvcap;
+                cx.maxlv = ag.maxlv;
+                ap.push(cx);
+            });
+        }
         for(let n = 0; n < we.passives.length; n++){
             r.passives.forEach((rp) => {
                 if(rp.name == we.passives[n].name){
@@ -1180,7 +1211,6 @@ export class GlobalVariables {
     }
 
     hasAchievement(key: string){
-        
         if(this.quickplay){
             return true;
         }

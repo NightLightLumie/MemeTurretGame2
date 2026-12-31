@@ -3,6 +3,7 @@ import { WeaponButton } from "./WeaponFunctions/WeaponButton";
 import { Armory, GUN_ID_MIN } from "./WeaponFunctions/Armory";
 import { WeaponEntry, Augment, PassiveAbility, TempSave, includesProperty, WeaponEntryList, NumberList, AchEntry, AchList } from "./DataTypes";
 import { maxFrom } from "./TurretMath";
+import { string } from "zod";
 
 export interface ItemParams{
     id: number;
@@ -729,6 +730,10 @@ export class GlobalVariables {
         return agt;
     }
 
+    getDefaultAugment(): Augment {
+        return {name: "default", index: 0, level: 0, maxlv: 10, lvcap: 10, desc: ""};
+    }
+
     makeBox(difficulty: number): number{
         let e = 0+Math.round(difficulty/10);
         if(e > 5){
@@ -1162,7 +1167,10 @@ export class GlobalVariables {
         let ap: Augment[] = [];
         if(we.augs.length > 0){
             we.augs.forEach((ag) => {
-                let cx = this.copyAugByKey(ag.name);
+                let cx = this.getDefaultAugment();
+                if(this.checkAugmentCompatibilityToGun(r, ag.index)){
+                    cx = this.copyAugByKey(ag.name);
+                }
                 cx.level = ag.level;
                 cx.lvcap = ag.lvcap;
                 cx.maxlv = ag.maxlv;
@@ -1184,7 +1192,10 @@ export class GlobalVariables {
         let ap: Augment[] = [];
         if(we.augs.length > 0){
             we.augs.forEach((ag) => {
-                let cx = this.copyAugByKey(ag.name);
+                let cx = this.getDefaultAugment();
+                if(this.checkAugmentCompatibilityToGun(r, ag.index)){
+                    cx = this.copyAugByKey(ag.name);
+                }
                 cx.level = ag.level;
                 cx.lvcap = ag.lvcap;
                 cx.maxlv = ag.maxlv;
@@ -1219,6 +1230,36 @@ export class GlobalVariables {
         } else {
             return false;
         }
+    }
+
+    checkAugmentCompatibilityToGun(wp: WeaponParams, key: string | number): boolean{
+        let n: number;
+        if(typeof key == "string"){
+            n = this.findAugIndex(key);
+        } else {
+            n = key;
+        }
+
+        if(n < wp.augs.length){
+            if(wp.augs[n] > 0){
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+
+    }
+
+    findAugIndex(key: string): number{
+        let n = 0;
+        this.augList.forEach((ag) => {
+            if(ag.name == key){
+                n = ag.index;
+            }
+        });
+        return n;
     }
 
     achieve(key: string): string{

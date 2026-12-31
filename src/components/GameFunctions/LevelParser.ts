@@ -10,6 +10,7 @@ export class LevelParser {
     public lVar: number = 0;
     public loopTimers: number[][] = [];
     public index: number = 0;
+    public keyBase: Map<string,number>;
 
     public deleteFlag: boolean = false;
 
@@ -17,6 +18,12 @@ export class LevelParser {
     constructor(scene: GameScene, lvl: LevelEntry[]){
         this.scene = scene;
         this.loadedLevel = lvl;
+        this.keyBase = new Map();
+        for(let n = 0; n < this.loadedLevel.length; n++){
+            if(this.loadedLevel[n].key != ""){
+                this.keyBase.set(this.loadedLevel[n].key, n);
+            }
+        }
     }
 
     update(t: number, d: number){
@@ -98,6 +105,15 @@ export class LevelParser {
                     this.decrementLoop(args);
                     break;
                 }
+            }  case "loopByKey": { //str[command, where to jump], [amount of loops, loop variable id]
+                let ix = this.fetchIndex(str[1]);
+                if(args[1] < 2){
+                    this.index = ix;
+                    break;
+                } else {
+                    this.decrementLoop([ix].concat(args));
+                    break;
+                }
             } case "setDifficulty": {
                 if(args.length > 0){
                     this.scene.difficulty = args[0];
@@ -125,11 +141,18 @@ export class LevelParser {
             } case "skip": {
                 this.index = args[0];
                 break;
-            }case "diffGate": {
+            }  case "skipByKey": {
+                this.index = this.fetchIndex(str[1]);
+                break;
+            } case "diffGate": {
                 if(this.scene.difficulty > args[0]){
                     this.index++;
                 } else {
-                    this.index = args[1];
+                    if(str.length > 1){
+                        this.index = this.fetchIndex(str[1]);
+                    } else {
+                        this.index = args[1];
+                    }
                 }
                 break;
             } case "end": {
@@ -161,6 +184,15 @@ export class LevelParser {
             return;
         } else {
             return;
+        }
+    }
+
+    fetchIndex(k: string): number{
+        if(this.keyBase.has(k)){
+            let n = this.keyBase.get(k) ?? 0;
+            return n;
+        } else {
+            return 0;
         }
     }
 

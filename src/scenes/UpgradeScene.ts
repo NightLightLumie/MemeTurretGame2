@@ -284,11 +284,11 @@ export class UpgradeScene extends BaseScene {
 		let wval = 6;
 		ps.augs.forEach((ag: Augment) => {
 			val += (500)+(ag.level*50);
-			wval += 1;
+			wval += 2;
 			if(ag.level > 5){
-				wval += 1;
+				wval += 4;
 				if(ag.level > 10){
-					wval += 2;
+					wval += 6;
 				}
 			}
 		})

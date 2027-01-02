@@ -1017,12 +1017,16 @@ export class GameScene extends BaseScene {
 		}
 	}
 
-	gunExplosion(dmg: DamageInstance[], x: number, y: number, radius: number, arpen: number[], slay: number){
+	gunExplosion(dmg: DamageInstance[], x: number, y: number, radius: number, arpen: number[], slay: number, dh: number = 1){
 		this.tList.forEach((t)=>{
 			if((t != null) && (t.deleteFlag != true) && (t.invuln != true)){
 				if(t.distanceTo(x,y) < (t.radius+radius)){
 					dmg.forEach((d) => {
-						t.takeTypedDamage(d,[20,20],arpen,slay);
+						let dhx = 1;
+						if(d.type == "gun"){
+							dhx = dh;
+						}
+						t.takeTypedDamage(d,[20,20],arpen,slay,dhx);
 					})
 
 				}

@@ -222,6 +222,7 @@ const images: Image[] = [
 	image('weapons/gun_18', 'gun_18'),
 	image('weapons/gun_19', 'gun_19'),
 	image('weapons/gun_20', 'gun_20'),
+	image('weapons/gun_21', 'gun_21'),
 	image('weapons/gun_placeholder', 'gun_placeholder'),
 
 	image('weapons/aug_0', 'aug_0'),
@@ -245,6 +246,9 @@ const images: Image[] = [
 	image('weapons/aug_18', 'aug_18'),
 	image('weapons/equip', 'equip'),
 	image('weapons/missile', 'missile'),
+	image('weapons/missile_p', 'missile_p'),
+	image('weapons/microrocket', 'microrocket'),
+	image('weapons/microrocket_p', 'microrocket_p'),
 	image('weapons/gunback', 'gunback'),
 	image('weapons/blank', 'blank'),
 	image('weapons/stackcircle', 'stackcircle'),
@@ -419,6 +423,7 @@ const audios: Audio[] = [
 	sound('weapons/gun_18', 'gun_18', 0.5),
 	sound('weapons/gun_19', 'gun_19', 0.5),
 	sound('weapons/gun_20', 'gun_20', 0.5),
+	sound('weapons/gun_21', 'gun_21', 0.5),
 	sound('weapons/multishrap', 'multishrap', 0.5),
 	sound('weapons/miniblast', 'miniblast', 0.5),
 	sound('weapons/equip', 'equip', 0.5),
@@ -481,6 +486,7 @@ const audios: Audio[] = [
 	sound('weapons/end_reload', 'end_reload', 0.5),
 	sound('weapons/stackexplode', 'stackexplode', 0.5),
 	sound('weapons/meme_explosion', 'meme_explosion', 0.5),
+	sound('weapons/explosion_n', 'explosion_n', 0.5),
 	sound('weapons/rocket', 'rocket', 0.5),
 	sound('weapons/bigfire', 'bigfire', 0.5),
 ];

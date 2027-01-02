@@ -267,7 +267,7 @@ implements Notifiable {
         }
     }
 
-    hasPassive(name: string, activated: boolean = false){
+    hasPassive(name: string, activated: boolean = true){
         let check = false;
         this.wp.passives.forEach((w) => {
             if(w.name == name){
@@ -278,6 +278,7 @@ implements Notifiable {
                 }
             }
         });
+        //console.log("Passive: " + name + " , " + "activated: " + activated + " , " + "Check: " + check);
         if(check){
             return true;
         } else {
@@ -290,7 +291,7 @@ implements Notifiable {
             case "Shear": {} case "Quality and Quantity": {} case "Wholesale": {}  case "Long Bolts": {}
             case "Hi-Point": {} case "Nimble": {} case "Hibachi": {} case "Blueshift": case "Teamchat": {} case "NTR Dogma": {} case "Force Multiplier": {}
             case "Bodega Blast": {} case "Prepackaged": {} case "Slow Burn": case "Piercing Flame": {} case "Lamia": {} case "Ananta Ammo": {}
-            case "Deconstruction": {} case "Horumon": {
+            case "Deconstruction": {} case "Horumon": {} case "NTR Rage": {
                 this.parseBasePassives(name);
                 break;
             } case "Timeless": {
@@ -344,6 +345,13 @@ implements Notifiable {
                 break;
             } case "Catchment": {
                 this.pvalue[0] = 1.6;
+                break;
+            } case "Big Sight": {
+                this.pvalue[0] = 20;
+                break;
+            } case "Abnormal Physics Seminar": {
+                this.pvalue[1] = 1.25;
+                this.pvalue[2] = 0.75;
                 break;
             } default: {
                 break;
@@ -401,6 +409,7 @@ implements Notifiable {
                 break;
             } case "Slow Burn": {
                 this.rof = (this.wp.rof*(1+(0.05*this.augVars[2])));
+                this.maxCD = 1000/this.rof;
                 this.damage = this.wp.dmg*(1+(0.15*this.augVars[1]));
                 this.damage += 200;
                 break;
@@ -432,6 +441,11 @@ implements Notifiable {
             } case "Horumon": {
                 this.crit[0] += 0.2;
                 this.damage *= (1+(0.01*this.augVars[12]));
+                break;
+            } case "NTR Rage": {
+                this.blast = (this.wp.rad-50)*(1+(0.05*this.augVars[8]));
+                this.rof += 6;
+                this.maxCD = 1000/this.rof;
                 break;
             } default: {
                 break;

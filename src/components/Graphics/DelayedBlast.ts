@@ -1,7 +1,7 @@
 import { Weapon } from "../WeaponFunctions/Weapon";
 import { BasicEffect } from "./BasicEffect";
 import { DamageInstance, GameScene } from "@/scenes/GameScene";
-
+//FIXME
 export class DelayedBlast extends BasicEffect {
     public scene: GameScene;
     private volume: number = 0.5;
@@ -11,7 +11,8 @@ export class DelayedBlast extends BasicEffect {
     private rad: number = 100;
     private arpen: number[] = [0,0];
     private slay: number = 1;
-	constructor(scene: GameScene, dmg: DamageInstance[], w: Weapon, rad: number, sound: string, delay: number, value: string, x: number, y: number, tFrames: number, fLen: number = 100, loop: boolean = false, sFrame: number = 0, angle: number = 0, scale: number[] = [1,1]) {
+    private dh: number = 1;
+	constructor(scene: GameScene, dmg: DamageInstance[], w: Weapon, rad: number, sound: string, delay: number, value: string, x: number, y: number, tFrames: number, fLen: number = 100, loop: boolean = false, sFrame: number = 0, angle: number = 0, scale: number[] = [1,1], dh: number = 1) {
         super(scene,value,x,y,tFrames,fLen,loop,sFrame,angle,scale);
         this.scene = scene;
         this.dmgs = [];
@@ -37,6 +38,7 @@ export class DelayedBlast extends BasicEffect {
                 this.dTimer = 0;
                 this.scene.sound.play(this.sound, {volume: this.volume});
                 this.scene.simpleExplode(this.dmgs,this.x,this.y,this.rad);
+                this.scene.gunExplosion(this.dmgs,this.x,this.y,this.rad,this.arpen,this.slay,this.dh)
             }
             return;
         }

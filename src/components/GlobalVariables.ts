@@ -336,7 +336,12 @@ export class GlobalVariables {
         [20, {type:20,name:"FISKÖ",class:"lmg", dmg: 165, spd: 20000, rof: 8.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 120, load: 3, rad: 1,
          width: 1, acc: 4.5, arpen: [0,0], crit: [0.001,2], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.325, rarity: 2, burst:[1,1], dot: [], augcost: 1.25, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Catchment", desc: "After the first 60 shots, the remaining magazine does +60% damage and has +2 flat pierce.", activated:false}]}],
-
+        [21, {type:21,name:"NTR-37c",class:"rocket", dmg: 755, spd: 3500, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 24, load: 3.25, width: 1, rad: 160,
+         acc: 15, arpen: [10,0.05], crit: [0,1], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 15, weight: 0.3, rarity: 5, burst:[1,1], dot: [], augcost: 1, augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+            {name: "Big Sight", desc: "Direct hits deal 20 times the amount of on-hit damage",activated:false},
+            {name: "Abnormal Physics Seminar", desc: "Center shots (within 5 degrees) deal +25% blast damage and have a 75% chance to refund ammo.",activated:false},
+            {name: "NTR Rage", desc: "Fires micro-rockets with -50 blast radius. +6 flat rate of fire",activated:false},
+        ]}],
 /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
         acc: 2.25, arpen: [0,0], crit: [0.001,2], ele: 1, onhit: 41, weight: 0.15, rarity: 1, burst:[1,1], dot: [], augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 

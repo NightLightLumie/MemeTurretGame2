@@ -289,7 +289,7 @@ export class GunDataDisplay extends Phaser.GameObjects.Container{
     }
 
     iconName(n: string): string {
-        console.log("Type: " + n);
+        //console.log("Type: " + n);
         switch(n){
             case "kinetic": {
                 return "kinetic";

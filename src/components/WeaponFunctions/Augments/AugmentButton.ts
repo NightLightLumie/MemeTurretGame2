@@ -82,7 +82,7 @@ export class AugmentButton extends Button {
         }
         if(this.mode == AugmentButton.EMPTY) {
             this.owner.openScreen("add");
-            console.log("adding new augment");
+            //console.log("adding new augment");
         } else if (this.mode == AugmentButton.UPGRADE) {
             this.owner.openScreen("upgrade");
         } else {

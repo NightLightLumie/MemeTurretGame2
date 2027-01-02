@@ -320,9 +320,6 @@ export class WeaponOperator{
     }
 
     fireBullet(a: number, w: Weapon, special: boolean, ignoreAmmo: boolean = false){
-        if(!ignoreAmmo){
-            w.updateAmmo(1);
-        }
         switch(w.type){
             case 0: { //lutra
                let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
@@ -408,6 +405,21 @@ export class WeaponOperator{
                this.p.scene.addPlayerProjectile(new Rocket(this.p.scene,this.p.x+(w.fRad*Math.cos(a)),this.p.y+(w.fRad*Math.sin(a)),"missile",a+ofs,w));
                //Bullet(this.p.scene,this.p.x+(w.fRad*Math.cos(a)), this.p.y+(w.fRad*Math.sin(a)), w.wp.type, w.wp.spd,a+ofs,w.damage,w.pierce, w));
                break; 
+           } case 21: {//NTR-37c
+               let ofs = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
+               let mult = 1;
+               if(Math.abs(ofs) < Phaser.Math.DegToRad(5)){
+                    if(w.hasPassive("Abnormal Physics Seminar", true)){
+                        mult = w.pvalue[1];
+                        if(Math.random() < w.pvalue[2]){
+                            w.curAmmo += 1;
+                        }
+                    }
+               }
+               this.p.scene.sound.play("gun_"+w.type,{volume: 0.7});
+               let r = new Rocket(this.p.scene,this.p.x+(w.fRad*Math.cos(a)),this.p.y+(w.fRad*Math.sin(a)),"missile",a+ofs,w,1,mult);
+               this.p.scene.addPlayerProjectile(r);
+               break; 
            } case 10: {// crossfade SE
                let ofsn = Phaser.Math.DegToRad(-1*w.acc+(Math.random()*2*w.acc));
                let rlt = [1,2,3];
@@ -441,7 +453,10 @@ export class WeaponOperator{
             } default: {
                break;
            }
-       }
+        }
+        if(!ignoreAmmo){
+            w.updateAmmo(1);
+        }
     }
 
     processSpecial(t: Target, wp: number, w: Weapon, b: Bullet, dmg: number, params: number[] = [], bLoc: number[] = [0,0]){
@@ -510,29 +525,43 @@ export class WeaponOperator{
                             this.p.scene.addBullet(b3);
                         }
                     }
-                    let dmg: DamageInstance = {
-                        amt: w.damage*w.rollDirectHit()*b.globalDamageScale,
+                    let dh0 = w.rollDirectHit();
+                    let dmg: [DamageInstance] = [{
+                        amt: w.damage*dh0*b.globalDamageScale,
                         type: "gun",
                         tags: ["gun", "projectile", "aoe"]
+                    }];
+                    if(w.onHit > 0) {
+                        dmg.push({amt: w.onHit*b.globalDamageScale, type: "onhit", tags: ["onhit","gun", "projectile", "aoe"]})
+
                     }
-                    this.p.scene.gunExplosion([dmg], bLoc[0], bLoc[1], w.blast,w.arpen,w.slay);
+                    this.p.scene.gunExplosion(dmg, bLoc[0], bLoc[1], w.blast,w.arpen,w.slay,dh0);
                     this.p.scene.sound.play("miniblast", {volume: 0.75});
                     this.p.scene.addHitEffect(new BasicEffect(this.p.scene,"blue_grav",bLoc[0], bLoc[1],18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]));
                     if(w.specialStat > 0){
-                        let dmg2: DamageInstance = {
-                            amt: w.damage*w.rollDirectHit()*(0.4+(w.specialStat*0.1))*b.globalDamageScale,
+                        let dh1 = w.rollDirectHit();
+                        let dmg2: [DamageInstance] = [{
+                            amt: w.damage*dh1*(0.4+(w.specialStat*0.1))*b.globalDamageScale,
                             type: "gun",
                             tags: ["gun", "projectile", "aoe"]
+                        }]
+                        if(w.onHit > 0) {
+                            dmg2.push({amt: w.onHit*b.globalDamageScale, type: "onhit", tags: ["onhit","gun", "projectile", "aoe"]})
+
                         }
                         let ofs = 100*(1/(1+(0.1*w.augVars[10])));
-                        let x1 = new DelayedBlast(this.p.scene,[dmg2],w,w.blast,"miniblast",125+(Math.random()*75),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
+                        let x1 = new DelayedBlast(this.p.scene,dmg2,w,w.blast,"miniblast",125+(Math.random()*75),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120],dh1);
                         this.p.scene.addHitEffect(x1);
-                        let dmg3: DamageInstance = {
-                            amt: w.damage*w.rollDirectHit()*(0.4+(w.specialStat*0.1))*b.globalDamageScale,
+                        let dh2 = w.rollDirectHit();
+                        let dmg3: [DamageInstance] = [{
+                            amt: w.damage*dh2*(0.4+(w.specialStat*0.1))*b.globalDamageScale,
                             type: "gun",
                             tags: ["gun", "projectile", "aoe"]
+                        }];
+                        if(w.onHit > 0) {
+                            dmg3.push({amt: w.onHit*b.globalDamageScale, type: "onhit", tags: ["onhit","gun", "projectile", "aoe"]})
                         }
-                        let x2 = new DelayedBlast(this.p.scene,[structuredClone(dmg3)],w,w.blast,"miniblast",250+(Math.random()*150),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120]);
+                        let x2 = new DelayedBlast(this.p.scene,dmg3,w,w.blast,"miniblast",250+(Math.random()*150),"blue_grav",bLoc[0]+((-1*ofs)+(Math.random()*2*ofs)), bLoc[1]+((-1*ofs)+(Math.random()*2*ofs)),18,15,false,0,Math.random()*360,[2*w.blast/120,2*w.blast/120],dh2);
                         this.p.scene.addHitEffect(x2);
                     }
                 }

@@ -272,7 +272,7 @@ export class AugmentScreen extends Phaser.GameObjects.Container{
     }
 
     buy(n: number){
-        console.log("spent: " + n )
+        //console.log("spent: " + n )
         this.scene.masterData.money -= n;
         this.scene.sound.play("buyitem", {volume: 0.4});
         this.scene.refreshMoneyText();

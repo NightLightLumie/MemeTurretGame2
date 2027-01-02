@@ -446,6 +446,7 @@ implements Notifiable {
                 this.blast = (this.wp.rad-50)*(1+(0.05*this.augVars[8]));
                 this.rof += 6;
                 this.maxCD = 1000/this.rof;
+                this.maxLoad = (1/(1+(0.1*this.augVars[4])))*(this.wp.load-1)*1000;
                 break;
             } default: {
                 break;

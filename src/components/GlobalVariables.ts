@@ -302,7 +302,7 @@ export class GlobalVariables {
             {name: "Against the Flow", desc: "Hitting an enemy restores 25% of the magazine ammo (rounded down) per second for 2 seconds.", activated: false}]}
         ],
         [14, {type:14,name:"Azuraeus", class:"assault", dmg: 345, spd: 10000, rof: 6, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2.5, pcd: -999, clip: 70, load: 2.35, width: 1, rad: 220,
-        acc: 2.25, arpen: [10,0.15], crit: [0.001,2], ele: "plasma", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.35, rarity: 12, burst:[1,1], dot: [], augcost: 5, augs: [0,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Draconic Force", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Bullets create cluster explosions dealing 40% of the original damage. +10% additional damage per upgrade."}, 
+        acc: 2.25, arpen: [10,0.15], crit: [0.001,2], ele: "plasma", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.375, rarity: 12, burst:[1,1], dot: [], augcost: 5, augs: [0,1,1,1, 1,0,1,1, 1,1,1,1, 1,1,1,0, 1,1,1], customaug: {name: "Draconic Force", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: "Bullets create cluster explosions dealing 40% of the original damage. +10% additional damage per upgrade."}, 
         passives: [{name: "Blastblight", desc: "Hits with this weapon explode to deal the same damage again.", activated: true},
             {name: "Radical no.212", desc: "Bullets have a 25% chance to split into 3 upon hit.", activated: false}, 
             {name: "Blueshift", desc: "Direct hit damage multiplier doubled. Gain 100% direct hit chance.", activated: false}]}
@@ -337,10 +337,10 @@ export class GlobalVariables {
          width: 1, acc: 4.5, arpen: [0,0], crit: [0.001,2], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 0, weight: 0.325, rarity: 2, burst:[1,1], dot: [], augcost: 1.25, augs: [0,1,1,1, 1,0,1,1, 0,1,1,1, 1,1,0,0, 1,1,0], customaug: {name: "default", index: 18, level: 0, maxlv: 10, lvcap: 10, desc: ""}, 
          passives: [{name: "Catchment", desc: "After the first 60 shots, the remaining magazine does +60% damage and has +2 flat pierce.", activated:false}]}],
         [21, {type:21,name:"NTR-37c",class:"rocket", dmg: 755, spd: 3500, rof: 2.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 1, pcd: -999, clip: 24, load: 3.25, width: 1, rad: 160,
-         acc: 15, arpen: [10,0.05], crit: [0,1], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 15, weight: 0.3, rarity: 5, burst:[1,1], dot: [], augcost: 1, augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
+         acc: 15, arpen: [10,0.05], crit: [0,1], ele: "kinetic", btype: ["pbullet", 64, 32], onhit: 15, weight: 0.325, rarity: 4, burst:[1,1], dot: [], augcost: 1, augs: [0,1,1,1, 1,0,1,1, 1,0,1,0, 0,1,0,0, 1,1,0], customaug: {name: "default", index: 0, level: 18, maxlv: 10, lvcap: 10, desc: ""}, passives: [
             {name: "Big Sight", desc: "Direct hits deal 20 times the amount of on-hit damage",activated:false},
-            {name: "Abnormal Physics Seminar", desc: "Center shots (within 5 degrees) deal +25% blast damage and have a 75% chance to refund ammo.",activated:false},
-            {name: "NTR Rage", desc: "Fires micro-rockets with -50 blast radius. +6 flat rate of fire",activated:false},
+            {name: "Abnormal Physics Seminar", desc: "Center shots (within +/-5 degrees) deal +25% blast damage and have a 75% chance to refund ammo.",activated:false},
+            {name: "NTR Rage", desc: "Fires micro-rockets with -50 blast radius. +5 flat rate of fire and -1s base reload time.",activated:false},
         ]}],
 /*
         [14, {type:14,name:"TJi v6 'Rawhide Koba'",class:"assault", dmg: 131, spd: 15000, rof: 12.5, spcd: [-1, 1000, 10, 10000], shots: 1, pen: 2, pcd: -999, clip: 50, load: 2.25, width: 1, rad: 1,
@@ -382,6 +382,9 @@ export class GlobalVariables {
         ["Deconstruction", 0.0075],
         ["Yatai", 0.015],
         ["Catchment", 0.015],
+        ["Big Sight", 0.0175],
+        ["Abnormal Physics Seminar", 0.015],
+        ["NTR Rage", 0.0125],
     ]);
 
     public side: WeaponEntry;
